@@ -1,0 +1,7 @@
+.layout-split .poster__bg{inset:calc(var(--bleed) + var(--safe)) calc(var(--bleed) + var(--safe)) auto calc(var(--bleed) + var(--safe));height:42%;border-radius:var(--radius);border:1px solid var(--line)}
+.layout-split .poster__scrim{background:linear-gradient(180deg,rgba(var(--bg-rgb),.05) 0%,rgba(var(--bg-rgb),.78) 46%,var(--bg) 52%)}
+.layout-split .top{padding-inline:calc(var(--u)*1.2);padding-top:calc(var(--u)*1.2)}
+.layout-split .main{margin-top:auto;padding-top:calc(var(--u)*2)}
+.layout-split .headline{font-size:calc(var(--u)*8.6*var(--headline-scale));line-height:1.25}
+.layout-split .details{background:var(--surface);padding:calc(var(--u)*2.2);border-radius:var(--radius);border:1px solid var(--line)}
+.layout-split .cta{box-shadow:0 6px 22px var(--accent-soft)}

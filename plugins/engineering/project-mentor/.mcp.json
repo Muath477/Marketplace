@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "project-mentor-tools": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/project_mentor_mcp.mjs"]
+    }
+  }
+}

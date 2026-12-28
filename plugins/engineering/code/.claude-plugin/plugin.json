@@ -1,0 +1,23 @@
+{
+  "name": "code",
+  "version": "1.2.0",
+  "description": "Write, review, simplify and debug short beginner-readable code, with a five-reviewer check before handover.",
+  "author": {
+    "name": "Muath Al-Mutairi"
+  },
+  "license": "MIT",
+  "keywords": [
+    "code",
+    "code-style",
+    "code-gate",
+    "beginner-readable",
+    "tdd",
+    "refactoring",
+    "debugging",
+    "code-review",
+    "context7",
+    "mcp",
+    "agents",
+    "workflow"
+  ]
+}

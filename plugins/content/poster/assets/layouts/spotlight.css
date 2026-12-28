@@ -1,0 +1,7 @@
+.layout-spotlight .poster__scrim{background:radial-gradient(circle at 50% 34%,var(--accent-soft) 0%,rgba(var(--bg-rgb),.45) 48%,rgba(var(--bg-rgb),.95) 100%)}
+.layout-spotlight .top{padding-bottom:calc(var(--u)*2);border-bottom:1px solid var(--line)}
+.layout-spotlight .main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.layout-spotlight .headline{font-size:calc(var(--u)*10.2*var(--headline-scale));line-height:1.22}
+.layout-spotlight .subhead,.layout-spotlight .body{margin-inline:auto;max-width:86%}
+.layout-spotlight .bottom{background:var(--surface);padding:calc(var(--u)*2.4);border-radius:var(--radius);border:1px solid var(--line)}
+.layout-spotlight .cta{align-self:center;margin-inline:auto}

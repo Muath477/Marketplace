@@ -1,0 +1,24 @@
+{
+  "server": "poster-studio",
+  "version": "5.0.0",
+  "tools": [
+    {"name": "poster_flow_status", "about": "Show the stages of one poster and which one is next.", "script": "scripts/poster_flow.py", "start": ["status"],
+     "inputs": [{"name": "folder", "required": true, "about": "poster folder, for example posters/coffee"}]},
+    {"name": "poster_build", "about": "Build poster.html from poster.json.", "script": "scripts/poster_build.py", "start": ["build"],
+     "inputs": [{"name": "spec", "required": true, "about": "path to poster.json"}, {"name": "theme_lock", "flag": "--theme-lock", "about": "path to theme-lock.json"}]},
+    {"name": "poster_check", "about": "Open the poster in a browser and measure size, contrast, type, words and QR.", "script": "scripts/poster_check.py",
+     "inputs": [{"name": "html", "required": true, "about": "path to poster.html"}]},
+    {"name": "poster_preview", "about": "Write the preview picture of a built poster.", "script": "scripts/poster_export.py", "start": ["preview"],
+     "inputs": [{"name": "html", "required": true, "about": "path to poster.html"}, {"name": "width", "flag": "--width", "type": "number", "about": "preview width in pixels"}]},
+    {"name": "poster_print_pdf", "about": "Write the print PDF with bleed.", "script": "scripts/poster_export.py", "start": ["pdf"],
+     "inputs": [{"name": "html", "required": true, "about": "path to poster.html"}]},
+    {"name": "poster_png", "about": "Write the full size PNG.", "script": "scripts/poster_export.py", "start": ["png"],
+     "inputs": [{"name": "html", "required": true, "about": "path to poster.html"}, {"name": "dpi", "flag": "--dpi", "type": "number", "about": "150 by default"}]},
+    {"name": "poster_motion", "about": "Turn a built poster into a short loop for stories and screens.", "script": "scripts/poster_motion.py",
+     "inputs": [{"name": "html", "required": true, "about": "path to poster.html"}, {"name": "out", "flag": "--out", "about": "video to write"}, {"name": "seconds", "flag": "--seconds", "type": "number", "about": "length"}, {"name": "mode", "flag": "--mode", "choices": ["reveal", "pulse"], "about": "kind of movement"}]},
+    {"name": "poster_picture_info", "about": "Say whether a picture is large enough for a poster size.", "script": "scripts/poster_image.py", "start": ["info"],
+     "inputs": [{"name": "image", "required": true, "about": "picture file"}, {"name": "size", "flag": "--size", "about": "A2, A3, instagram-post"}]},
+    {"name": "poster_evidence_age", "about": "Say whether market-intel.md is still fresh.", "script": "scripts/evidence_age.py",
+     "inputs": [{"name": "file", "required": true, "about": "market-intel.md"}]}
+  ]
+}

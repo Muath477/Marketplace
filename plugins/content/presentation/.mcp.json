@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "deck-tools": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/run_tools.mjs"
+      ]
+    }
+  }
+}

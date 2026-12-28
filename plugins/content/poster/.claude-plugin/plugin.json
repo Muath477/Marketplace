@@ -1,0 +1,27 @@
+{
+  "name": "poster",
+  "version": "5.0.0",
+  "description": "Arabic and English posters for any topic, for print and social media: idea, words, design, measured checks and motion versions.",
+  "author": {
+    "name": "Muath Al-Mutairi"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "arabic",
+    "campaign",
+    "deep-thinking",
+    "design",
+    "google-search",
+    "idea-validation",
+    "marketing",
+    "mcp",
+    "motion-poster",
+    "poster",
+    "print",
+    "rtl",
+    "theme-system",
+    "wcag",
+    "workflow"
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "muath",
-  "description": "Muath Al-Mutairi's plugin marketplace, Arabic first: job search, UI/UX design and learning. Each field has its own core plugins, plus partner plugins from other authors pinned to a checked commit.",
+  "description": "Muath Al-Mutairi's plugin marketplace, Arabic first: job search, UI/UX design, learning, content (video ads, posters, presentations) and engineering (code, GitHub, prompts, project mentoring). Each field has its own core plugins, plus partner plugins from other authors pinned to a checked commit.",
   "version": "1.0.0",
   "owner": {
     "name": "Muath Al-Mutairi",
@@ -708,6 +708,158 @@
       "homepage": "https://github.com/DrCatHicks/learning-opportunities",
       "repository": "https://github.com/DrCatHicks/learning-opportunities",
       "license": "CC-BY-4.0"
+    },
+    {
+      "name": "ad-montage",
+      "source": "./plugins/content/ad-montage",
+      "description": "Core. A full montage studio for any product, service, place or event: idea, hook, script, build, captions, every size and an independent check.",
+      "category": "content",
+      "tags": [
+        "core",
+        "agents",
+        "arabic",
+        "beat-sync",
+        "campaign",
+        "captions",
+        "deep-thinking"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "poster",
+      "source": "./plugins/content/poster",
+      "description": "Core. Arabic and English posters for any topic, for print and social media: idea, words, design, measured checks and motion versions.",
+      "category": "content",
+      "tags": [
+        "core",
+        "agents",
+        "arabic",
+        "campaign",
+        "deep-thinking",
+        "design",
+        "google-search"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "presentation",
+      "source": "./plugins/content/presentation",
+      "description": "Core. Make a presentation on any topic: storyline, slides, speaker notes, Arabic design, measured checks, PDF and PowerPoint.",
+      "category": "content",
+      "tags": [
+        "core",
+        "presentation",
+        "slides",
+        "deck",
+        "arabic",
+        "rtl",
+        "pptx"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "code",
+      "source": "./plugins/engineering/code",
+      "description": "Core. Write, review, simplify and debug short beginner-readable code, with a five-reviewer check before handover.",
+      "category": "engineering",
+      "tags": [
+        "core",
+        "code",
+        "code-style",
+        "code-gate",
+        "beginner-readable",
+        "tdd",
+        "refactoring"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "github",
+      "source": "./plugins/engineering/github",
+      "description": "Core. GitHub and git in one place under your own name only: account, profile, repos, commits, pull requests, issues and releases.",
+      "category": "engineering",
+      "tags": [
+        "core",
+        "github",
+        "git",
+        "commits",
+        "pull-requests",
+        "authorship",
+        "readme"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "prompt-engineering",
+      "source": "./plugins/engineering/prompt-engineering",
+      "description": "Core. Write, improve, fix and test prompts, explained simply for beginners in Arabic.",
+      "category": "engineering",
+      "tags": [
+        "core",
+        "prompt",
+        "prompt-engineering",
+        "beginner-friendly",
+        "human-gpt",
+        "white-arabic",
+        "llm"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "project-mentor",
+      "source": "./plugins/engineering/project-mentor",
+      "description": "Core. Asks you about your project like a technical expert, a mentor or an everyday person, and prepares you for the defense.",
+      "category": "engineering",
+      "tags": [
+        "core",
+        "mentor",
+        "tech-expert",
+        "project-review",
+        "interview",
+        "defense",
+        "arabic"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "muath-toolkit",
+      "source": "./plugins/engineering/muath-toolkit",
+      "description": "Core. Seven separate helpers: codebase map, file translation, technical drawing sets, blog visuals, startup planning, library docs and skill search.",
+      "category": "engineering",
+      "tags": [
+        "core",
+        "graphify",
+        "translation",
+        "diagrams",
+        "startup",
+        "context7",
+        "skills"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
     }
   ]
 }

@@ -1,0 +1,6 @@
+.layout-type .main{flex:1;display:flex;flex-direction:column;justify-content:center}
+.layout-type .headline{font-size:calc(var(--u)*17*var(--headline-scale));line-height:1.22;text-wrap:wrap}
+.layout-type .subhead{max-width:74%}
+.layout-type .poster__scrim{background:rgba(var(--bg-rgb),.55)}
+.layout-type .bottom{border-top:calc(var(--u)*0.5) solid var(--accent);padding-top:calc(var(--u)*2.5)}
+.layout-type .details{grid-template-columns:repeat(2,1fr)}

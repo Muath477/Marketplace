@@ -1,6 +1,6 @@
 # Muath's Marketplace
 
-Claude plugins built by **Muath Al-Mutairi** ([@Muath477](https://github.com/Muath477)), Arabic first, in three fields: job search, UI/UX design and learning. Each field has its own core plugins written here, plus partner plugins from other authors, each installed from its own repository at a checked commit.
+Claude plugins built by **Muath Al-Mutairi** ([@Muath477](https://github.com/Muath477)), Arabic first, in five fields: job search, UI/UX design, learning, content and engineering. Each field has its own core plugins written here, plus partner plugins from other authors, each installed from its own repository at a checked commit.
 
 ## Install
 
@@ -17,6 +17,8 @@ In Claude Code:
 /plugin install wazifa@muath
 /plugin install uiux-studio@muath
 /plugin install fahm@muath
+/plugin install poster@muath
+/plugin install code@muath
 ```
 
 On Claude Code 2.1.275 or later, one line adds the marketplace and the plugin together:
@@ -34,6 +36,14 @@ Install only the field you need. `uiux-studio` brings `ui-ux` with it, and `fahm
 | Job search | `/wazifa` | «هذي سيرتي، سو لي كل شي» |
 | UI/UX design | `/uiux-studio` | the product idea in one paragraph |
 | Learning | `/fahm`, or `/iq` for a topic | «اشرح لي كيف يشتغل الـ RAG» |
+| Video ads | `/ad-montage` | the product and where the ad will run |
+| Posters | `/poster` | the event or offer and the size |
+| Presentations | `/presentation` | the topic, the audience and the time |
+| Code | `/code` | the feature or the bug |
+| GitHub | `/github` | «رتب ريبوهاتي» or «سو PR» |
+| Prompts | `/prompt-engineering` | the prompt you want to build or fix |
+| Project defense | `/project-mentor` | «اسألني عن مشروعي» |
+| Helpers | `/muath-toolkit` | lists its seven helpers |
 
 ## Layout
 
@@ -42,6 +52,8 @@ Install only the field you need. `uiux-studio` brings `ui-ux` with it, and `fahm
 plugins/jobs/                     wazifa
 plugins/design/                   ui-ux, uiux-studio
 plugins/learning/                 fahm, iq, research-flow, eli12, study-brief, human-voice
+plugins/content/                  ad-montage, poster, presentation
+plugins/engineering/              code, github, prompt-engineering, project-mentor, muath-toolkit
 ```
 
 ## Job search
@@ -110,16 +122,38 @@ Partners:
 | `obsidian-visual-skills` | Excalidraw, Mermaid and Obsidian Canvas diagrams and mind maps from text | Axton Liu | [axtonliu/axton-obsidian-visual-skills](https://github.com/axtonliu/axton-obsidian-visual-skills) | MIT |
 | `learning-opportunities` | Short science-based exercises to understand code written with AI help | Dr. Cat Hicks | [DrCatHicks/learning-opportunities](https://github.com/DrCatHicks/learning-opportunities) | CC-BY-4.0 |
 
+## Content
+
+Video ads, posters and presentations, Arabic first, each with measured checks before export.
+
+| Plugin | What it does | Author | Source | License |
+|---|---|---|---|---|
+| `ad-montage` | A full montage studio for any product, service, place or event: idea, hook, script, build, captions, every size and an independent check | Muath Al-Mutairi | [`plugins/content/ad-montage`](plugins/content/ad-montage) | MIT |
+| `poster` | Arabic and English posters for any topic, for print and social media: idea, words, design, measured checks and motion versions | Muath Al-Mutairi | [`plugins/content/poster`](plugins/content/poster) | MIT |
+| `presentation` | Make a presentation on any topic: storyline, slides, speaker notes, Arabic design, measured checks, PDF and PowerPoint | Muath Al-Mutairi | [`plugins/content/presentation`](plugins/content/presentation) | MIT |
+
+## Engineering
+
+Short beginner-readable code, GitHub under your own name, prompts, and project defense practice.
+
+| Plugin | What it does | Author | Source | License |
+|---|---|---|---|---|
+| `code` | Write, review, simplify and debug short beginner-readable code, with a five-reviewer check before handover | Muath Al-Mutairi | [`plugins/engineering/code`](plugins/engineering/code) | MIT |
+| `github` | GitHub and git in one place under your own name only: account, profile, repos, commits, pull requests, issues and releases | Muath Al-Mutairi | [`plugins/engineering/github`](plugins/engineering/github) | MIT |
+| `prompt-engineering` | Write, improve, fix and test prompts, explained simply for beginners in Arabic | Muath Al-Mutairi | [`plugins/engineering/prompt-engineering`](plugins/engineering/prompt-engineering) | MIT |
+| `project-mentor` | Asks you about your project like a technical expert, a mentor or an everyday person, and prepares you for the defense | Muath Al-Mutairi | [`plugins/engineering/project-mentor`](plugins/engineering/project-mentor) | MIT |
+| `muath-toolkit` | Seven separate helpers: codebase map, file translation, technical drawing sets, blog visuals, startup planning, library docs and skill search | Muath Al-Mutairi | [`plugins/engineering/muath-toolkit`](plugins/engineering/muath-toolkit) | MIT |
+
 ## Partner plugins
 
 Partner plugins are not copied here. Each entry points to its author's repository at the commit checked on 2026-12-28, and belongs to its author. To move a partner to a newer commit, read what changed in its repository, update its `sha` in `.claude-plugin/marketplace.json`, then run `claude plugin validate .`.
 
 ## بالعربي
 
-هذا المستودع لمعاذ المطيري، ويجمع بلوقناته لـ Claude في مكان واحد. فيه ثلاث مجالات: البحث عن وظيفة، وتصميم الواجهات، والتعلم. كل مجال له بلوقنات أساسية مكتوبة هنا، ومعها بلوقنات شريكة من مطورين ثانين تنزل من مستودعاتهم.
+هذا المستودع لمعاذ المطيري، ويجمع بلوقناته لـ Claude في مكان واحد. فيه خمس مجالات: البحث عن وظيفة، وتصميم الواجهات، والتعلم، والمحتوى (إعلانات الفيديو والبوسترات والعروض)، والهندسة (الكود وقيت هب والبرومبتات والتجهيز لمناقشة المشروع). كل مجال له بلوقنات أساسية مكتوبة هنا، ومعها بلوقنات شريكة من مطورين ثانين تنزل من مستودعاتهم.
 
-تضيف المستودع مرة وحدة من صفحة **Plugins** في تطبيق Claude باختيار **Add marketplace**، وتكتب `Muath477/Marketplace`. بعدها ثبّت اللي تحتاجه بس: `wazifa` للوظيفة، و`uiux-studio` للتصميم، و`fahm` للتعلم.
+تضيف المستودع مرة وحدة من صفحة **Plugins** في تطبيق Claude باختيار **Add marketplace**، وتكتب `Muath477/Marketplace`. بعدها ثبّت اللي تحتاجه بس: `wazifa` للوظيفة، و`uiux-studio` للتصميم، و`fahm` للتعلم، و`poster` و`ad-montage` و`presentation` للمحتوى، و`code` و`github` للبرمجة.
 
 ## Rights
 
-Core plugins: Muath Al-Mutairi, MIT, see [LICENSE](LICENSE). The LinkedIn part of `wazifa` builds on `sergebulaev/linkedin-skills` and `Jakeschincariol/linkedin-agent-skill`, with their licenses in `plugins/jobs/wazifa/`. `ui-ux` ships axe-core 4.14.1 by Deque Systems under MPL-2.0, unchanged, with its license. Partner plugins belong to their authors under their own licenses.
+Core plugins: Muath Al-Mutairi, MIT, see [LICENSE](LICENSE). The LinkedIn part of `wazifa` builds on `sergebulaev/linkedin-skills` and `Jakeschincariol/linkedin-agent-skill`, with their licenses in `plugins/jobs/wazifa/`. `ui-ux` ships axe-core 4.14.1 by Deque Systems under MPL-2.0, unchanged, with its license. `poster` and `presentation` ship the segno QR library by Lars Heuer under BSD-3-Clause with its license, and fonts under the SIL Open Font License, listed in their `assets/fonts/LICENSES.txt`. Partner plugins belong to their authors under their own licenses.

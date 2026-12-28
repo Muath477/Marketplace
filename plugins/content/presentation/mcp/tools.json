@@ -1,0 +1,88 @@
+{
+  "server": "deck-tools",
+  "version": "1.6.0",
+  "tools": [
+    {
+      "name": "deck_status",
+      "about": "Show the stages of one deck and which is next.",
+      "script": "scripts/deck_flow.py",
+      "start": [
+        "status"
+      ],
+      "inputs": [
+        {
+          "name": "folder",
+          "about": "deck folder",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "deck_build",
+      "about": "Build deck.html from deck.json.",
+      "script": "scripts/deck_build.py",
+      "start": [
+        "build"
+      ],
+      "inputs": [
+        {
+          "name": "spec",
+          "about": "path to deck.json",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "deck_check",
+      "about": "Open the deck in a browser and measure overflow, contrast and type size.",
+      "script": "scripts/deck_check.py",
+      "inputs": [
+        {
+          "name": "html",
+          "about": "path to deck.html",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "deck_export",
+      "about": "Export the deck: pdf, png pictures, contact sheet, notes, or all.",
+      "script": "scripts/deck_export.py",
+      "inputs": [
+        {
+          "name": "kind",
+          "about": "what to export",
+          "required": true,
+          "choices": [
+            "pdf",
+            "png",
+            "sheet",
+            "notes",
+            "verify",
+            "all"
+          ]
+        },
+        {
+          "name": "html",
+          "about": "path to deck.html",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "deck_powerpoint",
+      "about": "Build the PowerPoint file from deck.json.",
+      "script": "scripts/deck_pptx.py",
+      "start": [
+        "build"
+      ],
+      "inputs": [
+        {
+          "name": "spec",
+          "about": "path to deck.json",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

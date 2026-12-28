@@ -1,0 +1,25 @@
+{
+  "name": "prompt-engineering",
+  "version": "2.2.0",
+  "description": "Write, improve, fix and test prompts, explained simply for beginners in Arabic.",
+  "author": {
+    "name": "Muath Al-Mutairi"
+  },
+  "license": "MIT",
+  "keywords": [
+    "prompt",
+    "prompt-engineering",
+    "beginner-friendly",
+    "human-gpt",
+    "white-arabic",
+    "llm",
+    "few-shot",
+    "evaluation",
+    "system-prompt",
+    "structured-output",
+    "arabic",
+    "agents",
+    "mcp",
+    "workflow"
+  ]
+}

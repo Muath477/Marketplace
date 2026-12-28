@@ -1,0 +1,3 @@
+.layout-bold .main{flex:1;display:flex;flex-direction:column;justify-content:center}
+.layout-bold .headline{font-size:calc(var(--u)*11*var(--headline-scale));line-height:1.25}
+.layout-bold .poster__scrim{background:linear-gradient(180deg,rgba(var(--bg-rgb),.7) 0%,rgba(var(--bg-rgb),.25) 45%,rgba(var(--bg-rgb),.92) 100%)}

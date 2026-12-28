@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "prompt-engineering-tools": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/prompt_tools_mcp.mjs"
+      ]
+    }
+  }
+}
