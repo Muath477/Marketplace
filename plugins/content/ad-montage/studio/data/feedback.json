@@ -1,0 +1,10 @@
+[
+  {"words": ["المزاج", "هادي", "حماسي", "السيناريو", "الإحساس", "الاحساس", "mood", "scenario"], "back_to": "mood", "meaning": "The feeling or the story is wrong. Talk again, fill a new mood card, and touch nothing until he says yes.", "keep": ["source", "brief", "market"]},
+  {"words": ["قديم", "dated", "old style", "outdated"], "back_to": "market", "meaning": "The style itself is dated. Start again from this year's market data, not from colours.", "keep": ["script", "sound", "shots"]},
+  {"words": ["تفاعلي", "ملفت", "ممل", "static", "boring", "not interactive"], "back_to": "samples", "meaning": "The picture does not move enough. Show new motion samples on the real product.", "keep": []},
+  {"words": ["إبداع", "ابداع", "more creative", "يشد", "تقليد"], "back_to": "idea", "meaning": "The idea must change, not the colours.", "keep": ["shots"]},
+  {"words": ["الترتيب", "الخطوط", "الحركة", "layout", "fonts"], "back_to": "market", "meaning": "Redesign from zero with fresh research and new fonts. Voice and script stay.", "keep": ["idea", "script", "sound", "shots"]},
+  {"words": ["أطول", "اطول", "نص أحسن", "نص احسن", "longer", "better script"], "back_to": "script", "meaning": "Write a new script first, then build on the new voice.", "keep": ["shots"]},
+  {"words": ["الصوت", "الموسيقى", "voice", "music"], "back_to": "sound", "meaning": "Fix the sound, then let every moment retime itself from the clock.", "keep": ["shots", "samples"]},
+  {"words": ["مشهد", "شيل", "هذا العنصر", "remove this", "this scene"], "back_to": "build", "meaning": "Remove that one element. Everything else stays.", "keep": []}
+]

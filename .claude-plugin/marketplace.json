@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
-  "name": "muath-13",
-  "description": "Muath Al-Mutairi's picks: 13 plugins across many fields, Arabic first where they are his. Jobs, design, posters, presentations, study, code and prompts from Muath, plus files, data, finance, marketing, product and legal from Anthropic, each pinned to a checked commit.",
+  "name": "muath-all",
+  "description": "Muath Al-Mutairi's marketplace for every field: 42 plugins. Jobs, design, learning, content and engineering from Muath, Arabic first, plus files, data, finance, marketing, product, legal, sales, small business, productivity, HR, operations and support from Anthropic, and checked partner plugins, each pinned to a commit.",
   "version": "1.0.0",
   "owner": {
     "name": "Muath Al-Mutairi",
@@ -47,6 +47,138 @@
       "license": "MIT"
     },
     {
+      "name": "uiux-studio",
+      "source": "./plugins/design/uiux-studio",
+      "description": "The expert front door: turns an idea into a brief and built screens through ui-ux, then gathers verified second opinions from the partner plugins you installed.",
+      "category": "design",
+      "tags": [
+        "core",
+        "expert",
+        "idea-to-ui",
+        "second-opinion"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT",
+      "dependencies": [
+        "ui-ux"
+      ]
+    },
+    {
+      "name": "fahm",
+      "source": "./plugins/learning/fahm",
+      "description": "Front door: organizes the idea into questions, sends it to iq, and ends with the gist in three lines and one drawing.",
+      "category": "learning",
+      "tags": [
+        "core",
+        "organize",
+        "gist"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT",
+      "dependencies": [
+        "iq",
+        "eli12"
+      ]
+    },
+    {
+      "name": "iq",
+      "source": "./plugins/learning/iq",
+      "description": "Studies a topic: research by a team of agents, explanation with drawings first in a human voice, sources at the end of the page.",
+      "category": "learning",
+      "tags": [
+        "core",
+        "study",
+        "research",
+        "diagrams"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      }
+    },
+    {
+      "name": "research-flow",
+      "source": "./plugins/learning/research-flow",
+      "description": "Research across websites, GitHub and public posts, with every claim checked against its source.",
+      "category": "learning",
+      "tags": [
+        "core",
+        "research",
+        "fact-check"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "eli12",
+      "source": "./plugins/learning/eli12",
+      "description": "Explains any topic, error or code so a 12-year-old gets it, in simple Arabic with everyday examples, plus a mini quiz.",
+      "category": "learning",
+      "tags": [
+        "core",
+        "explain",
+        "quiz"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "study-brief",
+      "source": "./plugins/learning/study-brief",
+      "description": "Explains academic topics from trusted sources in short, exam-ready Arabic, with comparisons and drills.",
+      "category": "learning",
+      "tags": [
+        "core",
+        "study",
+        "exam"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "human-voice",
+      "source": "./plugins/learning/human-voice",
+      "description": "Natural human writing in Arabic or English in your own voice, with a style check.",
+      "category": "learning",
+      "tags": [
+        "core",
+        "writing",
+        "voice"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "ad-montage",
+      "source": "./plugins/content/ad-montage",
+      "description": "A full montage studio for any product, service, place or event: idea, hook, script, build, captions, every size and an independent check.",
+      "category": "content",
+      "tags": [
+        "core",
+        "agents",
+        "arabic",
+        "beat-sync",
+        "campaign",
+        "captions",
+        "deep-thinking"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
       "name": "poster",
       "source": "./plugins/content/poster",
       "description": "Arabic and English posters for any topic, for print and social media: idea, words, design, measured checks and motion versions.",
@@ -85,21 +217,6 @@
       "license": "MIT"
     },
     {
-      "name": "iq",
-      "source": "./plugins/learning/iq",
-      "description": "Studies a topic: research by a team of agents, explanation with drawings first in a human voice, sources at the end of the page.",
-      "category": "learning",
-      "tags": [
-        "core",
-        "study",
-        "research",
-        "diagrams"
-      ],
-      "author": {
-        "name": "Muath Al-Mutairi"
-      }
-    },
-    {
       "name": "code",
       "source": "./plugins/engineering/code",
       "description": "Write, review, simplify and debug short beginner-readable code, with a five-reviewer check before handover.",
@@ -119,6 +236,25 @@
       "license": "MIT"
     },
     {
+      "name": "github",
+      "source": "./plugins/engineering/github",
+      "description": "GitHub and git in one place under your own name only: account, profile, repos, commits, pull requests, issues and releases.",
+      "category": "engineering",
+      "tags": [
+        "core",
+        "github",
+        "git",
+        "commits",
+        "pull-requests",
+        "authorship",
+        "readme"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
       "name": "prompt-engineering",
       "source": "./plugins/engineering/prompt-engineering",
       "description": "Write, improve, fix and test prompts, explained simply for beginners in Arabic.",
@@ -131,6 +267,44 @@
         "human-gpt",
         "white-arabic",
         "llm"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "project-mentor",
+      "source": "./plugins/engineering/project-mentor",
+      "description": "Asks you about your project like a technical expert, a mentor or an everyday person, and prepares you for the defense.",
+      "category": "engineering",
+      "tags": [
+        "core",
+        "mentor",
+        "tech-expert",
+        "project-review",
+        "interview",
+        "defense",
+        "arabic"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "muath-toolkit",
+      "source": "./plugins/engineering/muath-toolkit",
+      "description": "Seven separate helpers: codebase map, file translation, technical drawing sets, blog visuals, startup planning, library docs and skill search.",
+      "category": "engineering",
+      "tags": [
+        "core",
+        "graphify",
+        "translation",
+        "diagrams",
+        "startup",
+        "context7",
+        "skills"
       ],
       "author": {
         "name": "Muath Al-Mutairi"
@@ -273,6 +447,421 @@
       "homepage": "https://github.com/anthropics/knowledge-work-plugins",
       "repository": "https://github.com/anthropics/knowledge-work-plugins",
       "license": "Apache-2.0"
+    },
+    {
+      "name": "sales",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/knowledge-work-plugins.git",
+        "path": "sales",
+        "sha": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+      },
+      "description": "Anthropic's sales plugin: account research, call prep and follow-up, outreach drafts, pipeline and deal reviews.",
+      "category": "business",
+      "tags": [
+        "sales",
+        "outreach"
+      ],
+      "author": {
+        "name": "Anthropic"
+      },
+      "homepage": "https://github.com/anthropics/knowledge-work-plugins",
+      "repository": "https://github.com/anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "small-business",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/knowledge-work-plugins.git",
+        "path": "small-business",
+        "sha": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+      },
+      "description": "Anthropic's small business plugin: cash flow, invoices, payroll prep, proposals, social content and growth checks for a small shop or startup.",
+      "category": "business",
+      "tags": [
+        "startup",
+        "invoices",
+        "growth"
+      ],
+      "author": {
+        "name": "Anthropic"
+      },
+      "homepage": "https://github.com/anthropics/knowledge-work-plugins",
+      "repository": "https://github.com/anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "productivity",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/knowledge-work-plugins.git",
+        "path": "productivity",
+        "sha": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+      },
+      "description": "Anthropic's productivity plugin: task lists, daily planning and a memory of the context that matters to you.",
+      "category": "productivity",
+      "tags": [
+        "tasks",
+        "planning"
+      ],
+      "author": {
+        "name": "Anthropic"
+      },
+      "homepage": "https://github.com/anthropics/knowledge-work-plugins",
+      "repository": "https://github.com/anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "human-resources",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/knowledge-work-plugins.git",
+        "path": "human-resources",
+        "sha": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+      },
+      "description": "Anthropic's HR plugin: job posts, interview kits, onboarding plans, performance reviews and policy questions.",
+      "category": "business",
+      "tags": [
+        "hiring",
+        "onboarding"
+      ],
+      "author": {
+        "name": "Anthropic"
+      },
+      "homepage": "https://github.com/anthropics/knowledge-work-plugins",
+      "repository": "https://github.com/anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "operations",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/knowledge-work-plugins.git",
+        "path": "operations",
+        "sha": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+      },
+      "description": "Anthropic's operations plugin: process documents, runbooks, risk assessments, vendor reviews and status reports.",
+      "category": "business",
+      "tags": [
+        "process",
+        "runbook"
+      ],
+      "author": {
+        "name": "Anthropic"
+      },
+      "homepage": "https://github.com/anthropics/knowledge-work-plugins",
+      "repository": "https://github.com/anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "customer-support",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/knowledge-work-plugins.git",
+        "path": "customer-support",
+        "sha": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+      },
+      "description": "Anthropic's support plugin: ticket triage, reply drafts, escalations and a knowledge base.",
+      "category": "business",
+      "tags": [
+        "support",
+        "tickets"
+      ],
+      "author": {
+        "name": "Anthropic"
+      },
+      "homepage": "https://github.com/anthropics/knowledge-work-plugins",
+      "repository": "https://github.com/anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "job-hunt-skills",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Remotivated/job-hunt-skills.git",
+        "path": "plugins/job-hunt-skills",
+        "sha": "5440ac9f1511dba3294bcc382d08c10753d8f3ce"
+      },
+      "description": "Claim check for invented facts, resume audit, company research, cover letters and interview coach.",
+      "category": "jobs",
+      "tags": [
+        "cv",
+        "claim-check",
+        "research"
+      ],
+      "author": {
+        "name": "Remotivated"
+      },
+      "homepage": "https://github.com/Remotivated/job-hunt-skills",
+      "repository": "https://github.com/Remotivated/job-hunt-skills",
+      "license": "MIT"
+    },
+    {
+      "name": "resume-skills",
+      "source": {
+        "source": "github",
+        "repo": "Paramchoudhary/ResumeSkills",
+        "sha": "74ae19e7c62b0516d1c298328e5544976c12da5d"
+      },
+      "description": "22 resume skills: ATS check, numbers in bullets, job post analysis, copy-ready form answers, salary and offer preparation.",
+      "category": "jobs",
+      "tags": [
+        "cv",
+        "ats",
+        "salary"
+      ],
+      "author": {
+        "name": "Param Choudhary"
+      },
+      "homepage": "https://github.com/Paramchoudhary/ResumeSkills",
+      "repository": "https://github.com/Paramchoudhary/ResumeSkills",
+      "license": "MIT"
+    },
+    {
+      "name": "swe-interview-coach",
+      "source": {
+        "source": "github",
+        "repo": "kirilxd/swe-interview-coach",
+        "sha": "97e4265abd4b559f47776378a1316765e332129e"
+      },
+      "description": "Software interview practice: STAR stories, system design on a local canvas, coding mocks with a local test harness.",
+      "category": "jobs",
+      "tags": [
+        "interview",
+        "system-design",
+        "coding"
+      ],
+      "author": {
+        "name": "kirilxd"
+      },
+      "homepage": "https://github.com/kirilxd/swe-interview-coach",
+      "repository": "https://github.com/kirilxd/swe-interview-coach",
+      "license": "MIT"
+    },
+    {
+      "name": "algo-sensei",
+      "source": {
+        "source": "github",
+        "repo": "karanb192/algo-sensei",
+        "sha": "25ea970f82c545d8a665f402da908af0ef9a72b9"
+      },
+      "description": "Data structures and LeetCode mentor with progressive hints and mock rounds.",
+      "category": "jobs",
+      "tags": [
+        "interview",
+        "coding",
+        "dsa"
+      ],
+      "author": {
+        "name": "karanb192"
+      },
+      "homepage": "https://github.com/karanb192/algo-sensei",
+      "repository": "https://github.com/karanb192/algo-sensei",
+      "license": "MIT",
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "frontend-design",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/claude-plugins-official.git",
+        "path": "plugins/frontend-design",
+        "sha": "c9308d8f85c0dd11919e9c9620743e5246980241"
+      },
+      "description": "Anthropic's skill for distinct, production-grade frontend work that avoids generic AI looks.",
+      "category": "design",
+      "tags": [
+        "build",
+        "generator",
+        "frontend"
+      ],
+      "author": {
+        "name": "Anthropic"
+      },
+      "homepage": "https://github.com/anthropics/claude-plugins-official",
+      "repository": "https://github.com/anthropics/claude-plugins-official",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "impeccable",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/pbakaus/impeccable.git",
+        "path": "plugin",
+        "sha": "4216d6b1d942f86182a098b63badabaff4019138"
+      },
+      "description": "One skill with 24 design commands, such as audit, critique, polish and typeset, and an anti-pattern detector.",
+      "category": "design",
+      "tags": [
+        "review",
+        "polish",
+        "anti-slop"
+      ],
+      "author": {
+        "name": "Paul Bakaus"
+      },
+      "homepage": "https://github.com/pbakaus/impeccable",
+      "repository": "https://github.com/pbakaus/impeccable",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": {
+        "source": "github",
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "sha": "336a501bafa5d34c3d91f39b45d35636d410252b"
+      },
+      "description": "Searchable local base of UI styles, palettes, font pairings, charts and stack rules.",
+      "category": "design",
+      "tags": [
+        "build",
+        "reference",
+        "palettes",
+        "typography"
+      ],
+      "author": {
+        "name": "nextlevelbuilder"
+      },
+      "homepage": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "license": "MIT"
+    },
+    {
+      "name": "web-quality-skills",
+      "source": {
+        "source": "github",
+        "repo": "addyosmani/web-quality-skills",
+        "sha": "afa8da942115f2961fdbfa80807ea0b232ff6c00"
+      },
+      "description": "Measured Lighthouse, Core Web Vitals, WCAG 2.2, SEO and best-practice checks.",
+      "category": "design",
+      "tags": [
+        "review",
+        "performance",
+        "lighthouse",
+        "quality"
+      ],
+      "author": {
+        "name": "Addy Osmani"
+      },
+      "homepage": "https://github.com/addyosmani/web-quality-skills",
+      "repository": "https://github.com/addyosmani/web-quality-skills",
+      "license": "MIT"
+    },
+    {
+      "name": "figma",
+      "source": {
+        "source": "github",
+        "repo": "figma/mcp-server-guide",
+        "sha": "e72fb1f3551281c6e044c1fc6fcdb7e70317ff1e"
+      },
+      "description": "Figma MCP server and skills for design-to-code and code-to-design. Needs a Figma account.",
+      "category": "design",
+      "tags": [
+        "tools",
+        "figma",
+        "mcp"
+      ],
+      "author": {
+        "name": "Figma"
+      },
+      "homepage": "https://github.com/figma/mcp-server-guide",
+      "repository": "https://github.com/figma/mcp-server-guide"
+    },
+    {
+      "name": "canva",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/canva-sdks/canva-skills.git",
+        "path": "plugins/canva",
+        "sha": "ffc3ebd735436f53bd6c5bf2e4cb2dc188b613cf"
+      },
+      "description": "Canva MCP and skills to create, edit, resize and brand-check designs. Needs a Canva account.",
+      "category": "design",
+      "tags": [
+        "tools",
+        "canva",
+        "mcp",
+        "marketing"
+      ],
+      "author": {
+        "name": "Canva"
+      },
+      "homepage": "https://github.com/canva-sdks/canva-skills",
+      "repository": "https://github.com/canva-sdks/canva-skills",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "teach",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/mattpocock/skills.git",
+        "path": "skills/productivity",
+        "sha": "558baad362af1352fb24c7998d758ba15ed8d581"
+      },
+      "description": "A teacher across many sessions: mission, lessons, learning records and resources. Includes wait-what to re-explain an answer simply.",
+      "category": "learning",
+      "tags": [
+        "learning",
+        "tutor",
+        "course"
+      ],
+      "author": {
+        "name": "Matt Pocock"
+      },
+      "homepage": "https://github.com/mattpocock/skills",
+      "repository": "https://github.com/mattpocock/skills",
+      "license": "MIT",
+      "skills": [
+        "./teach",
+        "./wait-what"
+      ]
+    },
+    {
+      "name": "visual-explainer",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/nicobailon/visual-explainer.git",
+        "path": "plugins/visual-explainer",
+        "sha": "916b21212eac7ed002d00ef5dd12695099775521"
+      },
+      "description": "HTML pages with diagrams, comparison tables, slides and data tables.",
+      "category": "learning",
+      "tags": [
+        "diagrams",
+        "html"
+      ],
+      "author": {
+        "name": "nicobailon"
+      },
+      "homepage": "https://github.com/nicobailon/visual-explainer",
+      "repository": "https://github.com/nicobailon/visual-explainer",
+      "license": "MIT"
+    },
+    {
+      "name": "learning-opportunities",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/DrCatHicks/learning-opportunities.git",
+        "path": "learning-opportunities",
+        "sha": "2dee72c8c4a2640d1f8031b1eb3cf534b91b0a93"
+      },
+      "description": "Short science-based exercises to understand code written with AI help.",
+      "category": "learning",
+      "tags": [
+        "learning",
+        "coding",
+        "practice"
+      ],
+      "author": {
+        "name": "Dr. Cat Hicks"
+      },
+      "homepage": "https://github.com/DrCatHicks/learning-opportunities",
+      "repository": "https://github.com/DrCatHicks/learning-opportunities",
+      "license": "CC-BY-4.0"
     }
   ]
 }

@@ -1,0 +1,31 @@
+{
+  "checked": "2026-12-17",
+  "frame": [1080, 1920],
+  "note": "paid = published ad guidance. organic = working estimate, no platform publishes official numbers for normal posts. column = button column on the lower side of the frame; on TikTok it mirrors for right-to-left ads, so keep both lower sides clear of text.",
+  "platforms": {
+    "tiktok": {
+      "paid": {"top": 240, "bottom": 660, "left": 120, "right": 120},
+      "organic": {"top": 110, "bottom": 370, "left": 60, "right": 120},
+      "column": {"width": 300, "from_y": 840},
+      "source": "https://www.manypixels.co/blog/social-media-design/tiktok-ad-specs"
+    },
+    "reels": {
+      "paid": {"top": 269, "bottom": 672, "left": 65, "right": 65},
+      "organic": {"top": 210, "bottom": 370, "left": 60, "right": 90},
+      "column": null,
+      "source": "https://www.upload-post.com/tools/safe-zone-checker/"
+    },
+    "shorts": {
+      "paid": {"top": 288, "bottom": 672, "left": 48, "right": 192},
+      "organic": {"top": 150, "bottom": 420, "left": 48, "right": 120},
+      "column": null,
+      "source": "https://adwave.com/tools/safe-zones"
+    },
+    "snapchat": {
+      "paid": {"top": 192, "bottom": 672, "left": 65, "right": 65},
+      "organic": {"top": 150, "bottom": 330, "left": 65, "right": 65},
+      "column": {"width": 162, "from_y": 1056},
+      "source": "https://adkit.so/tools/safe-zones/snapchat"
+    }
+  }
+}

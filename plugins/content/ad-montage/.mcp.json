@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "ad-montage-tools": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/ad_montage_mcp.mjs"
+      ]
+    },
+    "google-search": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/google_search_mcp.mjs"
+      ],
+      "env": {
+        "GOOGLE_API_KEY": "${GOOGLE_API_KEY:-}",
+        "GOOGLE_CSE_ID": "${GOOGLE_CSE_ID:-}",
+        "SERPER_API_KEY": "${SERPER_API_KEY:-}"
+      }
+    },
+    "montage-studio": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/run_tools.mjs"
+      ]
+    }
+  }
+}

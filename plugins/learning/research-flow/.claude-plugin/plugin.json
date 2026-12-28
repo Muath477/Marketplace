@@ -1,0 +1,16 @@
+{
+  "name": "research-flow",
+  "version": "0.3.0",
+  "description": "Research across websites, GitHub and public posts, with every claim checked against its source.",
+  "author": {
+    "name": "Muath Al-Mutairi"
+  },
+  "keywords": [
+    "research",
+    "web",
+    "github",
+    "social",
+    "citations",
+    "arabic"
+  ]
+}
