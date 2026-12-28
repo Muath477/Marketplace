@@ -1,6 +1,6 @@
 {
   "name": "presentation",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Make a presentation on any topic: storyline, slides, speaker notes, Arabic design, measured checks, PDF and PowerPoint.",
   "author": {
     "name": "Muath Al-Mutairi"
@@ -14,5 +14,24 @@
     "rtl",
     "pptx",
     "pdf"
-  ]
+  ],
+  "userConfig": {
+    "reply_language": {
+      "type": "string",
+      "title": "Reply language",
+      "description": "Language of replies to you: ar for Arabic, en for English, both for Arabic then English. The deck language still comes from the brief.",
+      "options": [
+        "ar",
+        "en",
+        "both"
+      ],
+      "default": "ar"
+    },
+    "talk_minutes": {
+      "type": "number",
+      "title": "Talk length in minutes",
+      "description": "Length of the talk when the brief names none. It sets the slide count, the notes length and the rehearsal timing check.",
+      "default": 15
+    }
+  }
 }

@@ -1,6 +1,6 @@
 {
   "name": "iq",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "دراسة: بحث شامل بفريق وكلاء، شرح بالرسمات بأسلوب بشري، والمصادر في آخر الصفحة.",
   "author": {
     "name": "Muath Al-Mutairi"
@@ -11,5 +11,21 @@
     "arabic",
     "explain",
     "diagrams"
-  ]
+  ],
+  "userConfig": {
+    "reply_language": {
+      "type": "string",
+      "title": "Page language",
+      "description": "Language of the study page and the replies: ar, en or both (Arabic page with the English terms kept beside them).",
+      "default": "ar",
+      "options": ["ar", "en", "both"]
+    },
+    "depth": {
+      "type": "string",
+      "title": "Study depth",
+      "description": "quick: three questions. standard: five questions. deep: seven questions and the iq-deep-study workflow with three fact checkers.",
+      "default": "standard",
+      "options": ["quick", "standard", "deep"]
+    }
+  }
 }

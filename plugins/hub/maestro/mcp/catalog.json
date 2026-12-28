@@ -1,0 +1,436 @@
+{
+ "marketplace": "muath-all",
+ "source": "Muath477/Marketplace#muath-all",
+ "plugins": [
+  {
+   "name": "wazifa",
+   "field": "jobs",
+   "about": "The whole job search in Arabic and English: CV built in the order HR reads it, one CV per job, applying after your approval, interviews, LinkedIn and GitHub. Also tests startup ideas (score out of 50, market research, cheapest test) and writes in your own human voice.",
+   "words_ar": "وظيفة سيرة ذاتية سي في cv تقديم مقابلة لينكدإن لينكدان قيت هب بروفايل فكرة مشروع ستارت اب اختبار فكرة",
+   "words_en": "core cv ats saudi arabic linkedin interview second-opinion wazifa",
+   "start": "/wazifa",
+   "install": "/plugin install wazifa@muath-all",
+   "author": "Muath Al-Mutairi"
+  },
+  {
+   "name": "ui-ux",
+   "field": "design",
+   "about": "Arabic-first interface design from the first scan to finished screens: live market research, three directions, locked tokens, measured browser checks and six independent checkers.",
+   "words_ar": "تصميم واجهة واجهات شاشة شاشات تطبيق موقع تجربة مستخدم ألوان خط",
+   "words_en": "core arabic rtl build polish audit ui ux",
+   "start": "/ui-ux",
+   "install": "/plugin install ui-ux@muath-all",
+   "author": "Muath Al-Mutairi"
+  },
+  {
+   "name": "uiux-studio",
+   "field": "design",
+   "about": "The expert front door: turns an idea into a brief and built screens through ui-ux, then gathers verified second opinions from the partner plugins you installed.",
+   "words_ar": "فكرة تطبيق تصميم شاشات من الصفر استوديو واجهات",
+   "words_en": "core expert idea-to-ui second-opinion uiux studio",
+   "start": "/uiux-studio",
+   "install": "/plugin install uiux-studio@muath-all",
+   "author": "Muath Al-Mutairi"
+  },
+  {
+   "name": "fahm",
+   "field": "learning",
+   "about": "Front door: organizes the idea into questions, sends it to iq, and ends with the gist in three lines and one drawing.",
+   "words_ar": "افهم ما فهمت سؤال شرح تعلم",
+   "words_en": "core organize gist fahm",
+   "start": "/fahm",
+   "install": "/plugin install fahm@muath-all",
+   "author": "Muath Al-Mutairi"
+  },
+  {
+   "name": "iq",
+   "field": "learning",
+   "about": "Studies a topic: research by a team of agents, explanation with drawings first in a human voice, sources at the end of the page.",
+   "words_ar": "ادرس موضوع ابحث واشرح دليل دراسة رسمات",
+   "words_en": "core study research diagrams iq",
+   "start": "/iq",
+   "install": "/plugin install iq@muath-all",
+   "author": "Muath Al-Mutairi"
+  },
+  {
+   "name": "research-flow",
+   "field": "learning",
+   "about": "Research across websites, GitHub and public posts, with every claim checked against its source.",
+   "words_ar": "بحث مصادر تحقق ابحث في النت قيت هب آراء الناس",
+   "words_en": "core research fact-check research flow",
+   "start": "/research-flow",
+   "install": "/plugin install research-flow@muath-all",
+   "author": "Muath Al-Mutairi"
+  },
+  {
+   "name": "eli12",
+   "field": "learning",
+   "about": "Explains any topic, error or code so a 12-year-old gets it, in simple Arabic with everyday examples, plus a mini quiz.",
+   "words_ar": "اشرح ببساطة بسط مبتدئ كأني طفل مثال",
+   "words_en": "core explain quiz eli12",
+   "start": "/eli12",
+   "install": "/plugin install eli12@muath-all",
+   "author": "Muath Al-Mutairi"
+  },
+  {
+   "name": "study-brief",
+   "field": "learning",
+   "about": "Explains academic topics from trusted sources in short, exam-ready Arabic, with comparisons and drills.",
+   "words_ar": "مذاكرة اختبار امتحان ملخص سلايدات فصل أسئلة",
+   "words_en": "core study exam study brief",
+   "start": "/study-brief",
+   "install": "/plugin install study-brief@muath-all",
+   "author": "Muath Al-Mutairi"
+  },
+  {
+   "name": "human-voice",
+   "field": "learning",
+   "about": "Natural human writing in Arabic or English in your own voice, with a style check.",
+   "words_ar": "كتابة أسلوب بشري صياغة إيميل رسالة بوست واتساب",
+   "words_en": "core writing voice human voice",
+   "start": "/human-voice",
+   "install": "/plugin install human-voice@muath-all",
+   "author": "Muath Al-Mutairi"
+  },
+  {
+   "name": "ad-montage",
+   "field": "content",
+   "about": "A full montage studio for any product, service, place or event: idea, hook, script, build, captions, every size and an independent check.",
+   "words_ar": "إعلان فيديو مونتاج ريلز تيك توك سناب سكربت",
+   "words_en": "core agents arabic beat-sync campaign captions deep-thinking ad montage",
+   "start": "/ad-montage",
+   "install": "/plugin install ad-montage@muath-all",
+   "author": "Muath Al-Mutairi"
+  },
+  {
+   "name": "poster",
+   "field": "content",
+   "about": "Arabic and English posters for any topic, for print and social media: idea, words, design, measured checks and motion versions.",
+   "words_ar": "بوستر ملصق إعلان مطبوع ستوري تصميم بوستر",
+   "words_en": "core agents arabic campaign deep-thinking design google-search poster",
+   "start": "/poster",
+   "install": "/plugin install poster@muath-all",
+   "author": "Muath Al-Mutairi"
+  },
+  {
+   "name": "presentation",
+   "field": "content",
+   "about": "Make a presentation on any topic: storyline, slides, speaker notes, Arabic design, measured checks, PDF and PowerPoint.",
+   "words_ar": "عرض تقديمي برزنتيشن شرائح سلايدات بوربوينت",
+   "words_en": "core presentation slides deck arabic rtl pptx presentation",
+   "start": "/presentation",
+   "install": "/plugin install presentation@muath-all",
+   "author": "Muath Al-Mutairi"
+  },
+  {
+   "name": "code",
+   "field": "engineering",
+   "about": "Write, review, simplify and debug short beginner-readable code, with a five-reviewer check before handover.",
+   "words_ar": "كود برمجة برمج خطأ باق ديباق اختبار",
+   "words_en": "core code code-style code-gate beginner-readable tdd refactoring code",
+   "start": "/code",
+   "install": "/plugin install code@muath-all",
+   "author": "Muath Al-Mutairi"
+  },
+  {
+   "name": "github",
+   "field": "engineering",
+   "about": "GitHub and git in one place under your own name only: account, profile, repos, commits, pull requests, issues and releases.",
+   "words_ar": "قيت هب ريبو كوميت بول ريكوست ريليز",
+   "words_en": "core github git commits pull-requests authorship readme github",
+   "start": "/github",
+   "install": "/plugin install github@muath-all",
+   "author": "Muath Al-Mutairi"
+  },
+  {
+   "name": "prompt-engineering",
+   "field": "engineering",
+   "about": "Write, improve, fix and test prompts, explained simply for beginners in Arabic.",
+   "words_ar": "برومبت بروموت تعليمات للذكاء نموذج لغوي",
+   "words_en": "core prompt prompt-engineering beginner-friendly human-gpt white-arabic llm prompt engineering",
+   "start": "/prompt-engineering",
+   "install": "/plugin install prompt-engineering@muath-all",
+   "author": "Muath Al-Mutairi"
+  },
+  {
+   "name": "project-mentor",
+   "field": "engineering",
+   "about": "Asks you about your project like a technical expert, a mentor or an everyday person, and prepares you for the defense.",
+   "words_ar": "مناقشة مشروع دفاع مشروع التخرج أسئلة اللجنة",
+   "words_en": "core mentor tech-expert project-review interview defense arabic project mentor",
+   "start": "/project-mentor",
+   "install": "/plugin install project-mentor@muath-all",
+   "author": "Muath Al-Mutairi"
+  },
+  {
+   "name": "muath-toolkit",
+   "field": "engineering",
+   "about": "Seven separate helpers: codebase map, file translation, technical drawing sets, blog visuals, startup planning, library docs and skill search.",
+   "words_ar": "أدوات ترجمة ملف خريطة كود رسومات تقنية سكلز آمنة",
+   "words_en": "core graphify translation diagrams startup context7 skills muath toolkit",
+   "start": "/muath-toolkit",
+   "install": "/plugin install muath-toolkit@muath-all",
+   "author": "Muath Al-Mutairi"
+  },
+  {
+   "name": "document-skills",
+   "field": "files",
+   "about": "Anthropic's file skills: create, read and edit Word, Excel, PowerPoint and PDF files with formulas, tracked changes, forms and layouts kept.",
+   "words_ar": "وورد اكسل إكسل بوربوينت pdf ملف جدول مستند",
+   "words_en": "word excel powerpoint pdf document skills",
+   "start": "ask for it by name (document-skills)",
+   "install": "/plugin install document-skills@muath-all",
+   "author": "Anthropic"
+  },
+  {
+   "name": "data",
+   "field": "data",
+   "about": "Anthropic's data plugin: explore a dataset, write SQL, statistics, charts and dashboards, and check the numbers before you share them.",
+   "words_ar": "بيانات تحليل جدول اس كيو ال sql رسم بياني داشبورد إحصاء",
+   "words_en": "sql analysis charts data",
+   "start": "ask for it by name (data)",
+   "install": "/plugin install data@muath-all",
+   "author": "Anthropic"
+  },
+  {
+   "name": "finance",
+   "field": "finance",
+   "about": "Anthropic's finance plugin: journal entries, reconciliation, financial statements, variance analysis and month-end close.",
+   "words_ar": "مالية محاسبة قوائم مالية قيد ميزانية تسوية",
+   "words_en": "accounting statements finance",
+   "start": "ask for it by name (finance)",
+   "install": "/plugin install finance@muath-all",
+   "author": "Anthropic"
+  },
+  {
+   "name": "marketing",
+   "field": "marketing",
+   "about": "Anthropic's marketing plugin: campaign plans, content drafts, email sequences, SEO audits, competitor briefs and performance reports.",
+   "words_ar": "تسويق حملة محتوى سيو seo بريد تسويقي منافسين",
+   "words_en": "campaigns seo content marketing",
+   "start": "ask for it by name (marketing)",
+   "install": "/plugin install marketing@muath-all",
+   "author": "Anthropic"
+  },
+  {
+   "name": "product-management",
+   "field": "product",
+   "about": "Anthropic's product plugin: feature specs, roadmaps, sprint planning, user research synthesis and stakeholder updates.",
+   "words_ar": "منتج مواصفات spec خارطة طريق سبرنت أبحاث مستخدمين",
+   "words_en": "specs roadmap research product management",
+   "start": "ask for it by name (product-management)",
+   "install": "/plugin install product-management@muath-all",
+   "author": "Anthropic"
+  },
+  {
+   "name": "legal",
+   "field": "legal",
+   "about": "Anthropic's legal plugin: contract review, NDA triage, risk assessment and compliance checks. A first pass, not legal advice.",
+   "words_ar": "قانون عقد عقود اتفاقية سرية nda امتثال مخاطر",
+   "words_en": "contracts nda compliance legal",
+   "start": "ask for it by name (legal)",
+   "install": "/plugin install legal@muath-all",
+   "author": "Anthropic"
+  },
+  {
+   "name": "sales",
+   "field": "business",
+   "about": "Anthropic's sales plugin: account research, call prep and follow-up, outreach drafts, pipeline and deal reviews.",
+   "words_ar": "مبيعات عميل مكالمة صفقة عرض سعر",
+   "words_en": "sales outreach sales",
+   "start": "ask for it by name (sales)",
+   "install": "/plugin install sales@muath-all",
+   "author": "Anthropic"
+  },
+  {
+   "name": "small-business",
+   "field": "business",
+   "about": "Anthropic's small business plugin: cash flow, invoices, payroll prep, proposals, social content and growth checks for a small shop or startup.",
+   "words_ar": "مشروع صغير متجر فاتورة فواتير رواتب تدفق نقدي ضريبة",
+   "words_en": "startup invoices growth small business",
+   "start": "ask for it by name (small-business)",
+   "install": "/plugin install small-business@muath-all",
+   "author": "Anthropic"
+  },
+  {
+   "name": "productivity",
+   "field": "productivity",
+   "about": "Anthropic's productivity plugin: task lists, daily planning and a memory of the context that matters to you.",
+   "words_ar": "مهام تنظيم يومي إنتاجية خطة اليوم",
+   "words_en": "tasks planning productivity",
+   "start": "ask for it by name (productivity)",
+   "install": "/plugin install productivity@muath-all",
+   "author": "Anthropic"
+  },
+  {
+   "name": "human-resources",
+   "field": "business",
+   "about": "Anthropic's HR plugin: job posts, interview kits, onboarding plans, performance reviews and policy questions.",
+   "words_ar": "موارد بشرية توظيف إعلان وظيفة تقييم أداء موظف",
+   "words_en": "hiring onboarding human resources",
+   "start": "ask for it by name (human-resources)",
+   "install": "/plugin install human-resources@muath-all",
+   "author": "Anthropic"
+  },
+  {
+   "name": "operations",
+   "field": "business",
+   "about": "Anthropic's operations plugin: process documents, runbooks, risk assessments, vendor reviews and status reports.",
+   "words_ar": "عمليات توثيق إجراء مخاطر مورد تقرير حالة",
+   "words_en": "process runbook operations",
+   "start": "ask for it by name (operations)",
+   "install": "/plugin install operations@muath-all",
+   "author": "Anthropic"
+  },
+  {
+   "name": "customer-support",
+   "field": "business",
+   "about": "Anthropic's support plugin: ticket triage, reply drafts, escalations and a knowledge base.",
+   "words_ar": "دعم عملاء شكوى تذكرة رد على عميل",
+   "words_en": "support tickets customer support",
+   "start": "ask for it by name (customer-support)",
+   "install": "/plugin install customer-support@muath-all",
+   "author": "Anthropic"
+  },
+  {
+   "name": "job-hunt-skills",
+   "field": "jobs",
+   "about": "Claim check for invented facts, resume audit, company research, cover letters and interview coach.",
+   "words_ar": "بحث عن عمل سيرة تحقق مقابلة شركة",
+   "words_en": "cv claim-check research job hunt skills",
+   "start": "ask for it by name (job-hunt-skills)",
+   "install": "/plugin install job-hunt-skills@muath-all",
+   "author": "Remotivated"
+  },
+  {
+   "name": "resume-skills",
+   "field": "jobs",
+   "about": "22 resume skills: ATS check, numbers in bullets, job post analysis, copy-ready form answers, salary and offer preparation.",
+   "words_ar": "سيرة ذاتية ats كلمات مفتاحية",
+   "words_en": "cv ats salary resume skills",
+   "start": "ask for it by name (resume-skills)",
+   "install": "/plugin install resume-skills@muath-all",
+   "author": "Param Choudhary"
+  },
+  {
+   "name": "swe-interview-coach",
+   "field": "jobs",
+   "about": "Software interview practice: STAR stories, system design on a local canvas, coding mocks with a local test harness.",
+   "words_ar": "مقابلة برمجة system design",
+   "words_en": "interview system-design coding swe interview coach",
+   "start": "ask for it by name (swe-interview-coach)",
+   "install": "/plugin install swe-interview-coach@muath-all",
+   "author": "kirilxd"
+  },
+  {
+   "name": "algo-sensei",
+   "field": "jobs",
+   "about": "Data structures and LeetCode mentor with progressive hints and mock rounds.",
+   "words_ar": "خوارزميات هياكل بيانات ليت كود",
+   "words_en": "interview coding dsa algo sensei",
+   "start": "ask for it by name (algo-sensei)",
+   "install": "/plugin install algo-sensei@muath-all",
+   "author": "karanb192"
+  },
+  {
+   "name": "frontend-design",
+   "field": "design",
+   "about": "Anthropic's skill for distinct, production-grade frontend work that avoids generic AI looks.",
+   "words_ar": "واجهة أمامية frontend تصميم مميز",
+   "words_en": "build generator frontend frontend design",
+   "start": "ask for it by name (frontend-design)",
+   "install": "/plugin install frontend-design@muath-all",
+   "author": "Anthropic"
+  },
+  {
+   "name": "impeccable",
+   "field": "design",
+   "about": "One skill with 24 design commands, such as audit, critique, polish and typeset, and an anti-pattern detector.",
+   "words_ar": "تلميع تصميم مراجعة واجهة",
+   "words_en": "review polish anti-slop impeccable",
+   "start": "ask for it by name (impeccable)",
+   "install": "/plugin install impeccable@muath-all",
+   "author": "Paul Bakaus"
+  },
+  {
+   "name": "ui-ux-pro-max",
+   "field": "design",
+   "about": "Searchable local base of UI styles, palettes, font pairings, charts and stack rules.",
+   "words_ar": "أنماط تصميم ألوان خطوط",
+   "words_en": "build reference palettes typography ui ux pro max",
+   "start": "ask for it by name (ui-ux-pro-max)",
+   "install": "/plugin install ui-ux-pro-max@muath-all",
+   "author": "nextlevelbuilder"
+  },
+  {
+   "name": "web-quality-skills",
+   "field": "design",
+   "about": "Measured Lighthouse, Core Web Vitals, WCAG 2.2, SEO and best-practice checks.",
+   "words_ar": "أداء موقع lighthouse وصول seo",
+   "words_en": "review performance lighthouse quality web quality skills",
+   "start": "ask for it by name (web-quality-skills)",
+   "install": "/plugin install web-quality-skills@muath-all",
+   "author": "Addy Osmani"
+  },
+  {
+   "name": "figma",
+   "field": "design",
+   "about": "Figma MCP server and skills for design-to-code and code-to-design. Needs a Figma account.",
+   "words_ar": "فيقما figma",
+   "words_en": "tools figma mcp figma",
+   "start": "ask for it by name (figma)",
+   "install": "/plugin install figma@muath-all",
+   "author": "Figma"
+  },
+  {
+   "name": "canva",
+   "field": "design",
+   "about": "Canva MCP and skills to create, edit, resize and brand-check designs. Needs a Canva account.",
+   "words_ar": "كانفا canva تصميم",
+   "words_en": "tools canva mcp marketing canva",
+   "start": "ask for it by name (canva)",
+   "install": "/plugin install canva@muath-all",
+   "author": "Canva"
+  },
+  {
+   "name": "teach",
+   "field": "learning",
+   "about": "A teacher across many sessions: mission, lessons, learning records and resources. Includes wait-what to re-explain an answer simply.",
+   "words_ar": "معلم دروس خطة تعلم",
+   "words_en": "learning tutor course teach",
+   "start": "ask for it by name (teach)",
+   "install": "/plugin install teach@muath-all",
+   "author": "Matt Pocock"
+  },
+  {
+   "name": "visual-explainer",
+   "field": "learning",
+   "about": "HTML pages with diagrams, comparison tables, slides and data tables.",
+   "words_ar": "شرح مرئي مخطط صفحة",
+   "words_en": "diagrams html visual explainer",
+   "start": "ask for it by name (visual-explainer)",
+   "install": "/plugin install visual-explainer@muath-all",
+   "author": "nicobailon"
+  },
+  {
+   "name": "learning-opportunities",
+   "field": "learning",
+   "about": "Short science-based exercises to understand code written with AI help.",
+   "words_ar": "تمارين فهم الكود",
+   "words_en": "learning coding practice learning opportunities",
+   "start": "ask for it by name (learning-opportunities)",
+   "install": "/plugin install learning-opportunities@muath-all",
+   "author": "Dr. Cat Hicks"
+  },
+  {
+   "name": "maestro",
+   "field": "hub",
+   "about": "Routes any goal to the right plugins across every field and runs cross-field launch kits.",
+   "words_ar": "مايسترو خطة إطلاق كامل كل شي مشروع من الصفر",
+   "words_en": "hub route plan launch kit",
+   "start": "/maestro",
+   "install": "/plugin install maestro@muath-all",
+   "author": "Muath Al-Mutairi"
+  }
+ ]
+}

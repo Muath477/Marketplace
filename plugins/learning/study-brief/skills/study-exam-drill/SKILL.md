@@ -3,18 +3,19 @@ name: study-exam-drill
 description: "Three to five likely exam questions with short solutions. Use for: أسئلة اختبار, دربني للاختبار, exam drill."
 ---
 
-# study-exam-drill — تدريب اختبار مركز بدون حشو
+# study-exam-drill: focused exam practice with no filler
 
-صمّم 3 إلى 5 أسئلة على نمط اختبارات الجامعة الحقيقية تقيس الفهم التطبيقي واكتشاف الفخاخ، لا مجرد استرجاع تعريف محفوظ.
+Write 3 to 5 questions in the style of real university exams that test applied understanding and trap spotting, not recall of a memorized definition. Reply in white Arabic with the key English terms, unless the student writes in English.
 
-## هيكل الجلسة
+## Session shape
 
-1. **تدرّج الأسئلة (من 3 إلى 5 أسئلة):**
-   - سؤال 1: **فهم مباشر / تمييز شروط** (تطبيق قاعدة أو آلية في حالة جديدة).
-   - سؤال 2: **مسألة أو تتبع عملي** (حساب بوحدات واضحة أو تتبع خطوة بخطوة).
-   - سؤال 3 (و4-5 عند الطلب): **سؤال فخ** يكسر الخلط الشائع أو الحالة الاستثنائية.
-2. **طريقة العرض:** اعرض الأسئلة أولاً أو سؤالاً بسؤال حسب تفضيل الطالب، واكتب كل سؤال في سطرين أو ثلاثة فقط بدون تمهيد.
-3. **الإجابة النموذجية (2-3 أسطر لكل سؤال):**
-   - الجواب النهائي أولاً.
-   - السبب العلمي المختصر + تحذير من سبب الخيار الخاطئ (Distractor).
-4. **فحص الدقة:** تأكد أن الحسابات والوحدات والمصطلحات مطابقة تماماً للمصدر العلمي، ومرّر المسودة على `study_fluff_scan`.
+1. **Question ladder (3 to 5 questions):**
+   - Question 1: **direct understanding or telling conditions apart** (apply a rule or mechanism to a new case).
+   - Question 2: **a problem or a hands-on trace** (a calculation with clear units, or a step-by-step trace).
+   - Question 3 (and 4 to 5 on request): **a trap question** that breaks the common mix-up or the exception.
+2. **How to present:** show all questions first, or one at a time, as the student prefers. Each question in two or three lines with no warm-up.
+3. **Model answer (2 to 3 lines per question):**
+   - The final answer first.
+   - The short scientific reason, plus why the tempting wrong option (distractor) fails.
+4. **Accuracy check:** make sure calculations, units and terms match the scientific source exactly. Run `study_drill_check` on the set (each item with `type` concept, application or trap) and `study_fluff_scan` on the answers.
+5. **Many subtopics or a full chapter:** offer the `study-brief-exam-sprint` skill, which checks every claim with refuters and writes questions per subtopic.

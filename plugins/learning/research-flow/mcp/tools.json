@@ -1,6 +1,6 @@
 {
   "server": "research-tools",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "tools": [
     {
       "name": "research_ledger_check",
@@ -22,6 +22,18 @@
           "about": "longest age in days, 90 by default",
           "flag": "--longest",
           "type": "number"
+        }
+      ]
+    },
+    {
+      "name": "research_source_mix",
+      "about": "Show the tier and site mix of a source ledger, and warn when it leans on one site, has no tier 1 source, or gives a tier 4 source more than Low confidence.",
+      "script": "scripts/source_mix.py",
+      "inputs": [
+        {
+          "name": "ledger",
+          "about": "path to sources.md",
+          "required": true
         }
       ]
     }

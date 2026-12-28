@@ -3,14 +3,14 @@ name: study-compare
 description: "Compares two confusing concepts side by side. Use for: الفرق بين, قارن بين المفهومين, compare concepts."
 ---
 
-# study-compare — مقارنة المتشابهات العلمية بحدة
+# study-compare: sharp comparison of look-alike concepts
 
-عندما يختلط على الطالب مفهومان قريبان (مثل Mitosis vs Meiosis، TCP vs UDP، Stack vs Queue، Entropy vs Enthalpy)، أعطه الفرق الحاسم مباشرة بدون سرد نظري طويل لكل منهما على حدة.
+When a student mixes up two close concepts (Mitosis vs Meiosis, TCP vs UDP, Stack vs Queue, Entropy vs Enthalpy), give the deciding difference at once, without a long theory section on each one. Reply in white Arabic with the key English terms, unless the student writes in English.
 
-## خطوات المقارنة
+## Steps
 
-1. **الفرق في سطر واحد أولاً:** جملة تبدأ بالفاصل الأساسي بين المفهومين.
-2. **جدول مقارنة مضغوط (4 إلى 6 صفوف فقط):** الأعمدة هي: وجه المقارنة، المفهوم الأول، المفهوم الثاني — بكلمات قصيرة دقيقة (الآلية، النتيجة، الموقع/الشروط، مثال سريع).
-3. **قاعدة التمييز السريع (Decision Rule):** كيف تحكم في السؤال خلال 5 ثوانٍ أيهما هو الجواب الصحيح؟
-4. **أشهر فخ في الاختبار:** نقطة واحدة تتكرر في أسئلة الاختيارات المتعددة يغلط فيها الطلاب بسبب التشابه.
-5. **المصدر + فحص الحشو:** أضف المرجع في سطر واحد ثم تحقق عبر `study_fluff_scan` لضمان خلو المقارنة من الإطالة.
+1. **The difference in one line first:** a sentence that opens with the main separator between the two.
+2. **A tight comparison table (4 to 6 rows only):** columns are the point of comparison, the first concept, the second concept, in short exact words (mechanism, result, place or conditions, quick example).
+3. **Quick decision rule:** how to tell which one is the right answer in a question within 5 seconds.
+4. **The most common exam trap:** one point that keeps showing up in multiple-choice questions where students slip because of the similarity.
+5. **Source and fluff check:** add the reference in one line, then run `study_fluff_scan` to make sure the comparison is not padded.

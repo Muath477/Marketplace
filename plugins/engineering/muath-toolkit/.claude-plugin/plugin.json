@@ -1,7 +1,7 @@
 {
   "name": "muath-toolkit",
-  "version": "1.2.0",
-  "description": "Seven separate helpers: codebase map, file translation, technical drawing sets, blog visuals, startup planning, library docs and skill search.",
+  "version": "1.3.0",
+  "description": "Seven separate helpers: codebase map, file translation, technical drawing sets, blog visuals, startup planning, library docs and skill search, plus a safety sweep before installing skills or plugins.",
   "author": {
     "name": "Muath Al-Mutairi"
   },
@@ -14,5 +14,21 @@
     "context7",
     "skills",
     "security"
-  ]
+  ],
+  "userConfig": {
+    "reply_language": {
+      "type": "string",
+      "title": "Reply language",
+      "description": "Language of replies and reports: ar, en or both.",
+      "options": ["ar", "en", "both"],
+      "default": "ar"
+    },
+    "safety_bar": {
+      "type": "string",
+      "title": "Install safety bar",
+      "description": "standard: a medium risk means install with care. strict: any medium risk means avoid.",
+      "options": ["standard", "strict"],
+      "default": "standard"
+    }
+  }
 }

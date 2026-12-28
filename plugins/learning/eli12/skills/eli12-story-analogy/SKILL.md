@@ -3,19 +3,20 @@ name: eli12-story-analogy
 description: "Explains the same idea again with a brand-new example. Use for: ما فهمت, مثال ثاني, قصة ثانية, another analogy."
 ---
 
-# ELI12 Story Analogy — تبديل التشبيه فوراً بدون إحراج
+# ELI12 Story Analogy: switch the analogy at once, with no embarrassment
 
-الهدف: بمجرد أن يقول المتعلم "ما فهمت" أو "عطني مثال أبسط"، تغيّر زاوية الشرح كلياً بمثال جديد من عالم مختلف.
+The goal: the moment the learner says "ما فهمت" or "عطني مثال أبسط", change the angle completely with a new example from a different world. Reply in the language the learner wrote in, simple white Saudi Arabic by default.
 
-## خطوات التبديل السريع
+## Steps
 
-1. **طَمْئِن المتعلم في نصف سطر:** ابدأ بجملة طبيعية تضع اللوم على المثال السابق لا على القارئ، مثل: "تمام، خلنا نترك مثال المطعم — شكله ما كان أوضح شي — وناخذها من لعبة فيفا."
-2. **اختر مجالاً مختلفاً عن المحاولة السابقة:**
-   - استدعِ `eli12_analogy_bank` للتحقق من التشبيه البديل (`backup_analogy`) إذا كان المفهوم موجوداً في البنك.
-   - إذا لم يكن موجوداً، اختر عالماً جديداً من: الألعاب الإلكترونية، كرة القدم، توصيل البيتزا، تركيب الليغو، أو خزانات المدرسة.
-3. **اروِ القصة في 4 أسطر قصيرة:**
-   - من البطل في القصة؟
-   - وش المشكلة اللي واجهته؟
-   - وش الخطوة اللي حلتها؟
-   - كيف تطابق هذه اللقطة الفكرة الحقيقية في جملة واحدة؟
-4. **اختم بسؤال اختيار:** "هذي أقرب للصورة، ولا نجرب نشبهها بشي ثالث؟"
+1. **Reassure in half a line:** open with a natural sentence that blames the previous example, not the reader, for example: "تمام، خلنا نترك مثال المطعم، شكله ما كان أوضح شي، وناخذها من لعبة فيفا."
+2. **Pick a world different from the last attempt:**
+   - Call `eli12_analogy_bank` for the `backup_analogy` if the concept is in the bank.
+   - If it is not, pick a new world: video games, football, pizza delivery, building LEGO, or school lockers.
+3. **Tell the story in 4 short lines:**
+   - Who is the hero?
+   - What problem did they face?
+   - What step solved it?
+   - How does this scene match the real idea, in one sentence?
+4. **End with a choice question:** "هذي أقرب للصورة، ولا نجرب نشبهها بشي ثالث؟"
+5. **Second miss in a row:** if the learner still did not get it after the switch, offer the `eli12-analogy-tournament` skill, where three analogies compete and checkers pick the clearest.

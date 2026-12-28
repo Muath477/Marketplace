@@ -2,6 +2,14 @@
 
 Make a presentation on any topic. Say what it is about; the plugin runs a workflow with gates and hands back a PDF, an optional PowerPoint file and the speaker notes.
 
+## What's new in 1.7.0
+
+- **Talk forge.** `presentation-talk-forge` drafts three storylines blind, lets three listeners attack them, and stops for his pick. On the second run it writes every slide with spoken notes, times them against the minutes, has three refuters confirm each problem, and fixes up to three rounds.
+- **Timing tool.** `deck_timing` (script `deck_timing.py`) times the notes slide by slide against the minutes and names the slides that run long.
+- **Speaker notes style.** The `speaker-notes` output style writes short spoken lines, picked in `/output-style`.
+- **Settings.** `reply_language` (ar, en, both) and `talk_minutes` (the length when the brief names none), set in `/config`.
+- **Evals.** Two test cases in `evals/`: a new deck request and a timed talk request.
+
 ## Use
 
 Ask in plain words, for example "سو لي برزنتيشن عن مشروع التخرج" or `/presentation:presentation`. The entry skill opens a folder `decks/<slug>/` and runs the stages in order.
@@ -44,6 +52,7 @@ The brief holds a scope card (must include, must stay out, allowed sources). Eve
 | `deck_export.py` | `pdf`, `png`, `sheet`, `notes`, `verify`, `all` |
 | `deck_pptx.py` | `build` and `verify` a PowerPoint file with right-to-left support |
 | `deck_flow.py` | stage and gate tracking; refuses to skip a stage or close one without its files |
+| `deck_timing.py` | times the speaker notes slide by slide against the minutes and names the slides that run long |
 
 ## Needs
 

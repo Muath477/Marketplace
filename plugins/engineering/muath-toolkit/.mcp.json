@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "muath-toolkit-tools": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/muath_toolkit_mcp.mjs"]
+    }
+  }
+}

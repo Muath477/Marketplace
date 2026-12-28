@@ -8,7 +8,7 @@ description: "Starts a new repository your way: identity, .gitignore, README, fi
 ## Steps
 
 1. **Identity.** Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/git_guard.py identity`. Stop and ask him if it fails.
-2. **Ask once, with options,** only what is missing: the project name (default: the folder name), the stack (for the ignore entries), the license (none, MIT, or another; never assume), and whether he wants a GitHub remote now, private or public (default private; public only if he says so).
+2. **Ask once, with options,** only what is missing: the project name (default: the folder name), the stack (for the ignore entries), the license (none, MIT, or another; never assume), and whether he wants a GitHub remote now, private or public (default from the plugin setting `${user_config.default_visibility}`, private when unset; public only if he says so or the setting is public).
 3. **Look before creating.** If the folder is already a repository, say so and use `github:ignore-ai-files` and `github:pre-commit-check` instead of re-initializing.
 4. **Initialize:** `git init -b main`.
 5. **Write `.gitignore`.** Start with the six AI instruction entries, then the stack and operating-system entries from `${CLAUDE_PLUGIN_ROOT}/skills/repo-init/references/gitignore-starters.md`. Add `.env` and local secrets for every stack.
@@ -23,7 +23,7 @@ gh repo create <name> --private --source=. --remote=origin
 git push -u origin main
 ```
 
-    Use `--public` only when he said public. If `gh` is missing or not signed in, give him the two commands to run himself. If this session blocks GraphQL or account-wide paths, give him the commands to run on his machine instead of retrying.
+    Use `--public` only when he said public or the visibility setting is `public`. If `gh` is missing or not signed in, give him the two commands to run himself. If this session blocks GraphQL or account-wide paths, give him the commands to run on his machine instead of retrying.
 11. **Report** in Arabic: what was created, the first commit, the remote if any.
 
 ## Rules

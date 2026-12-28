@@ -18,7 +18,7 @@ Crew role: captions and finish. Inputs: the edit, the final mix from the sound r
 
 ## Exit criteria
 
-- Captions match the final audio word for word; two lines at most.
+- Captions match the final audio word for word; two lines at most. Run `montage_caption_check` on the cues before burn-in.
 - Arabic text joins, reads right to left, no reversed punctuation, no clipped dots, consistent numerals.
 - Captions, logo and CTA inside the safe zone in every extracted frame.
 - CTA exact, held 2 seconds or more, readable at phone size.

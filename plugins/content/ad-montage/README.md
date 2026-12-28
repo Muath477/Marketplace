@@ -1,4 +1,4 @@
-# ad-montage 5.0.0
+# ad-montage 5.1.0
 
 A montage studio for any product, service, place or event. It researches, finds the idea, times the film to a voice or a beat, renders it, checks it and delivers every size.
 
@@ -9,6 +9,13 @@ Say what you want to promote, or call `/ad-montage:montage-studio`.
 ## Needs
 
 Python 3.10 or newer, ffmpeg, and `pip install numpy opencv-python-headless pillow`. To capture web pages add `pip install playwright` and `python -m playwright install chromium`. `python studio/studio_doctor.py` says what is missing.
+
+## What's new in 5.1.0
+
+- **Campaign sprint.** `ad-montage-campaign-sprint` runs a hooks tournament: four writers draft openings blind, three viewers rank them and drop any bait, and it stops for his pick. On the second run each platform gets its own script and storyboard, three auditors try to break each cut, a problem counts only when two of three refuters confirm it, and a fix loop runs at most three rounds. Nothing renders before his approval.
+- **Caption check tool.** `montage_caption_check` checks caption cues before burn-in: two lines at most, about 28 characters a line, no overlapping cues, one numeral style.
+- **Settings.** `reply_language` (ar, en, both) and `platform` (the cut when none is named), set in `/config`.
+- **Evals.** Two test cases in `evals/`: a new ad request and a campaign sprint request.
 
 ## New in 5.0.0
 

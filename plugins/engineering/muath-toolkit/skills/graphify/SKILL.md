@@ -15,6 +15,7 @@ The full instructions (about 800 lines) and their `references/` ship inside the 
 - No graph yet: for one quick lookup, plain search is cheaper; mention in one line that a graph can be built. Build one when the user asks (`/graphify`, "قراف", "سو قراف"), when many questions are expected, the corpus is large or unfamiliar, or the question is structural (architecture, dependencies, cycles, cross-file links).
 - After changing code in a project that has a graph, run `graphify update .` (AST only, no model cost).
 - Chats with no files or code: this skill does not apply.
+- For a first look before building a graph, or when Python cannot be installed, use `mcp__plugin_muath-toolkit_muath-toolkit-tools__list_top_structure` and `mcp__plugin_muath-toolkit_muath-toolkit-tools__count_codebase` on the folder: they give the layout, the languages and the largest files in one call each.
 
 ## Step 1: install and load the official skill
 

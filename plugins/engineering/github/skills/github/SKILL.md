@@ -7,6 +7,11 @@ description: "Start here for GitHub and git: account, profile, repos, commits, P
 
 One plugin for GitHub work and git work, always under his authorship rules. This skill routes the request, holds the shared facts and lists the workflows. Each capability is its own skill, loaded with the Skill tool and followed in full.
 
+## Settings
+
+- Reply language: ${user_config.reply_language} (`ar` Arabic with technical terms in English, `en` English, `both` Arabic then English). Commit messages, PR text, issues and code stay in English unless he says otherwise.
+- Default visibility for a new repository: ${user_config.default_visibility}. `github:repo-init` proposes it when he does not say; creating the repository still needs his yes, and `public` is never used unless this setting or his words say so.
+
 ## Step 1: pick the skill
 
 | The person wants to... | Skill |
@@ -18,6 +23,7 @@ One plugin for GitHub work and git work, always under his authorship rules. This
 | Make one repository look finished: description, topics, license, community files | `github:repo-polish` |
 | Set up a repository's settings and protection | `github:repo-settings` |
 | Tidy all his repositories: archive, rename, hide, fill the gaps | `github:repo-tidy` |
+| Make several repositories look professional at once: audit, checked proposals, a change plan per repository | `github:github-repo-glowup` |
 | Start a new repository, with or without a GitHub remote | `github:repo-init` |
 | Check identity, staged changes and the message before committing or pushing | `github:pre-commit-check` |
 | Commit his changes with a short human message | `github:commit` |
@@ -53,7 +59,7 @@ Rooms are optional. Each is a team of sub-agents with opposing stances and a jud
 | Goal | Order |
 |---|---|
 | A new project from nothing | `repo-init`, `repo-launch-room`, `repo-polish`, `repo-settings`, `workflow-builder`, then the first `release-manager` |
-| Make the whole account presentable | `github-account`, `repo-tidy` (with `tidy-room`), `repo-polish` on each kept repository, `github-profile` (with `github-profile-panel`) |
+| Make the whole account presentable | `github-account`, `repo-tidy` (with `tidy-room`), `github-repo-glowup` on the kept repositories, `repo-polish` to apply each approved plan, `github-profile` (with `github-profile-panel`) |
 | Ship a change | `commit`, `pre-commit-check`, `pr-room`, `pr`, `pr-review`, merge on his yes |
 | Everything ("كل شي") | the account sequence above, one repository at a time, each step with its own yes |
 
@@ -94,12 +100,13 @@ Output language to him: Arabic with technical terms in English. Commit messages,
 
 With the Workflow tool in the session (Claude Code), run these by name. Without it, follow the same steps with the Agent tool and the agents in this plugin, three or four at a time. When a result has a `files` list, write each entry to its path. Inputs for each one are in `${CLAUDE_PLUGIN_ROOT}/workflows/README.md`.
 
+- **Repo Glow-up** (`github:github-repo-glowup`, flagship): a read-only pipeline over the repositories he names: facts and authorship per repository, three blind proposals, three refuters with a majority vote, a fix loop against GitHub limits, and a change plan that stops before any write. Launched by the `github-repo-glowup` skill. Needs `repos`.
 - **Team Room** (`github:team-room`): automated blind Round 1, anti-sycophancy Round 2, adaptive Devil's Advocate Round 3, and neutral Judge verdict.
 - **PR Check** (`github:pr-check-flow`): three readers from different sides, every finding challenged, one verdict. Needs `change`.
 - **Domain Pipeline** (`github:repo-audit`): Parallel read-only audit of git authorship (`git-auditor`), Actions SHA-pinning/permissions, and repository polish.
 
 ## Tools
 
-`git_identity_check`, `git_staged_check`, `git_message_check`, `git_text_check`, `git_history_check`. Each takes `project_folder`, the repository to look at.
+`git_identity_check`, `git_staged_check`, `git_message_check`, `git_text_check`, `git_history_check`, `repo_files_check` (README headings and run steps, LICENSE holder, AI files missing from `.gitignore`, AI credits in the README). Each takes `project_folder`, the repository to look at. `repo_meta_check` takes a proposed `description` and `topics` and checks GitHub limits and AI credits before they are applied. Full names start with `mcp__plugin_github_github-tools__`.
 
 **When the tools are not in the chat** (the phone app and the web do not load them), run any of them from the shell: `node ${CLAUDE_PLUGIN_ROOT}/mcp/call_tool.mjs <tool> '<json>'`. Without a tool name it lists them all.

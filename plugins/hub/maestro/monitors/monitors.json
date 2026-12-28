@@ -1,0 +1,8 @@
+[
+  {
+    "name": "launch-kit-files",
+    "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/watch_output.mjs\"",
+    "description": "New files saved by a Maestro launch kit",
+    "when": "on-skill-invoke:launch-kit"
+  }
+]

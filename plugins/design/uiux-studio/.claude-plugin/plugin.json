@@ -1,10 +1,44 @@
 {
   "name": "uiux-studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Expert front door to the UI/UX marketplace: turns a project idea into built screens with the ui-ux plugin, then gathers second opinions from the partner design plugins you installed.",
   "author": {
     "name": "Muath Al-Mutairi"
   },
   "license": "MIT",
-  "keywords": ["ui", "ux", "design", "expert", "idea-to-ui", "review", "arabic", "rtl"]
+  "keywords": [
+    "ui",
+    "ux",
+    "design",
+    "expert",
+    "idea-to-ui",
+    "review",
+    "arabic",
+    "rtl"
+  ],
+  "userConfig": {
+    "reply_language": {
+      "type": "string",
+      "title": "Reply language",
+      "description": "Language of briefs, reports and summaries: ar, en or both.",
+      "default": "ar",
+      "options": [
+        "ar",
+        "en",
+        "both"
+      ]
+    },
+    "platform": {
+      "type": "string",
+      "title": "Default platform",
+      "description": "Platform assumed when an idea does not name one: web, ios, android or all.",
+      "default": "web",
+      "options": [
+        "web",
+        "ios",
+        "android",
+        "all"
+      ]
+    }
+  }
 }

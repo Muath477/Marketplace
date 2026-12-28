@@ -173,6 +173,47 @@ function scoreQuality(scores, notes) {
   };
 }
 
+const DRILL_TYPES = ['concept', 'application', 'trap'];
+
+function checkDrillItem(item, index, maxWords) {
+  const issues = [];
+  const label = `Q${index + 1}`;
+  const questionText = typeof item?.question === 'string' ? item.question.trim() : '';
+  const answer = typeof item?.answer === 'string' ? item.answer.trim() : '';
+  if (!questionText) issues.push(`${label}: السؤال فاضي.`);
+  if (!answer) issues.push(`${label}: بدون إجابة نموذجية.`);
+  if (countWords(answer) > maxWords) issues.push(`${label}: الإجابة ${countWords(answer)} كلمة، والحد ${maxWords}.`);
+  if (!DRILL_TYPES.includes(item?.type)) issues.push(`${label}: النوع لازم يكون concept أو application أو trap.`);
+  return issues;
+}
+
+function countBy(questions, key) {
+  const counts = {};
+  for (const item of questions) {
+    const value = item?.[key] || 'none';
+    counts[value] = (counts[value] || 0) + 1;
+  }
+  return counts;
+}
+
+function checkDrill(questions, maxAnswerWords) {
+  if (!Array.isArray(questions) || questions.length === 0) {
+    throw new Error('questions must be a non-empty list of { subtopic, type, question, answer }.');
+  }
+  const maxWords = Number(maxAnswerWords) > 0 ? Number(maxAnswerWords) : 60;
+  const issues = [];
+  const seen = new Set();
+  questions.forEach((item, index) => {
+    issues.push(...checkDrillItem(item, index, maxWords));
+    const key = String(item?.question || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    if (key && seen.has(key)) issues.push(`Q${index + 1}: نفس سؤال سابق.`);
+    seen.add(key);
+  });
+  const by_type = countBy(questions, 'type');
+  if (!by_type.trap) issues.push('ما فيه ولا سؤال فخ (trap).');
+  return { ok: issues.length === 0, total: questions.length, by_type, by_subtopic: countBy(questions, 'subtopic'), max_answer_words: maxWords, issues };
+}
+
 const TOOLS = [
   {
     name: 'study_fluff_scan',
@@ -240,6 +281,33 @@ const TOOLS = [
       },
       required: ['scores']
     }
+  },
+  {
+    name: 'study_drill_check',
+    description: 'Check an exam drill set: every question has a model answer within the word limit (default 60), a type of concept, application or trap, at least one trap, no repeated question, and the count per subtopic.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        questions: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              subtopic: { type: 'string' },
+              type: { type: 'string', enum: ['concept', 'application', 'trap'] },
+              question: { type: 'string' },
+              answer: { type: 'string' }
+            },
+            required: ['type', 'question', 'answer']
+          }
+        },
+        max_answer_words: {
+          type: 'number',
+          description: 'Most words allowed in one model answer. Defaults to 60.'
+        }
+      },
+      required: ['questions']
+    }
   }
 ];
 
@@ -291,6 +359,8 @@ function handleRequest(req) {
         data = buildSourcePlan(args.topic, args.level, args.goal);
       } else if (toolName === 'study_quality_scorecard') {
         data = scoreQuality(args.scores, args.notes);
+      } else if (toolName === 'study_drill_check') {
+        data = checkDrill(args.questions, args.max_answer_words);
       } else {
         throw new Error(`Unknown tool: ${toolName}`);
       }

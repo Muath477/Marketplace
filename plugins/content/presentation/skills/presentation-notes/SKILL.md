@@ -13,7 +13,7 @@ Used by the content stage, or on its own for an existing deck. The notes live in
 2. For each slide write the notes in the register of the talk, in the first person, as he would say them aloud: the point in one sentence, one example or number, then the bridge to the next slide.
 3. Skip notes on `title`, `section` and `agenda` slides unless he wants an opening line.
 4. Put time marks only when he asks for them.
-5. Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/deck_check.py decks/<slug>/deck.html` after a build; the timing rule warns when the notes are far too long or too short for the minutes.
+5. Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/deck_check.py decks/<slug>/deck.html` after a build; the timing rule warns when the notes are far too long or too short for the minutes. For a slide-by-slide table, run `deck_timing` (or `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/deck_timing.py decks/<slug>/deck.json`); it names the slides whose notes run over twice their fair share.
 
 ## Rules
 

@@ -1,6 +1,6 @@
 {
   "name": "research-flow",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Research across websites, GitHub and public posts, with every claim checked against its source.",
   "author": {
     "name": "Muath Al-Mutairi"
@@ -12,5 +12,27 @@
     "social",
     "citations",
     "arabic"
-  ]
+  ],
+  "userConfig": {
+    "reply_language": {
+      "type": "string",
+      "title": "Report language",
+      "description": "Language of the replies and the report: ar, en, or both (Arabic report with an English summary).",
+      "default": "ar",
+      "options": ["ar", "en", "both"]
+    },
+    "depth": {
+      "type": "string",
+      "title": "Research depth",
+      "description": "quick: three angles. standard: four angles. deep: five angles and the claim court with three verifiers on every claim.",
+      "default": "standard",
+      "options": ["quick", "standard", "deep"]
+    },
+    "max_source_age_days": {
+      "type": "number",
+      "title": "Oldest source in days",
+      "description": "A ledger row read longer ago than this is flagged to be read again by research_ledger_check.",
+      "default": 90
+    }
+  }
 }

@@ -1,6 +1,6 @@
 {
   "name": "ui-ux",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Interface design from the first scan to finished screens, Arabic first, with measured checks and a locked theme.",
   "author": {
     "name": "Muath Al-Mutairi"
@@ -18,5 +18,30 @@
     "rtl",
     "arabic",
     "frontend"
-  ]
+  ],
+  "userConfig": {
+    "reply_language": {
+      "type": "string",
+      "title": "Reply language",
+      "description": "Language of summaries and verdicts: ar, en or both.",
+      "default": "ar",
+      "options": [
+        "ar",
+        "en",
+        "both"
+      ]
+    },
+    "platform": {
+      "type": "string",
+      "title": "Default platform",
+      "description": "Platform assumed when a request does not name one: web, ios, android or all.",
+      "default": "web",
+      "options": [
+        "web",
+        "ios",
+        "android",
+        "all"
+      ]
+    }
+  }
 }

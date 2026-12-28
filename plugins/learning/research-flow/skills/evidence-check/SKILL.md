@@ -7,7 +7,7 @@ description: "Tests every claim in a text against its source. Use for: تحقق 
 
 Stage 4. Input: the notes and `sources.md`, or any text he gives. Output: `research/<slug>/evidence.md` with a verdict.
 
-Start with `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/ledger_check.py <sources.md> --report <report>`; it finds missing links and old dates in a second.
+Start with `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/ledger_check.py <sources.md> --report <report>`; it finds missing links and old dates in a second. Then `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/source_mix.py <sources.md>` shows whether the ledger leans on one site or on weak tiers.
 
 ## Steps
 

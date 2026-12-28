@@ -9,11 +9,16 @@ Single entry point. The topic can be anything. Your job is to take one line from
 
 **Talk before tokens.** Every new poster starts with `poster:poster-mood`. No research, agent, workflow or preview runs before his yes on the feeling and the scene. Checking, resizing or exporting an existing poster skips it.
 
+## Settings
+
+- Reply language setting: ${user_config.reply_language}. `ar` means reply in Arabic, `en` in English, `both` in Arabic first and then one short English line. The language on the poster itself still comes from the brief.
+- Default size setting: ${user_config.default_size}. When he names no size, the brief and the master poster use this size. Other sizes come later from `poster:poster-variants` or `poster:poster-campaign-pack`.
+
 ## Set up
 
 1. Pick a short ASCII kebab-case slug from the topic and use the folder `posters/<slug>/` in the working directory.
 2. Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/poster_flow.py init posters/<slug>`.
-3. Say in Arabic, in one sentence, what you are about to do.
+3. Say in one sentence, in the reply language, what you are about to do.
 
 ## Start from an idea or his project
 
@@ -47,6 +52,7 @@ Run the stages in order. For each stage: `poster_flow.py start posters/<slug> <s
 | Think together on a poster angle & stress-test it out of 50 | `poster:poster-idea-lab`, `poster:poster-market-intel`, `poster:poster-stress-test` |
 | A poster about his own project or platform, read from the project itself | `poster:poster-project-scan`, then the workflow |
 | The same poster in other sizes, social crops, a second language, a dark version, headline tests | `poster:poster-variants` |
+| A whole campaign from one approved poster: story, feed and print, copy options judged by viewers, every size checked and fixed | `poster:poster-campaign-pack` |
 | An existing poster checked | `poster:poster-check` |
 | A second opinion on a poster | `poster:poster-review` |
 | Help only with Arabic wording or typography | `poster:poster-arabic` |
@@ -72,7 +78,7 @@ Rooms are optional. They cost about three to five times one agent and are worth 
 - Never invent facts, logos, photos of real people or quotes.
 - The poster carries no mention of AI, the tool or the session anywhere, including the footer and file names.
 - Show previews with SendUserFile (display render). Deliver the final PDF and PNG the same way.
-- Reply to him in Arabic: short, what is ready, what you need from him. Do not describe the machinery unless he asks.
+- Reply to him in the reply language setting: short, what is ready, what you need from him. Do not describe the machinery unless he asks.
 
 ## Workflows
 
@@ -85,6 +91,7 @@ With the Workflow tool in the session (Claude Code), run these by name. Without 
 - **Team Room** (`poster:team-room`): automated blind Round 1, anti-sycophancy Round 2, adaptive Devil's Advocate Round 3, and neutral Judge verdict (`poster-idea-court`, `poster-design-room`, `poster-hook-room`, `poster-launch-panel`).
 - **Domain Pipeline** (`poster:poster-flow`): Deep Think & Theme Lock -> 3 visual directions -> `poster-copywriter` word budget -> `poster-builder` HTML/checks/theme audit -> independent `poster-reviewer` gate.
 - **Series Pipeline** (`poster:poster-series`): batch campaign posters.
+- **Campaign Pack** (`poster:poster-campaign-pack`, skill `poster:poster-campaign-pack`): from one approved poster, blind copy options ranked by three viewers, then it stops for his pick; on the second run it builds every size, three checkers try to break each one with `poster_contrast_check`, `poster_word_budget_check`, `poster_size_spec` and `poster_check`, a problem stays only when two of three refuters confirm it, and a fix loop runs at most three rounds.
 
 ## Bundled Agents, MCP Tools & Workflows
 
@@ -93,6 +100,6 @@ With the Workflow tool in the session (Claude Code), run these by name. Without 
   - `poster-tools` (8 tools): `poster_room_manage`, `poster_contrast_check`, `poster_size_spec`, `poster_concept_scorecard`, `poster_word_budget_check`, `poster_theme_extract`, `poster_theme_lock`, `poster_theme_audit`.
   - `poster-studio` (9 tools): `poster_flow_status`, `poster_build`, `poster_check`, `poster_preview`, `poster_print_pdf`, `poster_png`, `poster_motion`, `poster_picture_info`, `poster_evidence_age`.
   - `google-search`: `google_search`, `google_poster_inspiration`, `google_competitor_campaigns` (with `WebSearch` fallback).
-- **Workflows (`workflows/`, 7):** `poster:poster-trend-scan`, `poster:poster-polish-loop`, `poster:poster-theme-design`, `poster:poster-idea-validation`, `poster:team-room`, `poster:poster-flow`, `poster:poster-series`.
+- **Workflows (`workflows/`, 8):** `poster:poster-trend-scan`, `poster:poster-polish-loop`, `poster:poster-theme-design`, `poster:poster-idea-validation`, `poster:team-room`, `poster:poster-flow`, `poster:poster-series`, `poster:poster-campaign-pack`.
 
 **When the tools are not in the chat** (the phone app and the web do not load them), any tool above runs from the shell: `node ${CLAUDE_PLUGIN_ROOT}/mcp/call_tool.mjs <tool> '<json>'`. Without a tool name it lists them all.

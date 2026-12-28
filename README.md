@@ -1,8 +1,17 @@
 # Muath's Marketplace: every field
 
-42 Claude plugins picked by **Muath Al-Mutairi** ([@Muath477](https://github.com/Muath477)) for students and anyone who wants one marketplace that covers every field: jobs, design, learning, content and engineering from Muath's own plugins, Arabic first, plus files, data, finance, marketing, product, legal, sales, small business, productivity, HR, operations and support from Anthropic, and partner plugins from other authors. Every outside plugin is installed from its own repository at a checked commit.
+43 Claude plugins picked by **Muath Al-Mutairi** ([@Muath477](https://github.com/Muath477)) for students and anyone who wants one marketplace that covers every field: jobs, design, learning, content and engineering from Muath's own plugins, Arabic first, plus files, data, finance, marketing, product, legal, sales, small business, productivity, HR, operations and support from Anthropic, and partner plugins from other authors. Every outside plugin is installed from its own repository at a checked commit.
 
 This is the `muath-all` branch of [Muath477/Marketplace](https://github.com/Muath477/Marketplace). The `main` branch keeps the original marketplace.
+
+## What's new
+
+- **Maestro**, a new front door for every field: tell it a goal in Arabic or English, and it picks the plugin, starts it, or runs a full launch kit across fields (idea score, message, poster, deck, ad, LinkedIn post, CV line) with one brief checked in every file. It brings 2 workflows, 5 agents, an MCP server with 4 tools, a monitor, an output style and a theme.
+- **All 17 of Muath's plugins upgraded.** Each has a new flagship workflow built the same way: blind parallel drafts, refuters who must agree before a finding stays, a fix loop of at most three rounds that stops when nothing improves, and structured results. Each also has settings you can change, new MCP tools where they help, and eval cases.
+- **Writing styles** you can switch on: `saudi-colleague`, `kid-simple`, `exam-card`, `recruiter-ready`, `speaker-notes`, `iq-study`, `maestro-brief`.
+- In numbers: 288 skills, 83 agents, 69 workflows and 36 eval cases across Muath's 18 plugins.
+
+Workflows, monitors and themes run in Claude Code. On claude.ai and the phone, each launching skill follows the same steps with the agents.
 
 ## Install
 
@@ -19,6 +28,7 @@ Then install what you need the same way: `/plugin install <name>@muath-all`. Ins
 
 | المجال | البلوقن | اكتب مثلاً |
 |---|---|---|
+| ما تدري وش تستخدم، أو تبي إطلاق كامل | `/maestro` | «جهز لي إطلاق كامل لمشروعي» |
 | الوظيفة والسيرة ولينكدإن | `/wazifa` | «هذي سيرتي، سو لي كل شي» |
 | اختبار فكرة مشروع | `/wazifa:id` | «عندي فكرة تطبيق، اختبرها» |
 | تصميم الواجهات | `/uiux-studio` | فكرة التطبيق في فقرة |
@@ -44,6 +54,12 @@ Then install what you need the same way: `/plugin install <name>@muath-all`. Ins
 | الموارد البشرية | `human-resources` | «اكتب إعلان وظيفة» |
 | العمليات | `operations` | «وثّق هذي العملية» |
 | خدمة العملاء | `customer-support` | «اكتب رد على هذي الشكوى» |
+
+## Hub
+
+| Plugin | What it does | Author | Source | License |
+|---|---|---|---|---|
+| `maestro` | One front door for every field: routes any goal to the right plugin and runs cross-field launch kits and plans, with one brief checked in every file. | Muath Al-Mutairi | [`plugins/hub/maestro`](plugins/hub/maestro) | MIT |
 
 ## Jobs
 
@@ -160,6 +176,7 @@ Left out on purpose: plugins that apply for jobs on their own, send messages in 
 
 ```text
 .claude-plugin/marketplace.json   the list of every plugin
+plugins/hub/                      maestro
 plugins/jobs/                     wazifa
 plugins/design/                   ui-ux, uiux-studio
 plugins/learning/                 fahm, iq, research-flow, eli12, study-brief, human-voice

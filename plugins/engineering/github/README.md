@@ -4,6 +4,13 @@ Everything about GitHub in one plugin, under strict authorship rules. Every comm
 
 Start with `/github`. It finds what you need and routes to the right skill. Every skill below can also be called by its own name.
 
+## What's new in 1.4.0
+
+- `github-repo-glowup` workflow and skill: give it a list of your repositories and it reads each one, has three reviewers propose changes blind, has three refuters drop anything invented or over GitHub's limits, fixes the rest in a short loop, and returns a change plan per repository. It writes nothing; each change still needs your yes.
+- Two tools: `repo_files_check` (README, LICENSE, `.gitignore` and AI credits in a local clone) and `repo_meta_check` (description and topics against GitHub limits), from the new `scripts/repo-face.mjs`.
+- Settings (`userConfig`): reply language (`ar`, `en`, `both`) and default visibility for new repositories (`private` by default).
+- Two eval cases in `evals/`.
+
 ## Skills
 
 | Skill | What it does |
@@ -16,6 +23,7 @@ Start with `/github`. It finds what you need and routes to the right skill. Ever
 | `repo-polish` | One repository: description, topics, homepage, license, only the community files it needs |
 | `repo-settings` | Default branch, merge methods, main-branch ruleset, secret scanning, Dependabot, Actions permissions, audit of hooks and keys |
 | `repo-tidy` | The tidy-up of all repositories: audit, plan, archive, rename, hide; never deletes |
+| `github-repo-glowup` | Several repositories at once: facts, blind proposals, refuters, fix loop, and a change plan per repository; writes nothing |
 | `repo-init` | A new repository: ignore file, plain README, optional license, first commit, private remote only on his yes |
 | `pre-commit-check` | Runs the checker on the identity, the staged changes and the message or PR text |
 | `commit` | Reviews the diff, splits unrelated changes, short imperative message, checks, commits |
@@ -55,6 +63,7 @@ Optional rooms where sub-agents with opposing stances argue and a judge outside 
 | `gh_flow.py` | Tracks the tidy stages audit, plan (gate), apply, verify |
 | `room.py` | Runs a room |
 | `strip_attribution.py` | Removes attribution lines from a text file |
+| `repo-face.mjs` | `files` checks README, LICENSE, `.gitignore` and AI credits in a clone; `meta` checks a proposed description and topics |
 
 ## Change levels
 

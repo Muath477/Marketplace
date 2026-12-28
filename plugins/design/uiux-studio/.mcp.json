@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "uiux-studio-tools": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/uiux_studio_mcp.mjs"]
+    }
+  }
+}

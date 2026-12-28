@@ -10,6 +10,10 @@ The entry point of the UI/UX plugin. Two modes, one standard: the result must re
 - **Build mode (ابنِ):** a project idea, or an app with no real UI yet. Turn the idea into a design direction, then build the UI from it.
 - **Polish mode (حسّن):** a product already has a UI and a theme. Make it look hand-crafted and easier to use **without changing its theme**. The theme (palette, fonts, radii, brand marks, light and dark modes) is locked; what changes is how it is used: hierarchy, spacing rhythm, states, copy, motion, layout variety, accessibility.
 
+Settings: reply language `${user_config.reply_language}` (summaries and verdicts in Arabic, English or both); default platform `${user_config.platform}` (used when the request names none; `platform-design` still confirms it).
+
+**Whole path in one run (من الفكرة للشاشات):** when he wants finished, checked screens from an idea and is happy for the judge to pick the direction, use `ui-ux-screen-forge`. When he wants to pick the direction himself, use `/ui-ux:design` then `/ui-ux:build`.
+
 Pick the mode from the request and the repo: no UI, or "ابنِ / صمم من الصفر / على فكرة المشروع" → Build; existing UI and "حسّن / رتّب / خلّه مو AI" → Polish. If both fit, ask once.
 
 **Own project first (مشروعي):** when the UI is for his own project or platform and no `project_profile.md` exists, run `project-scan` before anything else. It reads the product, looks across the web and social platforms, builds a small reference board and writes the profile that `platform-design` and the direction start from.
@@ -56,6 +60,7 @@ Run scripts from this skill folder or a scratch folder, never from inside Muath'
 
 | Skill | Use it for |
 |---|---|
+| `ui-ux-screen-forge` | idea to finished screens in one run: live products, three blind directions, a stranger judge with refuters, build, fix until the checks pass |
 | `live-check` | the page measured in a real browser, and the verdict |
 | `auditors` | six specialist checkers and a verifier: `look`, `access`, `arabic`, `states`, `motion`, `contract` |
 | `market-now` | live products opened and counted before a direction is chosen |
@@ -114,6 +119,7 @@ Code written under this skill is not handed over until it passes the `code-gate`
 
 With the Workflow tool in the session (Claude Code), run these by name, with `plugin_dir` set to `${CLAUDE_PLUGIN_ROOT}`. Without it, follow the same steps with the Agent tool, three or four agents at a time. When a result has a `files` list, write each entry to its path. Inputs are in `${CLAUDE_PLUGIN_ROOT}/workflows/README.md`.
 
+- `ui-ux:ui-ux-screen-forge`: open live products, three blind directions, a stranger judge and three refuters, build the screens, fix in at most three rounds, verdict per page. Needs `idea`; pass `platform` as `${user_config.platform}` and `reply_language` as `${user_config.reply_language}` unless he says otherwise
 - `ui-ux:team-room`: Run one debate room: blind positions, anonymous attacks, then a judge from outside the room.
 - `ui-ux:ui-build`: agree the wording, build, then measure, check and fix in at most two rounds
 - `ui-ux:ui-full-audit`: measure, six checkers, verifier, one verdict. Changes nothing

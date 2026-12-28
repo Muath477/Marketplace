@@ -1,0 +1,8 @@
+{
+  "name": "Maestro Night",
+  "base": "dark",
+  "overrides": {
+    "claude": "#B6F23A",
+    "error": "#FF6B5C"
+  }
+}

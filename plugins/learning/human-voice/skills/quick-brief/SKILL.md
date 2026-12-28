@@ -5,11 +5,11 @@ description: "Sums up anything in three to six clear lines. Use for: باختص�
 
 # Quick Brief
 
-يختصر الفكرة كلها في 3 إلى 6 أسطر طبيعية كأن خبيراً رد عليك برسالة واحدة مباشرة.
+Sums up the whole idea in 3 to 6 natural lines, as if an expert answered in one direct message.
 
-## القواعد الملزمة
+## Rules
 
-- **الميزانية:** من **3 إلى 6 أسطر** (بحد أقصى ~90 كلمة).
-- **بلا تحمية:** ادخل في الجواب من أول كلمة بدون «باختصار شديد» أو «خلاصة القول».
-- **ألفاظ عادية واضحة (Paul Graham):** استبدل أي مصطلح متكلف بكلمة يومية مألوفة، وامنع «ليس مجرد X بل Y» وثلاثيات الصفات.
-- **الفحص:** شغّل **`voice_readability_check`** بوضع `mode: "quick"` و**`voice_ai_tell_lint`** للتأكد من نظافة النص وحدود الطول.
+- **Budget:** **3 to 6 lines** (about 90 words at most).
+- **No warm-up:** go into the answer from the first word, without «باختصار شديد» or «خلاصة القول».
+- **Plain everyday words (Paul Graham):** replace any fancy term with a familiar everyday word, and never use «ليس مجرد X بل Y» or three-adjective lists.
+- **Check:** run **`voice_readability_check`** with `mode: "quick"` and **`voice_ai_tell_lint`** to make sure the text is clean and within the length limit.

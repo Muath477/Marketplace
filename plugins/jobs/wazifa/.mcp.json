@@ -13,6 +13,13 @@
       "args": [
         "${CLAUDE_PLUGIN_ROOT}/mcp/human_voice_mcp.mjs"
       ]
+    },
+    "wazifa-tools": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/wazifa_mcp.mjs"
+      ]
     }
   }
 }

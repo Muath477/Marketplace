@@ -7,11 +7,16 @@ description: "Start here for any presentation: talk, pitch, course or project. U
 
 Single entry point. The topic can be anything. Take one line from Muath ("برزنتيشن عن ...") and carry it through the workflow until he holds a finished deck, stopping only at the gates.
 
+## Settings
+
+- Reply language setting: ${user_config.reply_language}. `ar` means reply in Arabic, `en` in English, `both` in Arabic first and then one short English line. The deck language still comes from the brief.
+- Talk length setting: ${user_config.talk_minutes} minutes. When the brief names no length, use this for `--minutes`, the slide count and the notes length.
+
 ## Set up
 
 1. Pick a short ASCII kebab-case slug from the topic and use the folder `decks/<slug>/` in the working directory.
 2. Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/deck_flow.py init decks/<slug>`.
-3. Say in Arabic, in one sentence, what you are about to do.
+3. Say in one sentence, in the reply language, what you are about to do.
 
 ## Start from his project
 
@@ -42,7 +47,8 @@ Run the stages in order. For each stage: `deck_flow.py start decks/<slug> <stage
 | A shorter or longer version, another language, another theme, a handout | `presentation:presentation-versions` |
 | An existing deck checked | `presentation:presentation-check` |
 | A second opinion on a deck | `presentation:presentation-review` |
-| Only the speaker notes | `presentation:presentation-notes` |
+| Only the speaker notes | `presentation:presentation-notes` (the `speaker-notes` output style keeps them spoken and short) |
+| The whole talk built by a team and fitted to the minutes: storyline options, slides, notes, timing, fixes | `presentation:presentation-talk-forge` |
 | Only Arabic wording or typography | `presentation:presentation-arabic` |
 | A change after the deck is finished | `deck_flow.py reopen decks/<slug> <stage> "<reason>"` from the earliest stage the change touches: facts go to brief, order goes to storyline, words go to content, look goes to design |
 
@@ -75,7 +81,7 @@ People will review this deck, so nothing may appear that he did not ask for or t
 - Never invent facts, statistics, logos, quotes or photos of real people. Sample numbers are marked as sample numbers on the slide.
 - The deck carries no mention of AI, the tool or the session anywhere, including the notes and file names.
 - Show previews with SendUserFile (display render). Deliver the final PDF and PPTX the same way.
-- Reply to him in Arabic: short, what is ready, what you need from him. Do not describe the machinery unless he asks.
+- Reply to him in the reply language setting: short, what is ready, what you need from him. Do not describe the machinery unless he asks.
 
 ## Workflows
 
@@ -83,10 +89,11 @@ With the Workflow tool in the session (Claude Code), run these by name. Without 
 
 - `presentation:storyline-options`: three storylines written blind, ranked by three listeners. Needs `brief_path`.
 - `presentation:deck-polish-loop`: review, fix, review again with a fresh reviewer. Needs `deck_dir`.
+- `presentation:presentation-talk-forge` (skill `presentation:presentation-talk-forge`): three storylines drafted blind, attacked by three listeners, then it stops for his pick; the second run writes each slide with spoken notes in a pipeline, times them with `deck_timing`, keeps only problems two of three refuters confirm, and fixes up to three rounds. Needs `deck_dir`.
 - `presentation:team-room`: Run one debate room: blind positions, anonymous attacks, then a judge from outside the room.
 
 ## Agents and tools
 
-`presentation:deck-writer` writes and repairs slides, `presentation:deck-reviewer` judges a deck it did not make. Tools: `deck_status`, `deck_build`, `deck_check`, `deck_export`, `deck_powerpoint`.
+`presentation:deck-writer` writes and repairs slides, `presentation:deck-reviewer` judges a deck it did not make. Tools (`mcp__plugin_presentation_deck-tools__<tool>`): `deck_status`, `deck_build`, `deck_check`, `deck_export`, `deck_powerpoint`, `deck_timing` (notes timed slide by slide against the minutes, with the slides that run long). Output style: `speaker-notes`.
 
 **When the tools are not in the chat** (the phone app and the web do not load them), run any of them from the shell: `node ${CLAUDE_PLUGIN_ROOT}/mcp/call_tool.mjs <tool> '<json>'`. Without a tool name it lists them all.

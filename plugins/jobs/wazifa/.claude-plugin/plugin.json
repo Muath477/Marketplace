@@ -1,7 +1,7 @@
 {
   "name": "wazifa",
   "displayName": "الوظيفة",
-  "version": "3.4.0",
+  "version": "3.5.0",
   "description": "الوظيفة: البحث عن عمل كامل في بلوقن واحد. CV, job search, applying after your approval, interviews, LinkedIn and GitHub. Arabic and English.",
   "author": {
     "name": "Muath Al-Mutairi"
@@ -23,5 +23,35 @@
     "ideas",
     "second-opinion",
     "interview-practice"
-  ]
+  ],
+  "userConfig": {
+    "reply_language": {
+      "type": "string",
+      "title": "Reply language",
+      "description": "Language wazifa talks to you in and writes summaries in",
+      "options": [
+        "ar",
+        "en",
+        "both"
+      ],
+      "default": "ar"
+    },
+    "cv_language": {
+      "type": "string",
+      "title": "CV language",
+      "description": "Language of the tailored CVs, cover notes and interview questions",
+      "options": [
+        "ar",
+        "en",
+        "both"
+      ],
+      "default": "en"
+    },
+    "target_city": {
+      "type": "string",
+      "title": "Target city",
+      "description": "City the job search and the fit check aim at; a post in another city with no remote option counts as a blocker",
+      "default": "Riyadh"
+    }
+  }
 }

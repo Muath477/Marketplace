@@ -236,6 +236,6 @@ rl.on("line", (line) => {
   try {
     handleRequest(JSON.parse(trimmed));
   } catch {
-    // ignore malformed lines
+    return;
   }
 });

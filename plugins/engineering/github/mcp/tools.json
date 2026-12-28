@@ -1,6 +1,6 @@
 {
   "server": "github-tools",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "tools": [
     {
       "name": "git_identity_check",
@@ -88,6 +88,42 @@
           "name": "project_folder",
           "about": "repository folder, needed when the chat is not inside it",
           "place": "cwd"
+        }
+      ]
+    },
+    {
+      "name": "repo_files_check",
+      "about": "Check a local repository's public face: README headings and run steps, LICENSE holder line, AI instruction files missing from .gitignore, AI credits in the README.",
+      "script": "scripts/repo-face.mjs",
+      "start": [
+        "files"
+      ],
+      "inputs": [
+        {
+          "name": "project_folder",
+          "about": "repository folder, needed when the chat is not inside it",
+          "place": "cwd"
+        }
+      ]
+    },
+    {
+      "name": "repo_meta_check",
+      "about": "Check a proposed description and topic list against GitHub limits (350 characters, 20 lowercase topics) and for AI credits, before they are applied.",
+      "script": "scripts/repo-face.mjs",
+      "start": [
+        "meta"
+      ],
+      "inputs": [
+        {
+          "name": "description",
+          "about": "proposed repository description",
+          "flag": "--description"
+        },
+        {
+          "name": "topics",
+          "about": "proposed topics",
+          "type": "array",
+          "flag": "--topic"
         }
       ]
     }

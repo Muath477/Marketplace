@@ -1,6 +1,6 @@
 {
   "name": "human-voice",
-  "version": "3.5.0",
+  "version": "3.6.0",
   "description": "Natural human writing in Arabic or English, in your own voice, with a style check you can run on any text.",
   "author": {
     "name": "Muath Al-Mutairi"
@@ -22,5 +22,29 @@
     "mcp",
     "skills",
     "commands"
-  ]
+  ],
+  "userConfig": {
+    "reply_language": {
+      "type": "string",
+      "title": "Reply language",
+      "description": "Language of writing and rewrites: ar, en, or both (Arabic first, then English).",
+      "default": "ar",
+      "options": [
+        "ar",
+        "en",
+        "both"
+      ]
+    },
+    "dialect": {
+      "type": "string",
+      "title": "Arabic dialect",
+      "description": "How Arabic text sounds: saudi (clear white Saudi), white-arabic (understood by any Arab reader) or fusha (light modern standard Arabic).",
+      "default": "white-arabic",
+      "options": [
+        "saudi",
+        "white-arabic",
+        "fusha"
+      ]
+    }
+  }
 }

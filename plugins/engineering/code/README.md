@@ -2,6 +2,13 @@
 
 A dedicated coding-methodology and Code Gate plugin tailored to Muath Al-Mutairi's writing style: **weak-to-good beginner readability**, **one file per page**, **strict Scope Card control**, **zero comments or AI attribution**, **automated numeric limits**, **independent 5-reviewer debate**, and **verified execution before handover**.
 
+## What's new in 1.3.0
+
+- `code-ship-loop` workflow and skill: scope card, tests written first, a fix loop that stops when tests are green or a round makes no progress (three rounds at most), five blind reviewers, three refuters per finding with a majority vote, and a final simplify pass that must keep the tests green. It never commits.
+- `code_test_tally` tool: reads pytest, unittest, node --test or jest output and says passed, broken, green, and whether a fix round made progress.
+- Settings (`userConfig`): reply language (`ar`, `en`, `both`), default code language, and default line budget for new scope cards.
+- Two eval cases in `evals/`.
+
 ## Core Code Standards
 
 | Rule | Target | Blocker |
@@ -24,11 +31,11 @@ A dedicated coding-methodology and Code Gate plugin tailored to Muath Al-Mutairi
 - `/code:debug` — Run 3-way hypothesis debate (`data` vs `logic` vs `environment`), minimal repro, single minimal plain fix, regression test, and gate verification.
 - `/code:review` — Separate two-axis review (`## Standards` vs `## Spec`) scored out of 10 with `file:line` findings.
 
-## Skills (`7`) & Agents (`5`)
+## Skills (`8`) & Agents (`5`)
 
-- **Skills:** `code`, `code-gate`, `code-simplify`, `code-test-first`, `code-debug`, `code-review`, `code-verify`
+- **Skills:** `code`, `code-ship-loop`, `code-gate`, `code-simplify`, `code-test-first`, `code-debug`, `code-review`, `code-verify`
 - **Agents:** `code-writer`, `code-simplifier`, `code-gate-reviewer`, `code-debugger`, `code-verifier`
-- **Workflows (`4`):** `code:code-build`, `code:code-simplify-flow`, `code:code-gate-panel`, `code:code-debug-flow`
+- **Workflows (`5`):** `code:code-ship-loop`, `code:code-build`, `code:code-simplify-flow`, `code:code-gate-panel`, `code:code-debug-flow`
 
 ## MCP Servers
 
@@ -38,6 +45,7 @@ A dedicated coding-methodology and Code Gate plugin tailored to Muath Al-Mutairi
    - `code_b0_audit` — Runs full Part B0 self-check against `scope.json` budget.
    - `code_gate_run` — Executes `skills/code-gate/scripts/code_gate.py` (`limits`, `scope-template`, `check`, `packet`).
    - `code_room_manage` — Runs anonymized blind debate rooms with Round 2 anti-sycophancy detection.
+   - `code_test_tally` — Reads test output into passed, broken and green, and tells if a fix round made progress.
 2. `context7` (`@upstash/context7-mcp`) — Fetches up-to-date framework and library documentation before coding.
 
 ## التثبيت

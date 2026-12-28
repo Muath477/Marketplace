@@ -1,6 +1,6 @@
 {
   "name": "study-brief",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Explains scientific and academic topics from trusted sources in short, exam-ready Arabic.",
   "author": {
     "name": "Muath Al-Mutairi"
@@ -15,5 +15,21 @@
     "arabic",
     "white-arabic",
     "human-gpt"
-  ]
+  ],
+  "userConfig": {
+    "reply_language": {
+      "type": "string",
+      "title": "Reply language",
+      "description": "Language of briefs and drills: ar (white Arabic with key English terms), en (plain English) or both (Arabic, then a short English recap).",
+      "default": "ar",
+      "options": ["ar", "en", "both"]
+    },
+    "exam_level": {
+      "type": "string",
+      "title": "Exam level",
+      "description": "Level the briefs and exam questions are pitched at.",
+      "default": "university",
+      "options": ["high-school", "university", "graduate"]
+    }
+  }
 }

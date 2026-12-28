@@ -1,6 +1,6 @@
 {
   "server": "deck-tools",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "tools": [
     {
       "name": "deck_status",
@@ -81,6 +81,24 @@
           "name": "spec",
           "about": "path to deck.json",
           "required": true
+        }
+      ]
+    },
+    {
+      "name": "deck_timing",
+      "about": "Time the speaker notes slide by slide against the talk minutes and name the slides that run long.",
+      "script": "scripts/deck_timing.py",
+      "inputs": [
+        {
+          "name": "spec",
+          "about": "path to deck.json",
+          "required": true
+        },
+        {
+          "name": "minutes",
+          "flag": "--minutes",
+          "type": "number",
+          "about": "talk length in minutes; deck.json minutes by default"
         }
       ]
     }

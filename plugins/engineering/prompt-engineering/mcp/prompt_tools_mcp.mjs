@@ -372,6 +372,44 @@ function manageRoom({ action, folder, question, members, stage, member }) {
   throw new Error(`Unsupported action: ${action}`);
 }
 
+const REQUIRED_CASE_KINDS = ["normal", "edge", "empty", "arabic", "injection", "format"];
+
+function scoreOneDraft(entry) {
+  const total = Number(entry.cases_total || 0);
+  const passed = Number(entry.cases_passed || 0);
+  const breaks = Number(entry.breaks_confirmed || 0);
+  const passRate = total > 0 ? Math.round((100 * passed) / total) : 0;
+  const score = passRate - 10 * breaks;
+  return { name: entry.name, pass_rate: passRate, breaks, score, prompt_chars: Number(entry.prompt_chars || 0) };
+}
+
+function compareDrafts(first, second) {
+  if (second.score !== first.score) return second.score - first.score;
+  return first.prompt_chars - second.prompt_chars;
+}
+
+function buildScoreboard(args) {
+  if (!Array.isArray(args.entries) || args.entries.length === 0) throw new Error("entries must list at least one draft");
+  const ranking = args.entries.map(scoreOneDraft).sort(compareDrafts);
+  const winner = ranking[0];
+  const ready = winner.pass_rate === 100 && winner.breaks === 0;
+  return { winner: winner.name, ready, rule: "score = pass rate - 10 per confirmed break; a tie goes to the shorter prompt", ranking };
+}
+
+function checkTestCoverage(args) {
+  if (!Array.isArray(args.cases)) throw new Error("cases must be a list of { kind, input }");
+  const kinds = new Set(args.cases.map((testCase) => String(testCase.kind || "").toLowerCase()));
+  const missing = REQUIRED_CASE_KINDS.filter((kind) => !kinds.has(kind));
+  const seenInputs = new Set();
+  const repeated = [];
+  for (const testCase of args.cases) {
+    const text = String(testCase.input || "").trim();
+    if (seenInputs.has(text)) repeated.push(text);
+    seenInputs.add(text);
+  }
+  return { cases: args.cases.length, missing_kinds: missing, repeated_inputs: repeated, ok: missing.length === 0 && repeated.length === 0 };
+}
+
 const TOOLS = [
   {
     name: "prompt_lint_run",
@@ -432,6 +470,48 @@ const TOOLS = [
       required: ["action", "folder"],
     },
   },
+  {
+    name: "prompt_scoreboard",
+    description: "Rank competing prompt drafts from their test results: pass rate minus 10 points per confirmed red-team break, ties go to the shorter prompt. Says if the winner is ready (all cases pass, no breaks).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        entries: {
+          type: "array",
+          items: {
+            type: "object",
+            properties: {
+              name: { type: "string" },
+              cases_passed: { type: "integer" },
+              cases_total: { type: "integer" },
+              breaks_confirmed: { type: "integer" },
+              prompt_chars: { type: "integer" },
+            },
+            required: ["name", "cases_passed", "cases_total"],
+          },
+        },
+      },
+      required: ["entries"],
+    },
+  },
+  {
+    name: "prompt_test_coverage",
+    description: "Check that a set of prompt test cases covers the six kinds: normal, edge, empty, arabic, injection, format. Lists missing kinds and repeated inputs.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        cases: {
+          type: "array",
+          items: {
+            type: "object",
+            properties: { kind: { type: "string" }, input: { type: "string" } },
+            required: ["kind", "input"],
+          },
+        },
+      },
+      required: ["cases"],
+    },
+  },
 ];
 
 function send(msg) {
@@ -456,6 +536,8 @@ function handleRequest(req) {
       else if (name === "prompt_beginner_glossary") out = lookupGlossary(args);
       else if (name === "prompt_voice_scorecard") out = scorePromptVoice(args);
       else if (name === "prompt_room_manage") out = manageRoom(args);
+      else if (name === "prompt_scoreboard") out = buildScoreboard(args);
+      else if (name === "prompt_test_coverage") out = checkTestCoverage(args);
       else throw new Error(`Unknown tool: ${name}`);
       send({ jsonrpc: "2.0", id, result: { content: [{ type: "text", text: JSON.stringify(out, null, 2) }], isError: false } });
       return;

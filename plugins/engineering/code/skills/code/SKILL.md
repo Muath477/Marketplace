@@ -7,6 +7,12 @@ description: "Start here to write code your way: short, simple, no comments, one
 
 Muath describes his programming level as **weak to good**, and other people review what gets written. Every line of code produced or reviewed under this plugin must be **short, plain, beginner-readable, strictly scoped, actually executed, and free of any comments or AI fingerprints**.
 
+## Settings
+
+- Reply language: ${user_config.reply_language} (`ar` Arabic, `en` English, `both` Arabic then English). Code, file names and identifiers stay in English.
+- Default code language: ${user_config.code_language}. Use it for new code when neither the task nor the project names a language; `auto` follows the project and falls back to Python.
+- Default line budget: ${user_config.default_budget} code lines for `max_code_lines` in a new `scope.json` when he gives no budget.
+
 Apply rules in priority order because polishing broken code is waste:
 **Logic -> Language -> Readability -> Writing** (plus **B0 Self-Check** before handover).
 
@@ -43,6 +49,7 @@ Full details and examples:
 | User Intent | Skill / Tool to Run |
 |---|---|
 | Build a new script, page, endpoint, or feature | `code-gate` + `code-test-first` (after Context7 check via `references/library-docs.md`) |
+| Build a feature end to end: tests first, fix until green, blind review, simplify | `code-ship-loop` |
 | Simplify, shorten, or rewrite existing code into Muath's style | `code-simplify` |
 | Debug a crash, wrong output, or failing test | `code-debug` |
 | Review code, diff, or PR on Standards + Spec axes | `code-review` |
@@ -64,9 +71,14 @@ When replying to Muath after finishing code work, present strictly in this order
 
 With the Workflow tool in the session (Claude Code), run these by name. Without it, follow the same steps with the Agent tool, three or four agents at a time. When a result has a `files` list, write each entry to its path. Inputs are in `${CLAUDE_PLUGIN_ROOT}/workflows/README.md`.
 
+- `code:code-ship-loop` (flagship): scope card, tests first, a fix loop until green (three rounds at most), five blind reviewers whose findings are tested by three refuters each, then a simplify pass that must keep the tests green. Launched by the `code-ship-loop` skill
 - `code:code-build`: Build a small feature test-first from a scope card, then have five reviewers check it
 - `code:code-debug-flow`: Debate three possible causes of a bug, prove the real one, fix it once and lock a regression test
 - `code:code-gate-panel`: Five reviewers read the same code blind, answer each other, and a manager gives one verdict
 - `code:code-simplify-flow`: Simplify working code without changing its behavior, with tests before and after
+
+## Tools
+
+`code-tools` server: `code_scope_card_init`, `code_limits_scan`, `code_b0_audit`, `code_gate_run`, `code_room_manage`, and `code_test_tally` (reads pytest, unittest, node --test or jest output and returns passed, broken, green, and `progress` against the previous round). Full names start with `mcp__plugin_code_code-tools__`.
 
 **When the tools are not in the chat** (the phone app and the web do not load them), run any of them from the shell: `node ${CLAUDE_PLUGIN_ROOT}/mcp/call_tool.mjs <tool> '<json>'`. Without a tool name it lists them all.

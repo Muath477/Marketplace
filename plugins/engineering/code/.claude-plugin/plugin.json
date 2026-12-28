@@ -1,6 +1,6 @@
 {
   "name": "code",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Write, review, simplify and debug short beginner-readable code, with a five-reviewer check before handover.",
   "author": {
     "name": "Muath Al-Mutairi"
@@ -19,5 +19,37 @@
     "mcp",
     "agents",
     "workflow"
-  ]
+  ],
+  "userConfig": {
+    "reply_language": {
+      "type": "string",
+      "title": "Reply language",
+      "description": "Language of explanations and handover notes. Code and identifiers stay in English.",
+      "default": "ar",
+      "options": [
+        "ar",
+        "en",
+        "both"
+      ]
+    },
+    "code_language": {
+      "type": "string",
+      "title": "Default code language",
+      "description": "Language for new code when the task and the project do not name one. auto follows the project.",
+      "default": "auto",
+      "options": [
+        "auto",
+        "python",
+        "javascript",
+        "typescript",
+        "c"
+      ]
+    },
+    "default_budget": {
+      "type": "number",
+      "title": "Default line budget",
+      "description": "max_code_lines for a new scope card when no budget is given.",
+      "default": 150
+    }
+  }
 }

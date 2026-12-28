@@ -1,6 +1,6 @@
 {
   "name": "eli12",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Explains any topic, error or code so a 12-year-old gets it, in simple Arabic with everyday examples.",
   "author": {
     "name": "Muath Al-Mutairi"
@@ -14,5 +14,20 @@
     "analogies",
     "beginner-friendly",
     "teaching"
-  ]
+  ],
+  "userConfig": {
+    "reply_language": {
+      "type": "string",
+      "title": "Reply language",
+      "description": "Language of the explanations: ar (simple white Saudi Arabic), en (plain English) or both (Arabic first, then a short English version).",
+      "default": "ar",
+      "options": ["ar", "en", "both"]
+    },
+    "favorite_worlds": {
+      "type": "string",
+      "title": "Favorite analogy worlds",
+      "description": "Everyday worlds to draw analogies from first, separated by commas.",
+      "default": "ألعاب الفيديو، الأكل والمطاعم، الكورة والمدرسة"
+    }
+  }
 }

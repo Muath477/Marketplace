@@ -468,6 +468,46 @@ function runCodeGate({ subcommand = "limits", paths = [], scope_path = "", out_p
   };
 }
 
+function countFromPattern(text, pattern) {
+  const match = text.match(pattern);
+  if (!match) return 0;
+  return Number(match[1]);
+}
+
+function tallyUnittest(text) {
+  const ran = countFromPattern(text, /Ran (\d+) tests?/);
+  const failed = countFromPattern(text, /failures=(\d+)/);
+  const errors = countFromPattern(text, /errors=(\d+)/);
+  return { runner: "unittest", passed: ran - failed - errors, failed, errors };
+}
+
+function tallyNodeTest(text) {
+  const passed = countFromPattern(text, /^[#ℹ] pass (\d+)/m);
+  const failed = countFromPattern(text, /^[#ℹ] fail (\d+)/m);
+  return { runner: "node-test", passed, failed, errors: 0 };
+}
+
+function tallyTestOutput(text) {
+  if (/Ran \d+ tests?/.test(text)) return tallyUnittest(text);
+  if (/^[#ℹ] (pass|fail) \d+/m.test(text)) return tallyNodeTest(text);
+  const passed = countFromPattern(text, /(\d+) passed/);
+  const failed = countFromPattern(text, /(\d+) failed/);
+  const errors = countFromPattern(text, /(\d+) errors?\b/);
+  return { runner: "pytest-or-jest", passed, failed, errors };
+}
+
+function tallyTests(args) {
+  if (typeof args.test_output !== "string") throw new Error("test_output is required");
+  const tally = tallyTestOutput(args.test_output);
+  const broken = tally.failed + tally.errors;
+  const green = broken === 0 && tally.passed > 0;
+  const result = { ...tally, broken, green };
+  if (args.previous_broken !== undefined) {
+    result.progress = broken < Number(args.previous_broken);
+  }
+  return result;
+}
+
 const TOOLS = [
   {
     name: "code_scope_card_init",
@@ -542,6 +582,18 @@ const TOOLS = [
       required: ["action", "folder"],
     },
   },
+  {
+    name: "code_test_tally",
+    description: "Read the printed output of pytest, unittest, node --test or jest and return passed, failed, errors and green. Give previous_broken to learn if a fix round made progress.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        test_output: { type: "string" },
+        previous_broken: { type: "integer" },
+      },
+      required: ["test_output"],
+    },
+  },
 ];
 
 function respond(id, result) {
@@ -584,6 +636,7 @@ rl.on("line", (line) => {
       else if (name === "code_b0_audit") out = runB0Audit(args);
       else if (name === "code_gate_run") out = runCodeGate(args);
       else if (name === "code_room_manage") out = manageRoom(args);
+      else if (name === "code_test_tally") out = tallyTests(args);
       else return respondError(id, -32601, `Unknown tool: ${name}`);
 
       return respond(id, {

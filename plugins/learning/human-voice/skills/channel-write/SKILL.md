@@ -5,11 +5,12 @@ description: "Writes or adapts text for WhatsApp, email, a post, a code review o
 
 # Channel Write
 
-يكتب ويعدّل النص ليناسب القناة المختارة (`whatsapp`, `email`, `post`, `code-review`, `chat`) مستفيداً من 3 أمثلة قبل/بعد في `../../references/channel-presets.md`.
+Writes or adapts text to fit the chosen channel (`whatsapp`, `email`, `post`, `code-review`, `chat`), using the three before/after examples per channel in `../../references/channel-presets.md`.
 
-## خطوات الكتابة
+## Steps
 
-1. افتح أمثلة وحدود القناة في `../../references/channel-presets.md`.
-2. التزم بـ `voice-dna.json` ومفاتيح `style_dials` الأربعة (`warm`, `enthusiastic`, `headers_and_lists`, `emojis`).
-3. اكتب بلغة فعلية واضحة تبدأ بالمقصود مباشرة.
-4. تحقق عبر **`voice_ai_tell_lint`** و**`voice_readability_check`** (`mode` = القناة) و**`voice_scorecard`** (إعادة صياغة تلقائية إذا نزلت الدرجة عن 35/50).
+1. Open the channel's examples and limits in `../../references/channel-presets.md`.
+2. Follow `voice-dna.json` and the four `style_dials` (`warm`, `enthusiastic`, `headers_and_lists`, `emojis`).
+3. Write in clear active language that opens with the point.
+4. Check with **`voice_ai_tell_lint`**, **`voice_readability_check`** (`mode` = the channel) and **`voice_scorecard`** (rewrite when the score is under 35/50). When adapting an existing text, run **`voice_fact_diff`** so no fact is lost.
+5. Show the message ready to copy. Never send it on the user's behalf.

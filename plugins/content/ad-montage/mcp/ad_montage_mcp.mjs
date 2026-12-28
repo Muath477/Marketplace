@@ -266,6 +266,52 @@ function checkScriptPacing({ hook_text = "", script_text = "", target_seconds = 
   return { ok: issues.length === 0, hook_words: hookWords, script_words: scriptWords, estimated_seconds: estimatedSeconds, target_seconds: target, pacing_verdict: pacingVerdict, issues };
 }
 
+function captionLines(text) {
+  return String(text || "").split("\n").map((line) => line.trim()).filter(Boolean);
+}
+
+function cueProblems(cue, number, maxLineChars) {
+  const problems = [];
+  const lines = captionLines(cue.text);
+  if (lines.length === 0) problems.push(`cue ${number}: empty text`);
+  if (lines.length > 2) problems.push(`cue ${number}: ${lines.length} lines, two at most`);
+  for (const line of lines) {
+    if (line.length > maxLineChars) problems.push(`cue ${number}: line of ${line.length} characters, ${maxLineChars} at most: ${line}`);
+  }
+  if (typeof cue.start === "number" && typeof cue.end === "number" && cue.end <= cue.start) problems.push(`cue ${number}: ends at ${cue.end}s before it starts at ${cue.start}s`);
+  return problems;
+}
+
+function overlapProblems(captions) {
+  const problems = [];
+  for (let index = 1; index < captions.length; index += 1) {
+    const before = captions[index - 1];
+    const now = captions[index];
+    if (typeof before.end === "number" && typeof now.start === "number" && now.start < before.end) {
+      problems.push(`cue ${index + 1}: starts at ${now.start}s while cue ${index} runs until ${before.end}s`);
+    }
+  }
+  return problems;
+}
+
+function numeralProblems(captions) {
+  const all = captions.map((cue) => String(cue.text || "")).join(" ");
+  const western = /[0-9]/.test(all);
+  const arabicIndic = /[\u0660-\u0669]/.test(all);
+  return western && arabicIndic ? ["numerals mix 0-9 and \u0660-\u0669; pick one style for the whole ad"] : [];
+}
+
+function checkCaptions({ captions = [], max_line_chars = 28 }) {
+  if (!Array.isArray(captions) || captions.length === 0) throw new Error("captions must be a non-empty array of { text, start, end }");
+  const maxLineChars = Number(max_line_chars) || 28;
+  let issues = [];
+  for (let index = 0; index < captions.length; index += 1) {
+    issues = issues.concat(cueProblems(captions[index], index + 1, maxLineChars));
+  }
+  issues = issues.concat(overlapProblems(captions), numeralProblems(captions));
+  return { ok: issues.length === 0, cues: captions.length, max_line_chars: maxLineChars, rule_source: "skills/ad-production/references/arabic-video.md", issues };
+}
+
 function normalizeHex(hex) {
   const clean = String(hex).trim().replace(/^#/, "");
   const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean;
@@ -586,6 +632,25 @@ const TOOLS = [
     },
   },
   {
+    name: "montage_caption_check",
+    description: "Check caption cues before burn-in: two lines at most, about 28 characters per line, cues that end after they start and do not overlap, and one numeral style for the whole ad.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        captions: {
+          type: "array",
+          items: {
+            type: "object",
+            properties: { text: { type: "string" }, start: { type: "number" }, end: { type: "number" } },
+            required: ["text"],
+          },
+        },
+        max_line_chars: { type: "number" },
+      },
+      required: ["captions"],
+    },
+  },
+  {
     name: "montage_theme_extract",
     description: "Scan a product repo or stylesheet folder to extract brand colors, fonts, dark/light polarity, and caption token defaults.",
     inputSchema: {
@@ -660,6 +725,7 @@ function handleRequest(req) {
       else if (name === "montage_project_scaffold") out = scaffoldProject(args);
       else if (name === "montage_concept_scorecard") out = calculateConceptScorecard(args);
       else if (name === "montage_script_pacing_check") out = checkScriptPacing(args);
+      else if (name === "montage_caption_check") out = checkCaptions(args);
       else if (name === "montage_theme_extract") out = extractThemeTokens(args);
       else if (name === "montage_theme_lock") out = lockTheme(args);
       else if (name === "montage_theme_audit") out = auditTheme(args);

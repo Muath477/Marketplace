@@ -1,10 +1,26 @@
 {
   "name": "fahm",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Front door to the learning marketplace: organizes a messy idea into clear questions, sends it to iq to research and explain with drawings, and ends with the gist in three lines.",
   "author": {
     "name": "Muath Al-Mutairi"
   },
   "license": "MIT",
-  "keywords": ["learning", "understand", "gist", "organize", "explain", "research", "arabic", "diagrams"]
+  "keywords": ["learning", "understand", "gist", "organize", "explain", "research", "arabic", "diagrams"],
+  "userConfig": {
+    "reply_language": {
+      "type": "string",
+      "title": "Reply language",
+      "description": "Language of the ladder, the answers, the gist and the quiz: ar, en or both.",
+      "default": "ar",
+      "options": ["ar", "en", "both"]
+    },
+    "depth": {
+      "type": "string",
+      "title": "Depth",
+      "description": "quick: three rungs, plain answers. standard: four rungs. deep: six rungs and a full iq study for the research rungs.",
+      "default": "standard",
+      "options": ["quick", "standard", "deep"]
+    }
+  }
 }

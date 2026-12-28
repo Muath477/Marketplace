@@ -9,6 +9,11 @@ Single entry point of the plugin. Decide which stage the person is at, then load
 
 **Talk before tokens.** Any request that ends in a video starts with `ad-montage:montage-mood`. No research, agent, workflow or render runs before his yes on the mood and the scenario. Only checking, resizing or fixing a finished video skips it.
 
+## Settings
+
+- Reply language setting: ${user_config.reply_language}. `ar` means reply in Arabic, `en` in English, `both` in Arabic first and then one short English line. The ad's own language still comes from the brief.
+- Platform setting: ${user_config.platform}. When he names no platform, cut the ad for this one; `all` means `tiktok`, `reels`, `snapchat` and `shorts`.
+
 ## Routing
 
 | The person has or wants | Load |
@@ -36,6 +41,7 @@ Single entry point of the plugin. Decide which stage the person is at, then load
 | A render or cutdown to check before publishing | `ad-montage:ad-audit` (independent) or `ad-montage:ad-qa` (the checklist itself) |
 | A writers team to debate the hook and script direction | `ad-montage:montage-writers-room` |
 | To test several hooks and pick the winner per platform | `ad-montage:montage-hook-lab` |
+| A whole campaign sprint: a hooks tournament, then a checked script and storyboard per platform before production | `ad-montage:ad-montage-campaign-sprint` |
 | A team to review the rough cut before captions and mix | `ad-montage:montage-cut-review-room` |
 | An audience panel before publishing | `ad-montage:montage-premiere-panel` |
 | One crew job only: a script, a scene plan, footage, voice, a cut, captions | the matching role skill below |
@@ -88,7 +94,7 @@ ad-brief (approved)
 
 - Do not produce or render from this skill; load the specific skill so its gates and checks apply.
 - His word choices decide the route: a reaction to finished work goes to `montage-feedback`, never to a quiet fix.
-- Reply in the language the person writes in.
+- Reply in the reply language setting; when it is `ar` and he writes in English, still answer in Arabic unless he asks otherwise.
 - Never publish an ad that has not passed an independent audit and the publish gate.
 
 ## Workflows
@@ -103,14 +109,15 @@ With the Workflow tool in the session (Claude Code), run these by name. Without 
 - **Team Room** (`ad-montage:team-room`): automated blind Round 1, anti-sycophancy Round 2, adaptive Devil's Advocate Round 3, and neutral Judge verdict (`ad-idea-court`, `montage-writers-room`, `montage-hook-lab`, `montage-cut-review-room`, `montage-premiere-panel`).
 - **Domain Pipeline** (`ad-montage:ad-production-flow`): Deep Think & Theme Lock -> 3 hook angles -> paced script -> theme-locked storyboard -> parallel assets/sound -> edit & locked ASS captions -> 8-dimension `ad-auditor` QA.
 - **Cutdowns Pipeline** (`ad-montage:ad-cutdowns-flow`): 6s/15s/30s cutdowns & A/B hooks.
+- **Campaign Sprint** (`ad-montage:ad-montage-campaign-sprint`, skill `ad-montage:ad-montage-campaign-sprint`): four blind hook writers, three viewer judges, bait dropped, then it stops for his pick; the second run writes a script and storyboard per platform in a pipeline, three auditors try to break each cut with `montage_script_pacing_check`, `montage_safe_zone_check` and `montage_caption_check`, two of three refuters must confirm a problem, and a fix loop runs at most three rounds.
 
 ## Bundled Agents, MCP Tools & Workflows
 
 - **Agents (`agents/`, 9):** `trend-scout`, `scenario-writer`, `ad-creative-director`, `ad-idea-strategist`, `ad-concept-judge`, `ad-script-director`, `hook-strategist`, `montage-crew-worker`, `ad-auditor`.
 - **MCP Servers (`.mcp.json`):**
-  - `ad-montage-tools` (8 tools): `montage_room_manage`, `montage_safe_zone_check`, `montage_project_scaffold`, `montage_concept_scorecard`, `montage_script_pacing_check`, `montage_theme_extract`, `montage_theme_lock`, `montage_theme_audit`.
+  - `ad-montage-tools` (9 tools, named `mcp__plugin_ad-montage_ad-montage-tools__<tool>`): `montage_room_manage`, `montage_safe_zone_check`, `montage_project_scaffold`, `montage_concept_scorecard`, `montage_script_pacing_check`, `montage_caption_check` (two lines, about 28 characters a line, no overlaps, one numeral style), `montage_theme_extract`, `montage_theme_lock`, `montage_theme_audit`.
   - `montage-studio` (10 tools): the studio engine itself, `studio_status`, `studio_lint`, `studio_still`, `studio_render`, `studio_check`, `studio_beats`, `studio_voice_clock`, `studio_versions`, `studio_capture`, `studio_evidence_age`.
   - `google-search`: `google_search`, `google_ksa_ad_trends`, `google_buyer_complaints` (with `WebSearch` fallback).
-- **Workflows (`workflows/`, 8):** `ad-montage:ad-trend-scan`, `ad-montage:ad-scenario-options`, `ad-montage:ad-polish-loop`, `ad-montage:ad-theme-direction-flow`, `ad-montage:ad-idea-validation`, `ad-montage:team-room`, `ad-montage:ad-production-flow`, `ad-montage:ad-cutdowns-flow`.
+- **Workflows (`workflows/`, 9):** `ad-montage:ad-trend-scan`, `ad-montage:ad-scenario-options`, `ad-montage:ad-polish-loop`, `ad-montage:ad-theme-direction-flow`, `ad-montage:ad-idea-validation`, `ad-montage:team-room`, `ad-montage:ad-production-flow`, `ad-montage:ad-cutdowns-flow`, `ad-montage:ad-montage-campaign-sprint`.
 
 **When the tools are not in the chat** (the phone app and the web do not load them), any tool above runs from the shell: `node ${CLAUDE_PLUGIN_ROOT}/mcp/call_tool.mjs <tool> '<json>'`. Without a tool name it lists them all.

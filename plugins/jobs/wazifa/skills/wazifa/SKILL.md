@@ -7,6 +7,13 @@ description: "Start here for the whole job search: jobs, CV, applying, interview
 
 One request is enough to start ("دور لي وظيفة"). Find the stage the person is at, load that skill, and stop only at the gates.
 
+## Settings
+
+- Reply language setting: ${user_config.reply_language}. Talk to the person and write summaries in it (`both` means Arabic first, then English).
+- CV language setting: ${user_config.cv_language}. Tailored CVs, cover notes and interview questions are written in it unless the person asks otherwise in the chat.
+- Target city setting: ${user_config.target_city}. Job search aims at it, and a post in another city with no remote option is a blocker in the fit check.
+- Output style: `recruiter-ready` (pick it with `/output-style`) keeps every text fact first and free of invented facts.
+
 ## Folder
 
 Everything personal lives in `wazifa/` in the working folder, never inside the plugin. Add it to `.gitignore` when the folder is a repository.
@@ -46,6 +53,7 @@ In a cloud session the working folder may not last. At the end of a run, offer t
 
 | Workflow | Use it when |
 |---|---|
+| `wazifa:wazifa-job-sprint` | a master CV and a list of job posts: fit score, blind drafts, fact check, ATS loop, then a pack per job ranked by which to apply to first. Nothing is sent |
 | `wazifa:full-run` | search, verify, tailor, review and apply, from start to end |
 | `wazifa:job-batch` | the jobs are already known |
 | `wazifa:daily` | a short run every working day |
@@ -63,7 +71,7 @@ Load the skill that owns the request. The person can also call any skill by name
 
 | Department | Skills |
 |---|---|
-| CV | `wazifa:hr-order`, `wazifa:cv-build`, `wazifa:cv-per-job`, `wazifa:cover-letter`, `wazifa:tailor-room`, `wazifa:cv-room` |
+| CV | `wazifa:hr-order`, `wazifa:cv-build`, `wazifa:cv-per-job`, `wazifa:wazifa-job-sprint`, `wazifa:cover-letter`, `wazifa:tailor-room`, `wazifa:cv-room` |
 | Jobs | `wazifa:job-titles`, `wazifa:job-hunt`, `wazifa:job-court`, `wazifa:apply`, `wazifa:track`, `wazifa:daily` |
 | People and offers | `wazifa:outreach`, `wazifa:inbox-triage`, `wazifa:interview`, `wazifa:practice`, `wazifa:interview-room`, `wazifa:offer` |
 | Partner plugins | `wazifa:pick-tools` says which to keep or add, `wazifa:cross-check` gets their second opinion on a CV |
@@ -72,12 +80,15 @@ Load the skill that owns the request. The person can also call any skill by name
 | Growth | `wazifa:skill-plan`, and `wazifa:id` for testing a project or career idea |
 | Writing | `wazifa:human-voice` checks every text before it is shown |
 
+Tools: `mcp__plugin_wazifa_wazifa-tools__wazifa_ats_match` measures how many must-have and nice-to-have words of a post a CV text covers; `mcp__plugin_wazifa_wazifa-tools__wazifa_rank_jobs` ranks tailored jobs by fit, coverage, gaps and blockers. Where the tools are not loaded, run them with `node ${CLAUDE_PLUGIN_ROOT}/mcp/call_tool.mjs <tool> '<json>'`.
+
 A room is a team that debates one hard decision. Read `${CLAUDE_PLUGIN_ROOT}/references/team-protocol.md` first, say that it costs about nine agent runs, and open one at a time.
 
 ## Common paths
 
 - "ما يردون علي": `wazifa:no-replies`.
 - A job link, or "عدل سيرتي على الوظائف المتاحة": `wazifa:cv-per-job`.
+- Several pasted posts, or "جهز لي حزمة لكل وظيفة وقول أي وحدة أقدم عليها أول": `wazifa:wazifa-job-sprint`.
 - "وش ينقصني": `wazifa:skill-plan`.
 - "وش رأيهم في سيرتي", a second opinion: `wazifa:cross-check`.
 - "جهزني", coding or system design practice: `wazifa:practice`.

@@ -1,7 +1,7 @@
 {
   "name": "github",
   "displayName": "GitHub & Git Studio",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "GitHub and git in one place under your own name only: account, profile, repos, commits, pull requests, issues and releases.",
   "author": {
     "name": "Muath Al-Mutairi"
@@ -15,5 +15,28 @@
     "authorship",
     "readme",
     "releases"
-  ]
+  ],
+  "userConfig": {
+    "reply_language": {
+      "type": "string",
+      "title": "Reply language",
+      "description": "Language of explanations and reports to you. Commit messages, PR text, issues and code stay in English unless you ask.",
+      "default": "ar",
+      "options": [
+        "ar",
+        "en",
+        "both"
+      ]
+    },
+    "default_visibility": {
+      "type": "string",
+      "title": "Default visibility for new repositories",
+      "description": "Visibility proposed by repo-init when you do not say. Creating a repository still needs your yes.",
+      "default": "private",
+      "options": [
+        "private",
+        "public"
+      ]
+    }
+  }
 }

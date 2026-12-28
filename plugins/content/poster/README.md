@@ -1,4 +1,4 @@
-# poster 5.0.0
+# poster 5.1.0
 
 Posters for any topic, in Arabic or English, from a one-line request to a print file and a moving version.
 
@@ -9,6 +9,12 @@ Say "بوستر عن ..." or call `/poster:poster`.
 ## Needs
 
 Python 3.10 or newer, `pip install playwright pillow numpy pypdf opencv-python-headless`, `python -m playwright install chromium`, and ffmpeg for moving posters.
+
+## What's new in 5.1.0
+
+- **Campaign pack.** `poster-campaign-pack` takes one approved poster and makes the story, feed and A3 print versions. Three copy options are written blind and ranked by three viewers, and it stops for his pick. Then each size is built, three checkers try to break it, a problem counts only when two of three refuters confirm it, and a fix loop runs at most three rounds. The result is `campaign-pack.md`.
+- **Settings.** `reply_language` (ar, en, both) and `default_size` (the master size when none is named), set in `/config`.
+- **Evals.** Two test cases in `evals/`: a new poster request and a campaign pack request.
 
 ## New in 5.0.0
 

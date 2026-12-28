@@ -362,6 +362,68 @@ function scoreDefense(scores, persona = 'panel', notes = '') {
   };
 }
 
+const STRICTNESS_BARS = {
+  gentle: { pass: 60, floor: 3 },
+  standard: { pass: 70, floor: 4 },
+  tough: { pass: 80, floor: 6 }
+};
+
+function averageOf(numbers) {
+  if (numbers.length === 0) return 0;
+  let sum = 0;
+  for (const value of numbers) sum += value;
+  return sum / numbers.length;
+}
+
+function readAnswerScores(answers) {
+  if (!Array.isArray(answers) || answers.length === 0) {
+    throw new Error('answers must be a non-empty array of { persona, pillar, score }.');
+  }
+  const cleaned = [];
+  for (const item of answers) {
+    const score = Number(item?.score);
+    if (!Number.isFinite(score) || score < 0 || score > 10) {
+      throw new Error('Each answer score must be a number between 0 and 10.');
+    }
+    cleaned.push({ persona: String(item.persona || 'panel'), pillar: String(item.pillar || 'general'), score });
+  }
+  return cleaned;
+}
+
+function averageByGroup(items, key) {
+  const groups = {};
+  for (const item of items) {
+    if (!groups[item[key]]) groups[item[key]] = [];
+    groups[item[key]].push(item.score);
+  }
+  const averages = {};
+  for (const name of Object.keys(groups)) {
+    averages[name] = Math.round(averageOf(groups[name]) * 10);
+  }
+  return averages;
+}
+
+function scoreGauntlet(answers, strictness = 'standard') {
+  const level = STRICTNESS_BARS[strictness] ? strictness : 'standard';
+  const bar = STRICTNESS_BARS[level];
+  const items = readAnswerScores(answers);
+  const scoreOutOf100 = Math.round(averageOf(items.map((item) => item.score)) * 10);
+  const lowestAnswer = Math.min(...items.map((item) => item.score));
+  const byPillar = averageByGroup(items, 'pillar');
+  return {
+    ok: true,
+    strictness: level,
+    score_100: scoreOutOf100,
+    pass_mark: bar.pass,
+    lowest_answer: lowestAnswer,
+    answer_floor: bar.floor,
+    verdict: scoreOutOf100 >= bar.pass && lowestAnswer >= bar.floor ? 'ready' : 'practice-more',
+    by_persona: averageByGroup(items, 'persona'),
+    by_pillar: byPillar,
+    weakest_pillars: Object.keys(byPillar).filter((name) => byPillar[name] < bar.pass)
+  };
+}
+
 const TOOLS = [
   {
     name: 'mentor_question_bank',
@@ -440,6 +502,33 @@ const TOOLS = [
       },
       required: ['scores']
     }
+  },
+  {
+    name: 'mentor_gauntlet_score',
+    description: 'Turn per-answer judge scores (0..10, each tagged with persona and pillar) into a readiness score out of 100. The pass mark depends on strictness: gentle 60, standard 70, tough 80, and no single answer may fall under the floor (3, 4, 6). Returns ready or practice-more with averages per persona and pillar.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        answers: {
+          type: 'array',
+          description: 'One entry per judged answer.',
+          items: {
+            type: 'object',
+            properties: {
+              persona: { type: 'string', description: 'tech-expert, mentor or everyday-person.' },
+              pillar: { type: 'string', description: 'problem, architecture, stack, data, security or scale.' },
+              score: { type: 'number', description: 'Judge score from 0 to 10.' }
+            },
+            required: ['score']
+          }
+        },
+        strictness: {
+          type: 'string',
+          description: 'gentle, standard or tough. Defaults to standard.'
+        }
+      },
+      required: ['answers']
+    }
   }
 ];
 
@@ -491,6 +580,8 @@ function handleRequest(req) {
         data = checkAnswer(args.answer, args.persona, args.question);
       } else if (toolName === 'mentor_defense_scorecard') {
         data = scoreDefense(args.scores, args.persona, args.notes);
+      } else if (toolName === 'mentor_gauntlet_score') {
+        data = scoreGauntlet(args.answers, args.strictness);
       } else {
         throw new Error(`Unknown tool: ${toolName}`);
       }

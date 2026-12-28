@@ -3,19 +3,19 @@ name: eli12-code-walkthrough
 description: "Walks through code step by step for someone who never coded. Use for: اشرح الكود لمبتدئ, وش يسوي هذا الكود, explain this code simply."
 ---
 
-# ELI12 Code Walkthrough — شرح الكود لمن لم يبرمج من قبل
+# ELI12 Code Walkthrough: code for someone who never coded
 
-اشرح أي كود أو دالة وكأنك تشرح خطوات وصفة أو قواعد لعبة جديدة لصديق ذكي عمره 12 سنة، بدون رمي مصطلحات البرمجة المعقدة.
+Explain any code or function the way you would explain the steps of a recipe or the rules of a new game to a smart 12-year-old friend, without throwing programming jargon at them. Reply in the language the learner wrote in, simple white Saudi Arabic by default.
 
-## طريقة العمل
+## How to work
 
-1. **الفكرة الكاملة في سطر واحد أولاً:** قبل أي تفصيل، قل ماذا يفعل الكود كله من بعيد (مثلاً: "هذا الكود عبارة عن حارس باب يتأكد إن كلمة السر صح قبل ما يدخل اللاعب").
-2. **قص الكود لقطع صغيرة (3 إلى 6 أسطر في كل خطوة):** لا ترمِ 50 سطراً دفعة واحدة.
-3. **ترجمة الأشياء الحقيقية بكلمات يومية:**
-   - المتغيرات (`variable`) = "صندوق محفوظة فيه قيمة كذا".
-   - الشروط (`if / else`) = "لو صار كذا، سوّ كذا، وإلا سوّ كذا".
-   - الحلقات (`for / while`) = "يمر على القائمة واحد واحد لين تخلص".
-   - الدوال (`function`) = "زر جاهز إذا ضغطناه ينفذ هذه الخطوات".
-   - الاستدعاء الشبكي / قاعدة البيانات = "يروح يطلب المعلومة من المخزن ويرجع بها".
-4. **تتبّع مثال حقيقي بالأرقام أو الأسماء:** مرّر قيمة حقيقية (مثلاً: الاسم = "عمر"، العمر = 12) وأرِه وش يصير سطر بسطر.
-5. **فحص الجودة:** راجع الشرح بـ `eli12_jargon_scan` وتأكد أنه ما بقيت أي كلمة إنجليزية بدون معناها العربي البسيط.
+1. **The whole idea in one line first:** before any detail, say what the whole code does from far away (for example: "هذا الكود عبارة عن حارس باب يتأكد إن كلمة السر صح قبل ما يدخل اللاعب").
+2. **Cut the code into small pieces (3 to 6 lines per step):** never dump 50 lines at once.
+3. **Translate the real things into everyday words:**
+   - Variables (`variable`) = "صندوق محفوظة فيه قيمة كذا".
+   - Conditions (`if / else`) = "لو صار كذا، سوّ كذا، وإلا سوّ كذا".
+   - Loops (`for / while`) = "يمر على القائمة واحد واحد لين تخلص".
+   - Functions (`function`) = "زر جاهز إذا ضغطناه ينفذ هذه الخطوات".
+   - Network or database calls = "يروح يطلب المعلومة من المخزن ويرجع بها".
+4. **Trace one real example with numbers or names:** pass a real value through (for example name = "عمر", age = 12) and show what happens line by line.
+5. **Quality check:** run `eli12_jargon_scan` on the explanation and make sure no English word is left without its simple Arabic meaning.

@@ -287,6 +287,36 @@ function scoreClarity(scores, notes) {
   };
 }
 
+const DEFINITION_STARTS = ['ما هو', 'ما هي', 'عرّف', 'عرف ', 'what is', 'define'];
+
+function checkOneQuestion(item, index) {
+  const issues = [];
+  const situation = typeof item?.situation === 'string' ? item.situation.trim() : '';
+  const answer = typeof item?.answer === 'string' ? item.answer.trim() : '';
+  if (!situation) issues.push(`السؤال ${index + 1} بدون موقف.`);
+  if (!answer) issues.push(`السؤال ${index + 1} بدون جواب.`);
+  if (countWords(situation) > 35) issues.push(`السؤال ${index + 1} أطول من 35 كلمة.`);
+  const lower = situation.toLowerCase();
+  for (const start of DEFINITION_STARTS) {
+    if (lower.startsWith(start)) issues.push(`السؤال ${index + 1} يطلب تعريف؛ حوّله لموقف من الحياة.`);
+  }
+  const jargon = scanJargon(situation).jargon_hits.map((hit) => hit.term);
+  if (jargon.length > 0) issues.push(`السؤال ${index + 1} فيه مصطلحات: ${jargon.join('، ')}.`);
+  return issues;
+}
+
+function checkMiniQuiz(questions) {
+  if (!Array.isArray(questions)) {
+    throw new Error('questions must be a list of { situation, answer }.');
+  }
+  const issues = [];
+  if (questions.length !== 3) issues.push(`الاختبار فيه ${questions.length} أسئلة، والمطلوب 3 بالضبط.`);
+  questions.forEach((item, index) => {
+    issues.push(...checkOneQuestion(item, index));
+  });
+  return { ok: issues.length === 0, question_count: questions.length, issues };
+}
+
 const TOOLS = [
   {
     name: 'eli12_jargon_scan',
@@ -345,6 +375,27 @@ const TOOLS = [
       },
       required: ['scores']
     }
+  },
+  {
+    name: 'eli12_quiz_check',
+    description: 'Check a mini quiz before showing it: exactly 3 questions, each a real-life situation under 35 words with an answer, no definition-style questions, no unexplained jargon.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        questions: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              situation: { type: 'string' },
+              answer: { type: 'string' }
+            },
+            required: ['situation', 'answer']
+          }
+        }
+      },
+      required: ['questions']
+    }
   }
 ];
 
@@ -396,6 +447,8 @@ function handleRequest(req) {
         data = getAnalogyBank(args.topic);
       } else if (toolName === 'eli12_clarity_scorecard') {
         data = scoreClarity(args.scores, args.notes);
+      } else if (toolName === 'eli12_quiz_check') {
+        data = checkMiniQuiz(args.questions);
       } else {
         throw new Error(`Unknown tool: ${toolName}`);
       }

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "maestro-tools": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/maestro_mcp.mjs"],
+      "env": { "MAESTRO_OUTPUT_FOLDER": "${user_config.output_folder}" }
+    }
+  }
+}

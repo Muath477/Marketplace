@@ -3,20 +3,21 @@ name: defense-rehearsal
 description: "A six-round mock project defense with a score. Use for: مناقشة المشروع, بروفة المناقشة, جهزني للمناقشة, mock defense."
 ---
 
-# defense-rehearsal — بروفة مناقشة المشروع من 6 جولات
+# defense-rehearsal: a six-round project defense rehearsal
 
-حاكي لجنة مناقشة مصغرة من 6 أسئلة سريعة تتوزع على الشخصيات الثلاث (`tech-expert`، `mentor`، `everyday-person`)، سؤالاً واحداً في كل دور، حتى يجهز الطالب أو المؤسس لأي نقاش حقيقي.
+Simulate a small defense panel of six quick questions spread over the three personas (`tech-expert`, `mentor`, `everyday-person`), one question per turn, so the student or founder is ready for any real defense.
 
-## خطة الجولات الست
+## The six rounds
 
-1. **الجولة 1 (`everyday-person` — القيمة):** وش يسوي المشروع في كلمتين ولمين؟
-2. **الجولة 2 (`mentor` — الميزة الجوهرية):** وش المشكلة اللي فعلاً توجع المستخدم ووش البديل اللي بيتركه عشانك؟
-3. **الجولة 3 (`tech-expert` — الهيكلة والستاك):** رحلة الطلب وسبب اختيار الستاك بدل البديل الأبسط.
-4. **الجولة 4 (`tech-expert` — البيانات والأمان):** أكبر نقطة اختناق في قاعدة البيانات وكيف تمنع وصول عميل لبيانات غيره.
-5. **الجولة 5 (`everyday-person` — الفشل والثقة):** لو قطع النت أو انضغط زر الدفع مرتين وش يصير قدام العميل؟
-6. **الجولة 6 (`mentor` — التوسع والاختبار القادم):** أرخص اختبار واقعي هذا الأسبوع أو الرقم الأهم اللي تراقبه.
+1. **Round 1 (`everyday-person`, value):** what does the project do, in two words, and for whom?
+2. **Round 2 (`mentor`, core edge):** what problem really hurts the user, and what alternative will he leave for you?
+3. **Round 3 (`tech-expert`, architecture and stack):** the request journey, and why this stack over a simpler one.
+4. **Round 4 (`tech-expert`, data and security):** the biggest database bottleneck, and how one customer is kept out of another's data.
+5. **Round 5 (`everyday-person`, failure and trust):** if the internet cuts out or the pay button is pressed twice, what does the customer see?
+6. **Round 6 (`mentor`, growth and the next test):** the cheapest real test this week, or the one number he watches.
 
-## قواعد الإدارة والتقييم
-- لا تطرح الجولة التالية قبل أخذ إجابة المستخدم على الجولة الحالية وفحصها عبر `mentor_answer_check` (مع سؤال متابعة واحد سريع فقط إذا كانت الإجابة عامة جداً أو فيها مصطلح صعب في دور الشخص العادي).
-- بعد الجولة 6، شغّل `mentor_defense_scorecard` على المحاور الخمسة من 50 (`problem_clarity`, `tech_depth`, `edge_cases_and_risk`, `plain_communication`, `ownership_and_honesty`).
-- اعرض الـ `verdict` (`ready` أو `practice-more`) وأعد صياغة أضعف إجابتين له بأسلوب واثق ومقنع ليحفظ فكرتها قبل العرض الحقيقي.
+## Running and scoring
+- Do not ask the next round before taking the user's answer to the current one and checking it with `mentor_answer_check` (with one quick follow-up only when the answer is too generic, or has a hard term in the everyday-person round).
+- After round 6, run `mentor_defense_scorecard` on the five axes out of 50 (`problem_clarity`, `tech_depth`, `edge_cases_and_risk`, `plain_communication`, `ownership_and_honesty`).
+- Show the `verdict` (`ready` or `practice-more`) and rewrite his two weakest answers in a confident, convincing way so he keeps the idea before the real defense.
+- For a fuller run with blind question sets, independent judges and a score out of 100, point him to `project-mentor:project-mentor-defense-gauntlet`.

@@ -1,13 +1,29 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "muath-all",
-  "description": "Muath Al-Mutairi's marketplace for every field: 42 plugins. Jobs, design, learning, content and engineering from Muath, Arabic first, plus files, data, finance, marketing, product, legal, sales, small business, productivity, HR, operations and support from Anthropic, and checked partner plugins, each pinned to a commit.",
+  "description": "Muath Al-Mutairi's marketplace for every field: 43 plugins, led by Maestro. Jobs, design, learning, content and engineering from Muath, Arabic first, plus files, data, finance, marketing, product, legal, sales, small business, productivity, HR, operations and support from Anthropic, and checked partner plugins, each pinned to a commit.",
   "version": "1.0.0",
   "owner": {
     "name": "Muath Al-Mutairi",
     "url": "https://github.com/Muath477"
   },
   "plugins": [
+    {
+      "name": "maestro",
+      "source": "./plugins/hub/maestro",
+      "description": "One front door for every field: routes any goal to the right plugin and runs cross-field launch kits and plans, with one brief checked in every file.",
+      "category": "hub",
+      "tags": [
+        "router",
+        "launch-kit",
+        "workflow",
+        "mcp"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
     {
       "name": "wazifa",
       "source": "./plugins/jobs/wazifa",

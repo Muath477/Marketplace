@@ -21,7 +21,8 @@ Turns an idea into `docs/design/BRIEF.md`, the page the studio hands to each lat
    - Success measure for the first version
    - Hard limits: brand assets, stack, deadline
    - Open questions
-4. Show the brief and ask once whether it is right. Change only what the user corrects.
+4. Run `mcp__plugin_uiux-studio_uiux-studio-tools__check_brief` on the brief. Put every missing or empty part under Open questions, and say so when fewer than two live product links are named.
+5. Show the brief and ask once whether it is right. Change only what the user corrects.
 
 ## Rules
 

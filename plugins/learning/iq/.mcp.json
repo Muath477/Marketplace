@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "iq-tools": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/iq_mcp.mjs"]
+    }
+  }
+}

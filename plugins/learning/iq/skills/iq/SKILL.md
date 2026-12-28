@@ -9,11 +9,17 @@ One plugin for studying a topic properly: research it from real sources, explain
 
 The method in one line: **answer first, then a drawing, then the one line of code or the one mechanism that makes it click, then why it matters.** No tasks, no projects, no exercises to solve — he understands by reading and looking.
 
+## Settings
+
+- Page language: ${user_config.reply_language}. `ar` writes the page and replies in Arabic, `en` in English, `both` keeps the Arabic page with each English term beside it.
+- Depth: ${user_config.depth}. `quick` researches three questions, `standard` five, `deep` seven and runs `iq-deep-study` so three fact checkers vote on every claim.
+
 ## Step 1: pick the skill
 
 | He wants to... | Skill |
 |---|---|
 | Study or understand a topic (the default for any topic name) | run the pipeline below, starting with `iq:research` |
+| Study a topic in depth, every claim voted on by three fact checkers | `iq:iq-deep-study` |
 | Search the web and build a verified source list only | `iq:research` |
 | Explain something he already has notes or files for | `iq:explain` |
 | Add or fix a drawing | `iq:figures` |
@@ -73,6 +79,19 @@ With the Workflow tool in the session (Claude Code), run these by name with `plu
 
 - `iq:study-topic` — five angles researched at once, five sections written, then the voice audit and the fact check together. About eleven agent runs.
 - `iq:page-check` — the script, the voice audit and every cited source on a finished page. Changes nothing. Four runs.
+- `iq:iq-deep-study` — the topic broken into questions, one researcher per question, three fact checkers voting on every claim, sections written blind in parallel, up to three voice rounds, then the outline with «المصادر» last. Launched by the `iq-deep-study` skill. About fifteen runs at standard depth.
+
+## Tools
+
+The `iq-tools` server does the counting so no agent has to:
+
+- `mcp__plugin_iq_iq-tools__format_source_list` numbers the sources, merges duplicate links, flags a missing title, purpose or date, and returns `sources.json` rows plus the HTML list for «المصادر».
+- `mcp__plugin_iq_iq-tools__find_duplicate_claims` groups claims that say the same thing in other words, Arabic or English.
+- `mcp__plugin_iq_iq-tools__estimate_reading_level` measures sentence length, long words and paragraphs over the four-sentence ceiling.
+
+## Output style
+
+`iq-study` (pick it with `/output-style`) makes every reply in the session follow the iq order: answer first, drawing, mechanism, why it matters, sources last.
 
 Inputs are in `${CLAUDE_PLUGIN_ROOT}/workflows/README.md`.
 

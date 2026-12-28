@@ -4,6 +4,7 @@ Each file here is a workflow that Claude Code runs in the background with many a
 
 | Command | What it does | Needs | Optional |
 |---|---|---|---|
+| `/wazifa:wazifa-job-sprint` | From one master CV and up to five job posts: fit score per job, three blind tailored drafts, three fact checkers voting on every line, an ATS fix loop of three rounds at most, then a CV, cover note and five interview questions per job, ranked in Arabic. Nothing is sent | `cv`, `jobs` (a list) | `cv_language`, `reply_language`, `target_city`, `output_dir`, `plugin_dir` |
 | `/wazifa:hr-plan` | Plan a CV in the order HR reads it, before it is written. Three separate readers check the plan | `cv_path`, `role`, `years`, `plan_path`, `plugin_dir` | `employer`, `switching`, `post_path`, `keywords_path` |
 | `/wazifa:idea-validation` | Research an idea from six angles, verify every source, then score it out of 50 with independent judges | `idea_card`, `research_prompt` | `output_dir` |
 | `/wazifa:mvp-and-experiment` | Cut an idea to its smallest seven-day version and have a critic attack the experiment | `idea_card` | `weakest_assumption` |

@@ -539,6 +539,48 @@ function scoreHumanVoice({ scores, notes = "" }) {
   };
 }
 
+const FACT_PATTERNS = {
+  numbers: /\d+(?:[.,]\d+)?%?/g,
+  links: /https?:\/\/[^\s)]+/g,
+  emails: /[\w.+-]+@[\w-]+\.[\w.]+/g,
+  handles: /(?:^|\s)@[\w.]{2,}/g,
+};
+const LATIN_TERM_RE = /\b[A-Z][A-Za-z0-9.+#-]*\b/g;
+
+function toWesternDigits(text) {
+  return String(text || "")
+    .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660))
+    .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x06f0));
+}
+
+function collectFacts(text, checkLatin) {
+  const clean = toWesternDigits(text);
+  const facts = {};
+  for (const [kind, pattern] of Object.entries(FACT_PATTERNS)) {
+    facts[kind] = new Set((clean.match(pattern) || []).map((item) => item.trim().replace(/[.,]$/, "")));
+  }
+  facts.latin_terms = new Set(checkLatin ? (clean.match(LATIN_TERM_RE) || []).map((item) => item.toLowerCase()) : []);
+  return facts;
+}
+
+function diffFacts({ source, rewrite }) {
+  if (!source || !rewrite) {
+    throw new Error("source and rewrite are both required");
+  }
+  const checkLatin = /[\u0600-\u06FF]/.test(String(source));
+  const before = collectFacts(source, checkLatin);
+  const after = collectFacts(rewrite, checkLatin);
+  const missing_in_rewrite = {};
+  const added_in_rewrite = {};
+  let problems = 0;
+  for (const kind of Object.keys(before)) {
+    missing_in_rewrite[kind] = [...before[kind]].filter((item) => !after[kind].has(item));
+    added_in_rewrite[kind] = [...after[kind]].filter((item) => !before[kind].has(item));
+    problems += missing_in_rewrite[kind].length + added_in_rewrite[kind].length;
+  }
+  return { ok: problems === 0, problems, missing_in_rewrite, added_in_rewrite, checked_latin_terms: checkLatin };
+}
+
 const TOOLS = [
   {
     name: "voice_ai_tell_lint",
@@ -618,6 +660,18 @@ const TOOLS = [
       required: ["scores"],
     },
   },
+  {
+    name: "voice_fact_diff",
+    description: "Compare a source text with its rewrite and list the numbers, links, emails, @handles and Latin-letter names (for Arabic sources) that were lost or added. ok is true only when nothing changed.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        source: { type: "string" },
+        rewrite: { type: "string" },
+      },
+      required: ["source", "rewrite"],
+    },
+  },
 ];
 
 function send(msg) {
@@ -643,6 +697,7 @@ function handleRequest(req) {
       else if (name === "voice_tone_profile") out = manageToneProfile(args);
       else if (name === "voice_extract_dna") out = extractVoiceDna(args);
       else if (name === "voice_scorecard") out = scoreHumanVoice(args);
+      else if (name === "voice_fact_diff") out = diffFacts(args);
       else throw new Error(`Unknown tool: ${name}`);
       send({ jsonrpc: "2.0", id, result: { content: [{ type: "text", text: JSON.stringify(out, null, 2) }], isError: false } });
       return;

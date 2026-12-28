@@ -7,7 +7,8 @@
             "type": "command",
             "command": "node",
             "args": [
-              "${CLAUDE_PLUGIN_ROOT}/scripts/beginner_voice_hook.mjs"
+              "${CLAUDE_PLUGIN_ROOT}/scripts/beginner_voice_hook.mjs",
+              "${user_config.explain_level}"
             ],
             "timeout": 10
           }

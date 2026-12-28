@@ -1,0 +1,36 @@
+{
+  "name": "maestro",
+  "displayName": "المايسترو",
+  "version": "1.0.0",
+  "description": "One front door for every field: routes any goal to the right plugins in the muath-all marketplace and runs cross-field launch kits, from idea test to poster, deck, ad and LinkedIn post, with one set of facts checked across every file.",
+  "author": {
+    "name": "Muath Al-Mutairi",
+    "url": "https://github.com/Muath477"
+  },
+  "homepage": "https://github.com/Muath477/Marketplace/tree/muath-all",
+  "repository": "https://github.com/Muath477/Marketplace",
+  "license": "MIT",
+  "keywords": ["hub", "router", "launch-kit", "workflow", "agents", "mcp", "arabic"],
+  "userConfig": {
+    "reply_language": {
+      "type": "string",
+      "title": "Reply language",
+      "description": "Language Maestro answers in",
+      "options": ["ar", "en", "both"],
+      "default": "ar"
+    },
+    "output_folder": {
+      "type": "string",
+      "title": "Output folder",
+      "description": "Folder inside the project where launch kits save their files",
+      "default": "maestro-out"
+    },
+    "launch_depth": {
+      "type": "string",
+      "title": "Launch kit depth",
+      "description": "quick skips the idea tournament, full adds the consistency court on every file",
+      "options": ["quick", "standard", "full"],
+      "default": "standard"
+    }
+  }
+}
