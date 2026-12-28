@@ -1,0 +1,7 @@
+{
+  "navy": {"accent": "#16325c", "text": "#1f2937", "muted": "#4b5563", "surface": "#eef3f9"},
+  "emerald": {"accent": "#065f46", "text": "#1f2937", "muted": "#4b5563", "surface": "#ecf7f2"},
+  "burgundy": {"accent": "#7a1f3d", "text": "#1f2937", "muted": "#4b5563", "surface": "#faf0f3"},
+  "teal": {"accent": "#0f5763", "text": "#1f2937", "muted": "#4b5563", "surface": "#ecf6f7"},
+  "graphite": {"accent": "#27303f", "text": "#1f2937", "muted": "#4b5563", "surface": "#f1f3f5"}
+}

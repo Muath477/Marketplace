@@ -1,0 +1,23 @@
+{
+  "lang": "en",
+  "name": "Sara Sample",
+  "title": "Software Engineer | Backend",
+  "contact": {
+    "location": "Riyadh, Saudi Arabia",
+    "phone": "+966 50 000 0000",
+    "email": "sara@example.com",
+    "links": [{"label": "LinkedIn", "url": "linkedin.com/in/sara-sample"}, {"label": "GitHub", "url": "github.com/sara-sample"}]
+  },
+  "titles": {"projects": "Selected Projects"},
+  "summary": "Backend engineer who builds tested APIs in Python and wants to grow with an experienced team.",
+  "education": [{"degree": "BSc Computer Science", "school": "Example University", "start": "Aug 2021", "end": "Jan 2026"}],
+  "experience": [
+    {"role": "IT Intern", "company": "Example Company, Riyadh", "start": "Jun 2025", "end": "Aug 2025",
+     "bullets": ["Closed access and software tickets for office staff.", "Wrote a short guide that new interns use."]}
+  ],
+  "projects": [{"name": "Stock List", "link": "github.com/sara-sample/stock", "note": "Course project", "text": "Web app with login, a stock list and low-stock alerts."}],
+  "certifications": [{"label": "Cloud", "text": "Example Cloud Practitioner"}],
+  "awards": [{"label": "2nd Place", "text": "Example Hackathon 2025"}],
+  "skills": [{"group": "Languages", "items": ["Python", "SQL"]}, {"group": "Tools", "items": ["FastAPI", "Docker", "Git"]}],
+  "cover": {"headline": "Backend Engineer", "line": "Tested APIs in Python", "words": ["Python", "FastAPI", "Docker"]}
+}

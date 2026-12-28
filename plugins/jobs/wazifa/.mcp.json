@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "id-tools": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/id_mcp.mjs"
+      ]
+    },
+    "human-voice-tools": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/human_voice_mcp.mjs"
+      ]
+    }
+  }
+}

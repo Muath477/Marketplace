@@ -1,0 +1,713 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "muath",
+  "description": "Muath Al-Mutairi's plugin marketplace, Arabic first: job search, UI/UX design and learning. Each field has its own core plugins, plus partner plugins from other authors pinned to a checked commit.",
+  "version": "1.0.0",
+  "owner": {
+    "name": "Muath Al-Mutairi",
+    "url": "https://github.com/Muath477"
+  },
+  "plugins": [
+    {
+      "name": "wazifa",
+      "source": "./plugins/jobs/wazifa",
+      "description": "Core. The whole job search in Arabic and English: CV built in the order HR reads it, one CV per job, job search, applying after your approval, interviews and practice, offers, LinkedIn and GitHub, and a second opinion on the CV from installed partners without adding a fact.",
+      "category": "jobs",
+      "tags": [
+        "core",
+        "cv",
+        "ats",
+        "saudi",
+        "arabic",
+        "linkedin",
+        "interview",
+        "second-opinion"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "career-ops",
+      "source": {
+        "source": "github",
+        "repo": "career-ops-hq/career-ops",
+        "sha": "540be9dd85a55de85a0855c60cbfeefb35552bab",
+        "ref": "career-ops-v2.0.0"
+      },
+      "description": "Partner. Scores job posts in an A to H report from 1 to 5, tailors the CV and tracks applications. Its session hook installs its Node packages.",
+      "category": "jobs",
+      "tags": [
+        "jobs",
+        "scoring",
+        "tracker"
+      ],
+      "author": {
+        "name": "santifer"
+      },
+      "homepage": "https://github.com/career-ops-hq/career-ops",
+      "repository": "https://github.com/career-ops-hq/career-ops",
+      "license": "MIT"
+    },
+    {
+      "name": "job-hunt-skills",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Remotivated/job-hunt-skills.git",
+        "path": "plugins/job-hunt-skills",
+        "sha": "5440ac9f1511dba3294bcc382d08c10753d8f3ce"
+      },
+      "description": "Partner. Claim check for invented facts, resume audit, company research, cover letters and interview coach.",
+      "category": "jobs",
+      "tags": [
+        "cv",
+        "claim-check",
+        "research"
+      ],
+      "author": {
+        "name": "Remotivated"
+      },
+      "homepage": "https://github.com/Remotivated/job-hunt-skills",
+      "repository": "https://github.com/Remotivated/job-hunt-skills",
+      "license": "MIT"
+    },
+    {
+      "name": "resume-skills",
+      "source": {
+        "source": "github",
+        "repo": "Paramchoudhary/ResumeSkills",
+        "sha": "74ae19e7c62b0516d1c298328e5544976c12da5d"
+      },
+      "description": "Partner. 22 resume skills: ATS check, numbers in bullets, job post analysis, copy-ready form answers, salary and offer preparation.",
+      "category": "jobs",
+      "tags": [
+        "cv",
+        "ats",
+        "salary"
+      ],
+      "author": {
+        "name": "Param Choudhary"
+      },
+      "homepage": "https://github.com/Paramchoudhary/ResumeSkills",
+      "repository": "https://github.com/Paramchoudhary/ResumeSkills",
+      "license": "MIT"
+    },
+    {
+      "name": "hiring-panel",
+      "source": {
+        "source": "github",
+        "repo": "alexyc9381/hiring-panel-skill",
+        "sha": "3ec597eb85a904efd17f9171e18f1b8d9dfe4e1a"
+      },
+      "description": "Partner. Seven readers try to reject the CV, then it is rebuilt. Costs more tokens.",
+      "category": "jobs",
+      "tags": [
+        "cv",
+        "review"
+      ],
+      "author": {
+        "name": "Alex Chen"
+      },
+      "homepage": "https://github.com/alexyc9381/hiring-panel-skill",
+      "repository": "https://github.com/alexyc9381/hiring-panel-skill",
+      "license": "MIT"
+    },
+    {
+      "name": "swe-interview-coach",
+      "source": {
+        "source": "github",
+        "repo": "kirilxd/swe-interview-coach",
+        "sha": "97e4265abd4b559f47776378a1316765e332129e"
+      },
+      "description": "Partner. Software interview practice: STAR stories, system design on a local canvas, coding mocks with a local test harness.",
+      "category": "jobs",
+      "tags": [
+        "interview",
+        "system-design",
+        "coding"
+      ],
+      "author": {
+        "name": "kirilxd"
+      },
+      "homepage": "https://github.com/kirilxd/swe-interview-coach",
+      "repository": "https://github.com/kirilxd/swe-interview-coach",
+      "license": "MIT"
+    },
+    {
+      "name": "algo-sensei",
+      "source": {
+        "source": "github",
+        "repo": "karanb192/algo-sensei",
+        "sha": "25ea970f82c545d8a665f402da908af0ef9a72b9"
+      },
+      "description": "Partner. Data structures and LeetCode mentor with progressive hints and mock rounds.",
+      "category": "jobs",
+      "tags": [
+        "interview",
+        "coding",
+        "dsa"
+      ],
+      "author": {
+        "name": "karanb192"
+      },
+      "homepage": "https://github.com/karanb192/algo-sensei",
+      "repository": "https://github.com/karanb192/algo-sensei",
+      "license": "MIT",
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "ui-ux",
+      "source": "./plugins/design/ui-ux",
+      "description": "Core. Arabic-first interface design from the first scan to finished screens: live market research, three directions, locked tokens, measured browser checks and six independent checkers.",
+      "category": "design",
+      "tags": [
+        "core",
+        "arabic",
+        "rtl",
+        "build",
+        "polish",
+        "audit"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "uiux-studio",
+      "source": "./plugins/design/uiux-studio",
+      "description": "Core. The expert front door: turns an idea into a brief and built screens through ui-ux, then gathers verified second opinions from the partner plugins you installed.",
+      "category": "design",
+      "tags": [
+        "core",
+        "expert",
+        "idea-to-ui",
+        "second-opinion"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT",
+      "dependencies": [
+        "ui-ux"
+      ]
+    },
+    {
+      "name": "frontend-design",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/claude-plugins-official.git",
+        "path": "plugins/frontend-design",
+        "sha": "c9308d8f85c0dd11919e9c9620743e5246980241"
+      },
+      "description": "Partner. Anthropic's skill for distinct, production-grade frontend work that avoids generic AI looks.",
+      "category": "design",
+      "tags": [
+        "build",
+        "generator",
+        "frontend"
+      ],
+      "author": {
+        "name": "Anthropic"
+      },
+      "homepage": "https://github.com/anthropics/claude-plugins-official",
+      "repository": "https://github.com/anthropics/claude-plugins-official",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": {
+        "source": "github",
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "sha": "336a501bafa5d34c3d91f39b45d35636d410252b"
+      },
+      "description": "Partner. Searchable local base of UI styles, palettes, font pairings, charts and stack rules.",
+      "category": "design",
+      "tags": [
+        "build",
+        "reference",
+        "palettes",
+        "typography"
+      ],
+      "author": {
+        "name": "nextlevelbuilder"
+      },
+      "homepage": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "license": "MIT"
+    },
+    {
+      "name": "impeccable",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/pbakaus/impeccable.git",
+        "path": "plugin",
+        "sha": "4216d6b1d942f86182a098b63badabaff4019138"
+      },
+      "description": "Partner. One skill with 24 design commands, such as audit, critique, polish and typeset, and an anti-pattern detector.",
+      "category": "design",
+      "tags": [
+        "review",
+        "polish",
+        "anti-slop"
+      ],
+      "author": {
+        "name": "Paul Bakaus"
+      },
+      "homepage": "https://github.com/pbakaus/impeccable",
+      "repository": "https://github.com/pbakaus/impeccable",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "taste-skill",
+      "source": {
+        "source": "github",
+        "repo": "Leonxlnx/taste-skill",
+        "sha": "033b4aa63209158a6a8dd90c8a20bc2e782efbca"
+      },
+      "description": "Partner. One design experiment drawn from the brief, checked in a local browser. Websites, landing pages and dashboards.",
+      "category": "design",
+      "tags": [
+        "build",
+        "generator",
+        "landing-page"
+      ],
+      "author": {
+        "name": "leonxlnx"
+      },
+      "homepage": "https://github.com/Leonxlnx/taste-skill",
+      "repository": "https://github.com/Leonxlnx/taste-skill",
+      "license": "MIT"
+    },
+    {
+      "name": "hallmark",
+      "source": {
+        "source": "github",
+        "repo": "Nutlope/hallmark",
+        "sha": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92"
+      },
+      "description": "Partner. Themes and an audit for pages that should look designed, not generated.",
+      "category": "design",
+      "tags": [
+        "build",
+        "generator",
+        "anti-slop",
+        "audit"
+      ],
+      "author": {
+        "name": "Nutlope"
+      },
+      "homepage": "https://github.com/Nutlope/hallmark",
+      "repository": "https://github.com/Nutlope/hallmark",
+      "license": "MIT"
+    },
+    {
+      "name": "unslop",
+      "source": {
+        "source": "github",
+        "repo": "heydamir/unslop",
+        "sha": "86c7e48a902b3ebab404a79489efdf16ae068773"
+      },
+      "description": "Partner. Turns AI-looking UI into a designed interface with its own character.",
+      "category": "design",
+      "tags": [
+        "review",
+        "anti-slop"
+      ],
+      "author": {
+        "name": "Damir Sokolovsky"
+      },
+      "homepage": "https://github.com/heydamir/unslop",
+      "repository": "https://github.com/heydamir/unslop",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "emil",
+      "source": {
+        "source": "github",
+        "repo": "emilkowalski/skills",
+        "sha": "3ee2f065beba5b627beba0217d79d17b9c2a8423"
+      },
+      "description": "Partner. Animation, motion, gestures and design-engineering polish.",
+      "category": "design",
+      "tags": [
+        "motion",
+        "animation"
+      ],
+      "author": {
+        "name": "Emil Kowalski"
+      },
+      "homepage": "https://github.com/emilkowalski/skills",
+      "repository": "https://github.com/emilkowalski/skills",
+      "license": "MIT"
+    },
+    {
+      "name": "shadcn",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/shadcn-ui/ui.git",
+        "path": "skills",
+        "sha": "42c55c5e1be513ae0229df1a328816b6bd116e62"
+      },
+      "description": "Partner. How to build and compose interfaces with shadcn/ui components.",
+      "category": "design",
+      "tags": [
+        "react",
+        "components"
+      ],
+      "author": {
+        "name": "shadcn"
+      },
+      "homepage": "https://github.com/shadcn-ui/ui",
+      "repository": "https://github.com/shadcn-ui/ui",
+      "license": "MIT",
+      "skills": [
+        "./shadcn"
+      ]
+    },
+    {
+      "name": "design",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/knowledge-work-plugins.git",
+        "path": "design",
+        "sha": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+      },
+      "description": "Partner. Anthropic's design plugin: critique, design system, UX copy, accessibility review, research synthesis and handoff.",
+      "category": "design",
+      "tags": [
+        "review",
+        "handoff",
+        "research"
+      ],
+      "author": {
+        "name": "Anthropic"
+      },
+      "homepage": "https://github.com/anthropics/knowledge-work-plugins",
+      "repository": "https://github.com/anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "web-quality-skills",
+      "source": {
+        "source": "github",
+        "repo": "addyosmani/web-quality-skills",
+        "sha": "afa8da942115f2961fdbfa80807ea0b232ff6c00"
+      },
+      "description": "Partner. Measured Lighthouse, Core Web Vitals, WCAG 2.2, SEO and best-practice checks.",
+      "category": "design",
+      "tags": [
+        "review",
+        "performance",
+        "lighthouse",
+        "quality"
+      ],
+      "author": {
+        "name": "Addy Osmani"
+      },
+      "homepage": "https://github.com/addyosmani/web-quality-skills",
+      "repository": "https://github.com/addyosmani/web-quality-skills",
+      "license": "MIT"
+    },
+    {
+      "name": "accessibility-agents",
+      "source": {
+        "source": "github",
+        "repo": "Community-Access/accessibility-agents",
+        "sha": "a538edc9edfb98cdd8bae96d6b79542874b478f7"
+      },
+      "description": "Partner. WCAG 2.2 AA specialist team. Its hooks stop UI edits until review, so turn it on for an accessibility pass only.",
+      "category": "design",
+      "tags": [
+        "accessibility",
+        "wcag"
+      ],
+      "author": {
+        "name": "Community Access"
+      },
+      "homepage": "https://github.com/Community-Access/accessibility-agents",
+      "repository": "https://github.com/Community-Access/accessibility-agents",
+      "license": "MIT"
+    },
+    {
+      "name": "ui-design",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/wshobson/agents.git",
+        "path": "plugins/ui-design",
+        "sha": "6bd882757248cbe78282d8625b61fec169bf3045"
+      },
+      "description": "Partner. iOS, Android, React Native and web component design patterns.",
+      "category": "design",
+      "tags": [
+        "build",
+        "mobile",
+        "ios",
+        "android"
+      ],
+      "author": {
+        "name": "Seth Hobson"
+      },
+      "homepage": "https://github.com/wshobson/agents",
+      "repository": "https://github.com/wshobson/agents",
+      "license": "MIT"
+    },
+    {
+      "name": "figma",
+      "source": {
+        "source": "github",
+        "repo": "figma/mcp-server-guide",
+        "sha": "e72fb1f3551281c6e044c1fc6fcdb7e70317ff1e"
+      },
+      "description": "Partner. Figma MCP server and skills for design-to-code and code-to-design. Needs a Figma account.",
+      "category": "design",
+      "tags": [
+        "tools",
+        "figma",
+        "mcp"
+      ],
+      "author": {
+        "name": "Figma"
+      },
+      "homepage": "https://github.com/figma/mcp-server-guide",
+      "repository": "https://github.com/figma/mcp-server-guide"
+    },
+    {
+      "name": "canva",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/canva-sdks/canva-skills.git",
+        "path": "plugins/canva",
+        "sha": "ffc3ebd735436f53bd6c5bf2e4cb2dc188b613cf"
+      },
+      "description": "Partner. Canva MCP and skills to create, edit, resize and brand-check designs. Needs a Canva account.",
+      "category": "design",
+      "tags": [
+        "tools",
+        "canva",
+        "mcp",
+        "marketing"
+      ],
+      "author": {
+        "name": "Canva"
+      },
+      "homepage": "https://github.com/canva-sdks/canva-skills",
+      "repository": "https://github.com/canva-sdks/canva-skills",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "fahm",
+      "source": "./plugins/learning/fahm",
+      "description": "Core. Front door: organizes the idea into questions, sends it to iq, and ends with the gist in three lines and one drawing.",
+      "category": "learning",
+      "tags": [
+        "core",
+        "organize",
+        "gist"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT",
+      "dependencies": [
+        "iq",
+        "eli12"
+      ]
+    },
+    {
+      "name": "iq",
+      "source": "./plugins/learning/iq",
+      "description": "Core. Studies a topic: research by a team of agents, explanation with drawings first in a human voice, sources at the end of the page.",
+      "category": "learning",
+      "tags": [
+        "core",
+        "study",
+        "research",
+        "diagrams"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      }
+    },
+    {
+      "name": "research-flow",
+      "source": "./plugins/learning/research-flow",
+      "description": "Core. Research across websites, GitHub and public posts, with every claim checked against its source.",
+      "category": "learning",
+      "tags": [
+        "core",
+        "research",
+        "fact-check"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "eli12",
+      "source": "./plugins/learning/eli12",
+      "description": "Core. Explains any topic, error or code so a 12-year-old gets it, in simple Arabic with everyday examples, plus a mini quiz.",
+      "category": "learning",
+      "tags": [
+        "core",
+        "explain",
+        "quiz"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "study-brief",
+      "source": "./plugins/learning/study-brief",
+      "description": "Core. Explains academic topics from trusted sources in short, exam-ready Arabic, with comparisons and drills.",
+      "category": "learning",
+      "tags": [
+        "core",
+        "study",
+        "exam"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "human-voice",
+      "source": "./plugins/learning/human-voice",
+      "description": "Core. Natural human writing in Arabic or English in your own voice, with a style check.",
+      "category": "learning",
+      "tags": [
+        "core",
+        "writing",
+        "voice"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "teach",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/mattpocock/skills.git",
+        "path": "skills/productivity",
+        "sha": "558baad362af1352fb24c7998d758ba15ed8d581"
+      },
+      "description": "Partner. A teacher across many sessions: mission, lessons, learning records and resources. Includes wait-what to re-explain an answer simply.",
+      "category": "learning",
+      "tags": [
+        "learning",
+        "tutor",
+        "course"
+      ],
+      "author": {
+        "name": "Matt Pocock"
+      },
+      "homepage": "https://github.com/mattpocock/skills",
+      "repository": "https://github.com/mattpocock/skills",
+      "license": "MIT",
+      "skills": [
+        "./teach",
+        "./wait-what"
+      ]
+    },
+    {
+      "name": "eli5",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/claude-plugins-community.git",
+        "path": "eli5",
+        "sha": "d384e89be45cda3353221d11b877b9b2c869d7b6"
+      },
+      "description": "Partner. A dead-simple HTML picture explainer: big visuals, few words.",
+      "category": "learning",
+      "tags": [
+        "explain",
+        "pictures"
+      ],
+      "author": {
+        "name": "Thariq Shihipar"
+      },
+      "homepage": "https://github.com/anthropics/claude-plugins-community",
+      "repository": "https://github.com/anthropics/claude-plugins-community",
+      "license": "MIT"
+    },
+    {
+      "name": "visual-explainer",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/nicobailon/visual-explainer.git",
+        "path": "plugins/visual-explainer",
+        "sha": "916b21212eac7ed002d00ef5dd12695099775521"
+      },
+      "description": "Partner. HTML pages with diagrams, comparison tables, slides and data tables.",
+      "category": "learning",
+      "tags": [
+        "diagrams",
+        "html"
+      ],
+      "author": {
+        "name": "nicobailon"
+      },
+      "homepage": "https://github.com/nicobailon/visual-explainer",
+      "repository": "https://github.com/nicobailon/visual-explainer",
+      "license": "MIT"
+    },
+    {
+      "name": "obsidian-visual-skills",
+      "source": {
+        "source": "github",
+        "repo": "axtonliu/axton-obsidian-visual-skills",
+        "sha": "f765f24f16ccdff03b3b42cd8333f51664f264aa"
+      },
+      "description": "Partner. Excalidraw, Mermaid and Obsidian Canvas diagrams and mind maps from text.",
+      "category": "learning",
+      "tags": [
+        "diagrams",
+        "mind-map",
+        "mermaid",
+        "excalidraw"
+      ],
+      "author": {
+        "name": "Axton Liu"
+      },
+      "homepage": "https://github.com/axtonliu/axton-obsidian-visual-skills",
+      "repository": "https://github.com/axtonliu/axton-obsidian-visual-skills",
+      "license": "MIT",
+      "skills": [
+        "./excalidraw-diagram",
+        "./mermaid-visualizer",
+        "./obsidian-canvas-creator"
+      ]
+    },
+    {
+      "name": "learning-opportunities",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/DrCatHicks/learning-opportunities.git",
+        "path": "learning-opportunities",
+        "sha": "2dee72c8c4a2640d1f8031b1eb3cf534b91b0a93"
+      },
+      "description": "Partner. Short science-based exercises to understand code written with AI help.",
+      "category": "learning",
+      "tags": [
+        "learning",
+        "coding",
+        "practice"
+      ],
+      "author": {
+        "name": "Dr. Cat Hicks"
+      },
+      "homepage": "https://github.com/DrCatHicks/learning-opportunities",
+      "repository": "https://github.com/DrCatHicks/learning-opportunities",
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "mcpServers": {
+    "google-search": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/google_search_mcp.mjs"
+      ],
+      "env": {
+        "GOOGLE_API_KEY": "${GOOGLE_API_KEY:-}",
+        "GOOGLE_CSE_ID": "${GOOGLE_CSE_ID:-}",
+        "SERPER_API_KEY": "${SERPER_API_KEY:-}"
+      }
+    },
+    "ui-ux-tools": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/ui_ux_mcp.mjs"
+      ]
+    },
+    "ui-ux-live": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/run_tools.mjs"
+      ]
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ]
+    },
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp"
+    }
+  }
+}

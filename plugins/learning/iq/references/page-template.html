@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TITLE</title>
+<meta name="claude:search" content="An Arabic study page that explains TOPIC with diagrams, a bottom line per section, and a source list at the end.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f7f3ec;--surface:#fffdf8;--surface-2:#efe8dc;--ink:#15202b;--ink-2:#4e5b68;--line:#cdbfa8;--accent:#9a6b1f;--ok:#2f6b46}
+  @media (prefers-color-scheme:dark){:root{--bg:#0f1720;--surface:#1a2530;--surface-2:#223040;--ink:#f0e9dc;--ink-2:#a9b7c4;--line:#3a4f66;--accent:#e0b057;--ok:#8fc3a0}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.85 "IBM Plex Sans Arabic",system-ui,sans-serif}
+  .wrap{max-width:52rem;margin:0 auto;padding:36px 20px 80px}
+  h1{font-size:2rem;line-height:1.3;margin:0 0 10px}
+  h2{font-size:1.3rem;line-height:1.35;margin:0 0 10px}
+  .promise{color:var(--ink-2);margin:0 0 6px}
+  .when{color:var(--ink-2);font-size:.9rem;margin:0 0 28px}
+  nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 36px}
+  nav.toc p{margin:0 0 8px;font-weight:600}
+  nav.toc ol{margin:0;padding-inline-start:22px}
+  nav.toc li{margin:0 0 4px}
+  a{color:var(--accent)}
+  a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .s{margin:0 0 44px;padding-top:24px;border-top:1px solid var(--line)}
+  .zbd{background:var(--surface-2);border-radius:12px;padding:12px 16px;margin:0 0 18px;font-weight:600}
+  .s p{margin:0 0 14px}
+  .why{color:var(--ink-2);border-inline-start:3px solid var(--accent);padding-inline-start:12px;margin:18px 0 0}
+  .fig{margin:0 0 18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;overflow-x:auto}
+  .fig svg{display:block;max-width:100%;height:auto;margin:0 auto}
+  .fig figcaption{color:var(--ink-2);font-size:.92rem;margin-top:10px}
+  .tbl{overflow-x:auto;margin:0 0 18px}
+  table{width:100%;border-collapse:collapse;font-size:.96rem}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+  th{color:var(--ink-2);font-size:.9rem;font-weight:600}
+  code,.ltr{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.92em}
+  pre{direction:ltr;text-align:left;background:var(--surface-2);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:0 0 18px}
+  .miss{background:var(--surface);border:1px solid var(--line);border-inline-start:3px solid var(--accent);border-radius:12px;padding:12px 16px;margin:0 0 18px}
+  .miss b{display:block;margin-bottom:4px}
+  details.deep{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:0 0 18px}
+  details.deep summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+  ol.src{padding-inline-start:22px}
+  ol.src li{margin:0 0 14px}
+  .src-what,.src-when{display:block;color:var(--ink-2);font-size:.9rem}
+  sup.cite a{text-decoration:none}
+  @media (max-width:640px){body{font-size:16px}.wrap{padding:24px 16px 60px}h1{font-size:1.6rem}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>TITLE</h1>
+<p class="promise">ONE LINE SAYING WHAT HE WILL UNDERSTAND AFTER READING.</p>
+<p class="when">بحث يوم YYYY-MM-DD · N أقسام</p>
+
+<nav class="toc" aria-label="أقسام الصفحة">
+  <p>في هذه الصفحة</p>
+  <ol>
+    <li><a href="#s1">SECTION TITLE</a></li>
+  </ol>
+</nav>
+
+<section class="s" id="s1">
+  <h2>SECTION TITLE</h2>
+  <p class="zbd">الزبدة: ONE OR TWO LINES THAT ANSWER THIS SECTION ON THEIR OWN.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 640 200" role="img" aria-label="DESCRIBE THE DRAWING">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--line)"></path>
+        </marker>
+      </defs>
+      <rect x="430" y="60" width="180" height="70" rx="12" fill="var(--surface-2)" stroke="var(--line)"></rect>
+      <text x="520" y="100" text-anchor="middle" font-size="15" fill="var(--ink)">الخطوة الأولى</text>
+      <line x1="420" y1="95" x2="240" y2="95" stroke="var(--line)" stroke-width="2" marker-end="url(#ar)"></line>
+      <rect x="30" y="60" width="180" height="70" rx="12" fill="var(--surface-2)" stroke="var(--line)"></rect>
+      <text x="120" y="100" text-anchor="middle" font-size="15" fill="var(--ink)">الخطوة الثانية</text>
+    </svg>
+    <figcaption>ONE LINE SAYING WHAT TO NOTICE HERE.</figcaption>
+  </figure>
+
+  <p>HOW IT WORKS, IN TWO TO FOUR LINES.</p>
+
+  <p class="why">ليش يهمّك: ONE LINE.</p>
+</section>
+
+<section class="s" id="src">
+  <h2>المصادر</h2>
+  <p class="zbd">كل رقم وتاريخ في الصفحة جاء من هذه الصفحات، وكلها فُتحت يوم YYYY-MM-DD.</p>
+  <ol class="src">
+    <li id="src-1">
+      <a href="URL">TITLE</a>
+      <span class="src-what">ما يدعمه: …</span>
+      <span class="src-when">فُتح: YYYY-MM-DD</span>
+    </li>
+  </ol>
+</section>
+
+</div>
+</body>
+</html>

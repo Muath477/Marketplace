@@ -1,0 +1,12 @@
+CLAUDE.md
+AGENTS.md
+.cursorrules
+.cursor/
+.claude/
+.DS_Store
+Thumbs.db
+.env
+node_modules/
+__pycache__/
+*.pyc
+/wazifa/

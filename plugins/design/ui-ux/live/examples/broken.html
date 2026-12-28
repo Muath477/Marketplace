@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة</title>
+<style>
+body { margin: 0; font-family: Arial, sans-serif; line-height: 1.3; color: #333; background: #fff; }
+.hero { text-align: center; padding: 60px 20px; }
+h1 { font-size: 40px; background: linear-gradient(90deg, #6366f1, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: 2px; }
+.pale { color: #b8b8b8; width: 340px; margin: auto; text-align: left; }
+.act { background: #6366f1; color: #fff; padding: 10px 24px; border: 0; outline: none; transition: all 0.8s; }
+.act:focus { outline: none; }
+.row { display: flex; gap: 20px; width: 1200px; margin: 20px auto; }
+.card { flex: 1; height: 160px; padding: 24px; border: 1px solid #ddd; border-radius: 24px; box-shadow: 0 20px 40px #0002; }
+.later { opacity: 0; }
+.name { width: 90px; overflow: hidden; white-space: nowrap; }
+.over { margin-inline-start: -60px; }
+@keyframes float { to { transform: translateY(-12px); } }
+.dot { width: 12px; height: 12px; background: #6366f1; animation: float 1s infinite alternate; }
+.press { cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>ارتقِ بأعمالك نحو المستقبل</h1>
+  <p class="pale">منصة متكاملة تساعدك على إدارة كل شيء في مكان واحد وبطريقة أسهل من قبل</p>
+  <button class="act">ابدأ الآن</button> <button class="act">اعرف المزيد →</button>
+</div>
+<div class="row"><div class="card">سريع</div><div class="card">آمن</div><div class="card">ذكي</div></div>
+<div class="row"><div class="card">تقارير</div><div class="card">فواتير</div><div class="card">عملاء</div></div>
+<p class="later">هذا النص ينتظر الحركة ولا يظهر</p>
+<p class="name">عبدالرحمن بن عبدالعزيز المطيري</p>
+<button>حفظ التعديلات</button><button class="over">حذف الحساب</button>
+<div class="press">افتح التفاصيل</div>
+<i class="dot"></i><i class="dot"></i><i class="dot"></i>
+<input type="text"><img src="missing.png">
+</body>
+</html>

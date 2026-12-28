@@ -1,0 +1,21 @@
+{
+  "server": "ui-ux-live",
+  "version": "3.0.0",
+  "tools": [
+    {"name": "ui_ux_live_check", "about": "Open a page in a real browser at 320, 390, 768 and 1440, light and dark. Measures overflow, overlap, clipped text, contrast, Arabic, accessibility and template signs, and saves screenshots.", "script": "live/live_check.py",
+     "inputs": [{"name": "page", "required": true, "about": "address or html file"}, {"name": "out", "flag": "--out", "about": "report folder, for example ui-reports/home"}, {"name": "surface", "flag": "--surface", "choices": ["persuade", "operate", "read", "experience"], "about": "what the page is for"}]},
+    {"name": "ui_ux_keyboard_check", "about": "Walk a page with Tab and the pointer: invisible or covered focus, traps, mouse-only parts, missing hover states.", "script": "live/keyboard_check.py",
+     "inputs": [{"name": "page", "required": true, "about": "address or html file"}, {"name": "out", "flag": "--out", "about": "report folder"}]},
+    {"name": "ui_ux_stress_check", "about": "Push long text, unbroken words and 200 percent text through a page and list what breaks.", "script": "live/stress_check.py",
+     "inputs": [{"name": "page", "required": true, "about": "address or html file"}, {"name": "out", "flag": "--out", "about": "report folder"}]},
+    {"name": "ui_ux_motion_check", "about": "Measure motion: text that waits for it, reduced motion, heavy or endless motion, page jumps. Saves six frames.", "script": "live/motion_check.py",
+     "inputs": [{"name": "page", "required": true, "about": "address or html file"}, {"name": "out", "flag": "--out", "about": "report folder"}]},
+    {"name": "ui_ux_tokens_check", "about": "Measure the contrast of every token pair in tokens.css, light and dark, in any color format.", "script": "live/tokens_check.py",
+     "inputs": [{"name": "tokens", "required": true, "about": "path to tokens.css"}, {"name": "out", "flag": "--out", "about": "report folder"}]},
+    {"name": "ui_ux_verdict", "about": "Read the reports of one page and say ship or fix. A missing or old report means fix.", "script": "live/verdict.py",
+     "inputs": [{"name": "folder", "required": true, "about": "ui-reports/<page>"}, {"name": "source", "flag": "--source", "about": "code folder, to catch reports older than the last edit"}]},
+    {"name": "ui_ux_market_age", "about": "Say whether the market notes are still fresh.", "script": "live/market_age.py",
+     "inputs": [{"name": "file", "required": true, "about": "docs/design/market.md"}]},
+    {"name": "ui_ux_doctor", "about": "Check the computer, then test the tools on three sample pages.", "script": "live/doctor.py", "inputs": []}
+  ]
+}
