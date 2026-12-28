@@ -9,7 +9,7 @@ Review UI files for compliance with Vercel's Web Interface Guidelines and report
 
 Source: `vercel-labs/agent-skills` skill `web-design-guidelines` (854K installs on skills.sh) and the rules file `vercel-labs/web-interface-guidelines/command.md` at commit `434b7f9` (2026-10-05), MIT License, Copyright (c) 2025 Vercel Labs.
 
-**Security note (audited 2026-11-13).** The upstream skill fetches its rules from GitHub at runtime, which lets the remote file change what the agent does (skills.sh: Gen Pass, Snyk Pass, Socket Warn). Here the rules are embedded and pinned instead, so nothing is fetched. A static scan of the rules found no commands, secrets access or external hosts. Do not run the upstream `install.sh`. To update the rules, re-run the security gate in the `project` plugin (Part F) on the new `command.md` and paste it in.
+**Security note (audited 2026-11-13).** The upstream skill fetches its rules from GitHub at runtime, which lets the remote file change what the agent does (skills.sh: Gen Pass, Snyk Pass, Socket Warn). Here the rules are embedded and pinned instead, so nothing is fetched. A static scan of the rules found no commands, secrets access or external hosts. Do not run the upstream `install.sh`. To update the rules, review the new `command.md` for commands, secrets access and external hosts before pasting it in.
 
 ## How it works
 

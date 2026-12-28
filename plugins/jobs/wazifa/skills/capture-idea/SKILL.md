@@ -16,7 +16,7 @@ Stage 0 of the `id` workflow. Fix what the session is about before any question 
 3. **Existing project:** read before asking, in this order:
    - any saved notes about the project (memory files, the project's page in his notes)
    - the README and the repo, if connected
-   - any `docs/` folder, including `docs/01-requirements.md` from the project skill
+   - any `docs/` folder, such as a requirements file
 4. **Write four lines** for an existing project:
    - what the project is
    - what is actually built

@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "study-brief-tools": {
-      "command": "node",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/study_brief_mcp.mjs"]
-    }
-  }
-}

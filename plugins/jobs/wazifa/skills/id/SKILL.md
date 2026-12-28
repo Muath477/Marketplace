@@ -16,7 +16,7 @@ This skill is the entry point of the plugin. It holds the rules and the routing;
 | 2 | Prompt | `wazifa:research-prompt` | you | five-part research prompt |
 | 3 | Market | `wazifa:market-research` | 6 research agents, 6 source checkers | comparison report |
 | 4 | Stress test | `wazifa:stress-test` | 2 pre-mortems, 3 judges, experiment designer, experiment critic | verdict, score, cheapest experiment |
-| 5 | File and hand off | `wazifa:idea-handoff` | you | one Doc (optional), handoff to the project skill |
+| 5 | File and hand off | `wazifa:idea-handoff` | you | one Doc (optional), a build brief |
 
 ## Team workflows
 
@@ -35,7 +35,7 @@ A room costs about nine agent runs for four members and one judge, and a full co
 
 - Talk to the person in his Saudi dialect; technical terms stay in English. All user-facing output is in Arabic. Agents write in Arabic with technical terms in English.
 - No empty praise. If something does not add up, say so clearly and kindly.
-- No code and no implementation plan inside this workflow; that belongs to the project skill after the verdict.
+- No code and no implementation plan inside this workflow.
 - Never ask about something you can research. No number and no product name without a source; when nothing was found, say plainly that nothing was found.
 - **Gate between stages:** end each stage by showing its output and asking in one short line whether to continue to the next stage. If the person is not present (scheduled or unattended session), continue on your own and say so in the first line.
 - **Enter at any stage:** a market-comparison request starts at stage 3; "test the idea" or "is it worth it" starts at stage 4. If an earlier stage's output is missing, write a short version of it yourself instead of starting over.

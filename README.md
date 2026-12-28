@@ -1,159 +1,70 @@
-# Muath's Marketplace
+# Muath's 13
 
-Claude plugins built by **Muath Al-Mutairi** ([@Muath477](https://github.com/Muath477)), Arabic first, in five fields: job search, UI/UX design, learning, content and engineering. Each field has its own core plugins written here, plus partner plugins from other authors, each installed from its own repository at a checked commit.
+Thirteen Claude plugins picked by **Muath Al-Mutairi** ([@Muath477](https://github.com/Muath477)) for students who want one install that covers many fields: jobs, design, posters, presentations, study, code and prompts from Muath's own plugins, plus files, data, finance, marketing, product and legal from Anthropic.
+
+This is the `muath-13` branch of [Muath477/Marketplace](https://github.com/Muath477/Marketplace). The `main` branch keeps the full marketplace with 42 plugins.
 
 ## Install
-
-In the Claude app, open **Plugins**, choose **Add marketplace** and enter:
-
-```text
-Muath477/Marketplace
-```
 
 In Claude Code:
 
 ```text
-/plugin marketplace add Muath477/Marketplace
-/plugin install wazifa@muath
-/plugin install uiux-studio@muath
-/plugin install fahm@muath
-/plugin install poster@muath
-/plugin install code@muath
+/plugin marketplace add Muath477/Marketplace#muath-13
+/plugin install wazifa@muath-13
 ```
 
-On Claude Code 2.1.275 or later, one line adds the marketplace and the plugin together:
+Then install any other plugin from the table the same way: `/plugin install <name>@muath-13`.
 
-```text
-/plugin install wazifa --marketplace Muath477/Marketplace
-```
+## ابدأ من هنا
 
-Install only the field you need. `uiux-studio` brings `ui-ux` with it, and `fahm` brings `iq` and `eli12`.
-
-## Start here
-
-| Field | Start with | Write something like |
+| المجال | البلوقن | اكتب مثلاً |
 |---|---|---|
-| Job search | `/wazifa` | «هذي سيرتي، سو لي كل شي» |
-| UI/UX design | `/uiux-studio` | the product idea in one paragraph |
-| Learning | `/fahm`, or `/iq` for a topic | «اشرح لي كيف يشتغل الـ RAG» |
-| Video ads | `/ad-montage` | the product and where the ad will run |
-| Posters | `/poster` | the event or offer and the size |
-| Presentations | `/presentation` | the topic, the audience and the time |
-| Code | `/code` | the feature or the bug |
-| GitHub | `/github` | «رتب ريبوهاتي» or «سو PR» |
-| Prompts | `/prompt-engineering` | the prompt you want to build or fix |
-| Project defense | `/project-mentor` | «اسألني عن مشروعي» |
-| Helpers | `/muath-toolkit` | lists its seven helpers |
+| الوظيفة والسيرة ولينكدإن | `/wazifa` | «هذي سيرتي، سو لي كل شي» |
+| اختبار فكرة مشروع | `/wazifa:id` | «عندي فكرة تطبيق، اختبرها» |
+| تصميم الواجهات | `/ui-ux` | فكرة التطبيق في فقرة |
+| البوسترات | `/poster` | المناسبة والمقاس |
+| العروض التقديمية | `/presentation` | الموضوع والجمهور والوقت |
+| المذاكرة وفهم أي موضوع | `/iq` | «اشرح لي كيف يشتغل الـ RAG» |
+| البرمجة | `/code` | الميزة أو الخطأ |
+| البرومبتات | `/prompt-engineering` | البرومبت اللي تبي تبنيه أو تصلحه |
+| ملفات Word وExcel وPowerPoint وPDF | `document-skills` | «سو لي جدول Excel بالمصاريف» |
+| تحليل البيانات | `data` | «حلل هذا الملف وطلع لي رسم» |
+| المحاسبة والمالية | `finance` | «سو لي قائمة دخل من هذي الأرقام» |
+| التسويق | `marketing` | «خطة حملة لمشروعي» |
+| إدارة المنتج | `product-management` | «اكتب لي spec لهالميزة» |
+| القانون والعقود | `legal` | «راجع هذا العقد» |
+
+## The plugins
+
+| Plugin | Field | What it does | Author | Source | License |
+|---|---|---|---|---|---|
+| `wazifa` | Jobs | The whole job search in Arabic and English: CV, one CV per job, applying after your approval, interviews, LinkedIn and GitHub. Also tests startup ideas and writes in your own voice | Muath Al-Mutairi | [`plugins/jobs/wazifa`](plugins/jobs/wazifa) | MIT |
+| `ui-ux` | Design | Interface design from the first scan to finished screens, Arabic first, with measured checks | Muath Al-Mutairi | [`plugins/design/ui-ux`](plugins/design/ui-ux) | MIT |
+| `poster` | Content | Arabic and English posters for print and social media, with checks and motion | Muath Al-Mutairi | [`plugins/content/poster`](plugins/content/poster) | MIT |
+| `presentation` | Content | Storyline, slides, speaker notes, Arabic design, PDF and PowerPoint | Muath Al-Mutairi | [`plugins/content/presentation`](plugins/content/presentation) | MIT |
+| `iq` | Learning | Studies any topic with a research team, explains it with drawings, sources at the end | Muath Al-Mutairi | [`plugins/learning/iq`](plugins/learning/iq) | MIT |
+| `code` | Engineering | Short beginner-readable code, with review, simplify and debug | Muath Al-Mutairi | [`plugins/engineering/code`](plugins/engineering/code) | MIT |
+| `prompt-engineering` | Engineering | Write, improve, fix and test prompts, explained simply | Muath Al-Mutairi | [`plugins/engineering/prompt-engineering`](plugins/engineering/prompt-engineering) | MIT |
+| `document-skills` | Files | Create, read and edit Word, Excel, PowerPoint and PDF files | Anthropic | [anthropics/skills](https://github.com/anthropics/skills) | see its repository |
+| `data` | Data | Explore datasets, SQL, statistics, charts and dashboards | Anthropic | [knowledge-work-plugins/data](https://github.com/anthropics/knowledge-work-plugins/tree/main/data) | Apache-2.0 |
+| `finance` | Finance | Journal entries, reconciliation, financial statements, variance analysis | Anthropic | [knowledge-work-plugins/finance](https://github.com/anthropics/knowledge-work-plugins/tree/main/finance) | Apache-2.0 |
+| `marketing` | Marketing | Campaign plans, content, email sequences, SEO audits, reports | Anthropic | [knowledge-work-plugins/marketing](https://github.com/anthropics/knowledge-work-plugins/tree/main/marketing) | Apache-2.0 |
+| `product-management` | Product | Specs, roadmaps, sprint planning, research synthesis | Anthropic | [knowledge-work-plugins/product-management](https://github.com/anthropics/knowledge-work-plugins/tree/main/product-management) | Apache-2.0 |
+| `legal` | Legal | Contract review, NDA triage, risk and compliance checks. A first pass, not legal advice | Anthropic | [knowledge-work-plugins/legal](https://github.com/anthropics/knowledge-work-plugins/tree/main/legal) | Apache-2.0 |
+
+The Anthropic plugins are installed from their own repositories at a checked commit. Some of them list connectors for paid services such as Snowflake or HubSpot; the skills also work on files you attach or paste.
 
 ## Layout
 
 ```text
-.claude-plugin/marketplace.json   the list of every plugin
+.claude-plugin/marketplace.json   the list of the 13 plugins
 plugins/jobs/                     wazifa
-plugins/design/                   ui-ux, uiux-studio
-plugins/learning/                 fahm, iq, research-flow, eli12, study-brief, human-voice
-plugins/content/                  ad-montage, poster, presentation
-plugins/engineering/              code, github, prompt-engineering, project-mentor, muath-toolkit
+plugins/design/                   ui-ux
+plugins/content/                  poster, presentation
+plugins/learning/                 iq
+plugins/engineering/              code, prompt-engineering
 ```
 
-## Job search
+## License
 
-| Plugin | What it does | Author | Source | License |
-|---|---|---|---|---|
-| `wazifa` | The whole job search in Arabic and English: CV built in the order HR reads it, one CV per job, job search, applying after your approval, interviews and practice, offers, LinkedIn and GitHub, and a second opinion on the CV from installed partners without adding a fact | Muath Al-Mutairi | [`plugins/jobs/wazifa`](plugins/jobs/wazifa) | MIT |
-
-Partners:
-
-| Plugin | What it does | Author | Source | License |
-|---|---|---|---|---|
-| `career-ops` | Scores job posts in an A to H report from 1 to 5, tailors the CV and tracks applications. Its session hook installs its Node packages | santifer | [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) | MIT |
-| `job-hunt-skills` | Claim check for invented facts, resume audit, company research, cover letters and interview coach | Remotivated | [Remotivated/job-hunt-skills](https://github.com/Remotivated/job-hunt-skills) | MIT |
-| `resume-skills` | 22 resume skills: ATS check, numbers in bullets, job post analysis, copy-ready form answers, salary and offer preparation | Param Choudhary | [Paramchoudhary/ResumeSkills](https://github.com/Paramchoudhary/ResumeSkills) | MIT |
-| `hiring-panel` | Seven readers try to reject the CV, then it is rebuilt. Costs more tokens | Alex Chen | [alexyc9381/hiring-panel-skill](https://github.com/alexyc9381/hiring-panel-skill) | MIT |
-| `swe-interview-coach` | Software interview practice: STAR stories, system design on a local canvas, coding mocks with a local test harness | kirilxd | [kirilxd/swe-interview-coach](https://github.com/kirilxd/swe-interview-coach) | MIT |
-| `algo-sensei` | Data structures and LeetCode mentor with progressive hints and mock rounds | karanb192 | [karanb192/algo-sensei](https://github.com/karanb192/algo-sensei) | MIT |
-
-Left out on purpose: plugins that submit applications on their own, send LinkedIn invites in bulk, or upload the CV to a third party.
-
-## UI/UX design
-
-| Plugin | What it does | Author | Source | License |
-|---|---|---|---|---|
-| `ui-ux` | Arabic-first interface design from the first scan to finished screens: live market research, three directions, locked tokens, measured browser checks and six independent checkers | Muath Al-Mutairi | [`plugins/design/ui-ux`](plugins/design/ui-ux) | MIT |
-| `uiux-studio` | The expert front door: turns an idea into a brief and built screens through ui-ux, then gathers verified second opinions from the partner plugins you installed | Muath Al-Mutairi | [`plugins/design/uiux-studio`](plugins/design/uiux-studio) | MIT |
-
-Partners:
-
-| Plugin | What it does | Author | Source | License |
-|---|---|---|---|---|
-| `frontend-design` | Anthropic's skill for distinct, production-grade frontend work that avoids generic AI looks | Anthropic | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Apache-2.0 |
-| `ui-ux-pro-max` | Searchable local base of UI styles, palettes, font pairings, charts and stack rules | nextlevelbuilder | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT |
-| `impeccable` | One skill with 24 design commands, such as audit, critique, polish and typeset, and an anti-pattern detector | Paul Bakaus | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 |
-| `taste-skill` | One design experiment drawn from the brief, checked in a local browser. Websites, landing pages and dashboards | leonxlnx | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT |
-| `hallmark` | Themes and an audit for pages that should look designed, not generated | Nutlope | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | MIT |
-| `unslop` | Turns AI-looking UI into a designed interface with its own character | Damir Sokolovsky | [heydamir/unslop](https://github.com/heydamir/unslop) | CC-BY-4.0 |
-| `emil` | Animation, motion, gestures and design-engineering polish | Emil Kowalski | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT |
-| `shadcn` | How to build and compose interfaces with shadcn/ui components | shadcn | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | MIT |
-| `design` | Anthropic's design plugin: critique, design system, UX copy, accessibility review, research synthesis and handoff | Anthropic | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 |
-| `web-quality-skills` | Measured Lighthouse, Core Web Vitals, WCAG 2.2, SEO and best-practice checks | Addy Osmani | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | MIT |
-| `accessibility-agents` | WCAG 2.2 AA specialist team. Its hooks stop UI edits until review, so turn it on for an accessibility pass only | Community Access | [Community-Access/accessibility-agents](https://github.com/Community-Access/accessibility-agents) | MIT |
-| `ui-design` | iOS, Android, React Native and web component design patterns | Seth Hobson | [wshobson/agents](https://github.com/wshobson/agents) | MIT |
-| `figma` | Figma MCP server and skills for design-to-code and code-to-design. Needs a Figma account | Figma | [figma/mcp-server-guide](https://github.com/figma/mcp-server-guide) | no license file |
-| `canva` | Canva MCP and skills to create, edit, resize and brand-check designs. Needs a Canva account | Canva | [canva-sdks/canva-skills](https://github.com/canva-sdks/canva-skills) | Apache-2.0 |
-
-## Learning
-
-| Plugin | What it does | Author | Source | License |
-|---|---|---|---|---|
-| `fahm` | Front door: organizes the idea into questions, sends it to iq, and ends with the gist in three lines and one drawing | Muath Al-Mutairi | [`plugins/learning/fahm`](plugins/learning/fahm) | MIT |
-| `iq` | Studies a topic: research by a team of agents, explanation with drawings first in a human voice, sources at the end of the page | Muath Al-Mutairi | [`plugins/learning/iq`](plugins/learning/iq) | MIT |
-| `research-flow` | Research across websites, GitHub and public posts, with every claim checked against its source | Muath Al-Mutairi | [`plugins/learning/research-flow`](plugins/learning/research-flow) | MIT |
-| `eli12` | Explains any topic, error or code so a 12-year-old gets it, in simple Arabic with everyday examples, plus a mini quiz | Muath Al-Mutairi | [`plugins/learning/eli12`](plugins/learning/eli12) | MIT |
-| `study-brief` | Explains academic topics from trusted sources in short, exam-ready Arabic, with comparisons and drills | Muath Al-Mutairi | [`plugins/learning/study-brief`](plugins/learning/study-brief) | MIT |
-| `human-voice` | Natural human writing in Arabic or English in your own voice, with a style check | Muath Al-Mutairi | [`plugins/learning/human-voice`](plugins/learning/human-voice) | MIT |
-
-Partners:
-
-| Plugin | What it does | Author | Source | License |
-|---|---|---|---|---|
-| `teach` | A teacher across many sessions: mission, lessons, learning records and resources. Includes wait-what to re-explain an answer simply | Matt Pocock | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT |
-| `eli5` | A dead-simple HTML picture explainer: big visuals, few words | Thariq Shihipar | [anthropics/claude-plugins-community](https://github.com/anthropics/claude-plugins-community) | MIT |
-| `visual-explainer` | HTML pages with diagrams, comparison tables, slides and data tables | nicobailon | [nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) | MIT |
-| `obsidian-visual-skills` | Excalidraw, Mermaid and Obsidian Canvas diagrams and mind maps from text | Axton Liu | [axtonliu/axton-obsidian-visual-skills](https://github.com/axtonliu/axton-obsidian-visual-skills) | MIT |
-| `learning-opportunities` | Short science-based exercises to understand code written with AI help | Dr. Cat Hicks | [DrCatHicks/learning-opportunities](https://github.com/DrCatHicks/learning-opportunities) | CC-BY-4.0 |
-
-## Content
-
-Video ads, posters and presentations, Arabic first, each with measured checks before export.
-
-| Plugin | What it does | Author | Source | License |
-|---|---|---|---|---|
-| `ad-montage` | A full montage studio for any product, service, place or event: idea, hook, script, build, captions, every size and an independent check | Muath Al-Mutairi | [`plugins/content/ad-montage`](plugins/content/ad-montage) | MIT |
-| `poster` | Arabic and English posters for any topic, for print and social media: idea, words, design, measured checks and motion versions | Muath Al-Mutairi | [`plugins/content/poster`](plugins/content/poster) | MIT |
-| `presentation` | Make a presentation on any topic: storyline, slides, speaker notes, Arabic design, measured checks, PDF and PowerPoint | Muath Al-Mutairi | [`plugins/content/presentation`](plugins/content/presentation) | MIT |
-
-## Engineering
-
-Short beginner-readable code, GitHub under your own name, prompts, and project defense practice.
-
-| Plugin | What it does | Author | Source | License |
-|---|---|---|---|---|
-| `code` | Write, review, simplify and debug short beginner-readable code, with a five-reviewer check before handover | Muath Al-Mutairi | [`plugins/engineering/code`](plugins/engineering/code) | MIT |
-| `github` | GitHub and git in one place under your own name only: account, profile, repos, commits, pull requests, issues and releases | Muath Al-Mutairi | [`plugins/engineering/github`](plugins/engineering/github) | MIT |
-| `prompt-engineering` | Write, improve, fix and test prompts, explained simply for beginners in Arabic | Muath Al-Mutairi | [`plugins/engineering/prompt-engineering`](plugins/engineering/prompt-engineering) | MIT |
-| `project-mentor` | Asks you about your project like a technical expert, a mentor or an everyday person, and prepares you for the defense | Muath Al-Mutairi | [`plugins/engineering/project-mentor`](plugins/engineering/project-mentor) | MIT |
-| `muath-toolkit` | Seven separate helpers: codebase map, file translation, technical drawing sets, blog visuals, startup planning, library docs and skill search | Muath Al-Mutairi | [`plugins/engineering/muath-toolkit`](plugins/engineering/muath-toolkit) | MIT |
-
-## Partner plugins
-
-Partner plugins are not copied here. Each entry points to its author's repository at the commit checked on 2026-12-28, and belongs to its author. To move a partner to a newer commit, read what changed in its repository, update its `sha` in `.claude-plugin/marketplace.json`, then run `claude plugin validate .`.
-
-## بالعربي
-
-هذا المستودع لمعاذ المطيري، ويجمع بلوقناته لـ Claude في مكان واحد. فيه خمس مجالات: البحث عن وظيفة، وتصميم الواجهات، والتعلم، والمحتوى (إعلانات الفيديو والبوسترات والعروض)، والهندسة (الكود وقيت هب والبرومبتات والتجهيز لمناقشة المشروع). كل مجال له بلوقنات أساسية مكتوبة هنا، ومعها بلوقنات شريكة من مطورين ثانين تنزل من مستودعاتهم.
-
-تضيف المستودع مرة وحدة من صفحة **Plugins** في تطبيق Claude باختيار **Add marketplace**، وتكتب `Muath477/Marketplace`. بعدها ثبّت اللي تحتاجه بس: `wazifa` للوظيفة، و`uiux-studio` للتصميم، و`fahm` للتعلم، و`poster` و`ad-montage` و`presentation` للمحتوى، و`code` و`github` للبرمجة.
-
-## Rights
-
-Core plugins: Muath Al-Mutairi, MIT, see [LICENSE](LICENSE). The LinkedIn part of `wazifa` builds on `sergebulaev/linkedin-skills` and `Jakeschincariol/linkedin-agent-skill`, with their licenses in `plugins/jobs/wazifa/`. `ui-ux` ships axe-core 4.14.1 by Deque Systems under MPL-2.0, unchanged, with its license. `poster` and `presentation` ship the segno QR library by Lars Heuer under BSD-3-Clause with its license, and fonts under the SIL Open Font License, listed in their `assets/fonts/LICENSES.txt`. Partner plugins belong to their authors under their own licenses.
+Muath's plugins are MIT, see [LICENSE](LICENSE). Each Anthropic plugin keeps its own license in its repository.

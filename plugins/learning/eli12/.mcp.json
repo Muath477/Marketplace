@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "eli12-tools": {
-      "command": "node",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/eli12_mcp.mjs"]
-    }
-  }
-}
