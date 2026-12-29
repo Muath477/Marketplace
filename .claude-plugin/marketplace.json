@@ -885,25 +885,6 @@
       "license": "Apache-2.0"
     },
     {
-      "name": "code",
-      "source": "./plugins/engineering/code",
-      "description": "Core. Write, review, simplify and debug short beginner-readable code, with a five-reviewer check before handover.",
-      "category": "engineering",
-      "tags": [
-        "core",
-        "code",
-        "code-style",
-        "code-gate",
-        "beginner-readable",
-        "tdd",
-        "refactoring"
-      ],
-      "author": {
-        "name": "Muath Al-Mutairi"
-      },
-      "license": "MIT"
-    },
-    {
       "name": "github",
       "source": "./plugins/engineering/github",
       "description": "Core. GitHub and git in one place under your own name only: account, profile, repos, commits, pull requests, issues and releases.",
