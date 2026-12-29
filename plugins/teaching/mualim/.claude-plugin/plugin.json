@@ -1,0 +1,21 @@
+{
+  "name": "mualim",
+  "version": "1.0.0",
+  "description": "For teachers in Arabic, on the Saudi curriculum or any textbook the teacher gives: lesson plans, worksheets at three levels, quizzes whose answers a second agent checks, rubrics and grades, comments for students and messages to parents.",
+  "author": {
+    "name": "the user Al-Mutairi"
+  },
+  "license": "MIT",
+  "keywords": [
+    "teachers",
+    "lesson-plan",
+    "worksheet",
+    "quiz",
+    "rubric",
+    "saudi",
+    "arabic",
+    "agents",
+    "workflow",
+    "mcp"
+  ]
+}

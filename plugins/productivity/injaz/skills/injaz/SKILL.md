@@ -22,7 +22,7 @@ Keep files in `injaz/`: `tasks.md`, `follow-ups.md`, `brief-YYYY-MM-DD.md`, `wee
 
 ## Other plugins
 
-- Reply wording in his voice: `human-voice:channel-write`.
+- Reply wording in the user's voice: `human-voice:channel-write`.
 - A meeting deck: `presentation:presentation`.
 - Numbers from a sheet: `bayan:bayan`.
 

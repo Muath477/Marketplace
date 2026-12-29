@@ -1,6 +1,6 @@
 # Muath's Marketplace
 
-Claude plugins built by **Muath Al-Mutairi** ([@Muath477](https://github.com/Muath477)), Arabic first, in nine fields: job search, UI/UX design, learning, content, engineering, business and startups, data, marketing and productivity. Each field has its own core plugins written here, plus partner plugins from other authors, each installed from its own repository at a checked commit.
+Claude plugins built by **Muath Al-Mutairi** ([@Muath477](https://github.com/Muath477)), Arabic first, in ten fields: job search, UI/UX design, learning, content, engineering, business and startups, data, marketing, productivity and teaching. Each field has its own core plugins written here, plus partner plugins from other authors, each installed from its own repository at a checked commit.
 
 ## Install
 
@@ -23,6 +23,10 @@ In Claude Code:
 /plugin install bayan@muath
 /plugin install taswiq@muath
 /plugin install injaz@muath
+/plugin install qudurat@muath
+/plugin install lugha@muath
+/plugin install mualim@muath
+/plugin install matjar@muath
 ```
 
 On Claude Code 2.1.275 or later, one line adds the marketplace and the plugin together:
@@ -52,6 +56,10 @@ Install only the field you need. `uiux-studio` brings `ui-ux` with it, and `fahm
 | Data | `/bayan` | attach a CSV and the decision it should help |
 | Marketing | `/taswiq` | what you sell, to whom, the monthly budget |
 | Daily work | `/injaz` | «رتب يومي» or «جهزني لاجتماع الساعة 10» |
+| Qudurat, Tahsili, STEP | `/qudurat` | the exam, its date and what feels hardest |
+| English | `/lugha` | your goal and the minutes you have a day |
+| Teaching | `/mualim` | subject, grade, lesson and a photo of the page |
+| Online store | `/matjar` | Salla, Zid or Shopify and what hurts most |
 
 ## Layout
 
@@ -59,13 +67,14 @@ Install only the field you need. `uiux-studio` brings `ui-ux` with it, and `fahm
 .claude-plugin/marketplace.json   the list of every plugin
 plugins/jobs/                     wazifa
 plugins/design/                   ui-ux, uiux-studio
-plugins/learning/                 fahm, iq, research-flow, eli12, study-brief, human-voice
+plugins/learning/                 fahm, iq, research-flow, eli12, study-brief, human-voice, qudurat, lugha
 plugins/content/                  ad-montage, poster, presentation
 plugins/engineering/              code, github, prompt-engineering, project-mentor, muath-toolkit
-plugins/business/                 riyada
+plugins/business/                 riyada, matjar
 plugins/data/                     bayan
 plugins/marketing/                taswiq
 plugins/productivity/             injaz
+plugins/teaching/                 mualim
 ```
 
 ## Job search
@@ -123,6 +132,8 @@ Partners:
 | `eli12` | Explains any topic, error or code so a 12-year-old gets it, in simple Arabic with everyday examples, plus a mini quiz | Muath Al-Mutairi | [`plugins/learning/eli12`](plugins/learning/eli12) | MIT |
 | `study-brief` | Explains academic topics from trusted sources in short, exam-ready Arabic, with comparisons and drills | Muath Al-Mutairi | [`plugins/learning/study-brief`](plugins/learning/study-brief) | MIT |
 | `human-voice` | Natural human writing in Arabic or English in your own voice, with a style check | Muath Al-Mutairi | [`plugins/learning/human-voice`](plugins/learning/human-voice) | MIT |
+| `qudurat` | Qudurat (GAT), Tahsili and STEP prep: level check, a plan to the exam date, original questions solved blind by a second agent, explained mistakes, spaced review and mock tests | Muath Al-Mutairi | [`plugins/learning/qudurat`](plugins/learning/qudurat) | MIT |
+| `lugha` | English for Arabic speakers from the letters to STEP and IELTS level: grammar by contrast with Arabic, the sounds Arabic speakers mix up, spaced vocabulary and writing fixes | Muath Al-Mutairi | [`plugins/learning/lugha`](plugins/learning/lugha) | MIT |
 
 Partners:
 
@@ -134,6 +145,8 @@ Partners:
 | `obsidian-visual-skills` | Excalidraw, Mermaid and Obsidian Canvas diagrams and mind maps from text | Axton Liu | [axtonliu/axton-obsidian-visual-skills](https://github.com/axtonliu/axton-obsidian-visual-skills) | MIT |
 | `learning-opportunities` | Short science-based exercises to understand code written with AI help | Dr. Cat Hicks | [DrCatHicks/learning-opportunities](https://github.com/DrCatHicks/learning-opportunities) | CC-BY-4.0 |
 | `recursive-research` | Deep research in any field with ranked sources, decisions tested by inversion, and notes saved to disk so a long run survives context compaction | Joseph Huayhualla | [Anjos2/recursive-research](https://github.com/Anjos2/recursive-research) | MIT |
+| `english-exam-coach` | IELTS, TOEFL iBT and Cambridge practice with criteria-based feedback, retests of mistakes and mock tests | Oleksii Dotsenko | [OleksiiDotsenko/english-exam-coach](https://github.com/OleksiiDotsenko/english-exam-coach) | MIT |
+| `humanizer` | Finds the signs of AI-written English text and rewrites them. Pairs with human-voice for Arabic | blader | [blader/humanizer](https://github.com/blader/humanizer) | MIT |
 
 ## Content
 
@@ -144,6 +157,12 @@ Video ads, posters and presentations, Arabic first, each with measured checks be
 | `ad-montage` | A full montage studio for any product, service, place or event: idea, hook, script, build, captions, every size and an independent check | Muath Al-Mutairi | [`plugins/content/ad-montage`](plugins/content/ad-montage) | MIT |
 | `poster` | Arabic and English posters for any topic, for print and social media: idea, words, design, measured checks and motion versions | Muath Al-Mutairi | [`plugins/content/poster`](plugins/content/poster) | MIT |
 | `presentation` | Make a presentation on any topic: storyline, slides, speaker notes, Arabic design, measured checks, PDF and PowerPoint | Muath Al-Mutairi | [`plugins/content/presentation`](plugins/content/presentation) | MIT |
+
+Partners:
+
+| Plugin | What it does | Author | Source | License |
+|---|---|---|---|---|
+| `hyperframes` | Turns HTML into video: slideshows, motion graphics and reworked clips, rendered from code | HeyGen | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
 
 ## Engineering
 
@@ -172,6 +191,7 @@ Every core plugin in the four new fields has its own agents, a workflow that run
 | Plugin | What it does | Author | Source | License |
 |---|---|---|---|---|
 | `riyada` | Idea check against real complaints, bottom-up market size, unit economics and runway, what to verify on official Saudi sites, first customers and the pitch | Muath Al-Mutairi | [`plugins/business/riyada`](plugins/business/riyada) | MIT |
+| `matjar` | Online stores on Salla, Zid or Shopify: safe connector setup, product pages, a read-only audit, profit checks for prices and offers, customer replies in Saudi dialect. Every store change waits for your yes | Muath Al-Mutairi | [`plugins/business/matjar`](plugins/business/matjar) | MIT |
 
 Partners:
 
@@ -182,6 +202,8 @@ Partners:
 | `sales` | Account research, call prep, outreach drafts and pipeline reviews | Anthropic | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 |
 | `product-management` | Feature specs, roadmaps, sprint planning and research synthesis | Anthropic | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 |
 | `legal` | Contract review, NDA triage and compliance checks. A first pass, not legal advice | Anthropic | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 |
+| `pm-product-discovery` | Product discovery: ideas, risky assumptions, experiments, interview scripts | Pawel Huryn | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | MIT |
+| `pm-go-to-market` | Launch plans, positioning, pricing and channels for a new product | Pawel Huryn | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | MIT |
 
 ## Data
 
@@ -206,6 +228,8 @@ Partners:
 | Plugin | What it does | Author | Source | License |
 |---|---|---|---|---|
 | `marketing` | Campaign plans, content drafts, email sequences, SEO audits and performance reports | Anthropic | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 |
+| `marketingskills` | 53 marketing skills: copywriting, CRO, SEO audits, pricing, launches, emails, ads and analytics | Corey Haines | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | MIT |
+| `last30days` | What people said about a topic in the last 30 days across Reddit, X, YouTube, TikTok and more. Its stop hook runs a small local script after each reply | Matt Van Horn | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | MIT |
 
 ## Productivity
 
@@ -219,16 +243,29 @@ Partners:
 |---|---|---|---|---|
 | `productivity` | Task lists, daily planning and a memory of the context that matters | Anthropic | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 |
 | `document-skills` | Create, read and edit Word, Excel, PowerPoint and PDF files | Anthropic | [anthropics/skills](https://github.com/anthropics/skills) | see each skill's license |
+| `obsidian` | Obsidian notes, Bases and JSON Canvas for a second brain in your own vault | Obsidian | [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | MIT |
+
+## Teaching
+
+| Plugin | What it does | Author | Source | License |
+|---|---|---|---|---|
+| `mualim` | Lesson plans in the school format, worksheets at three levels, quizzes whose key a second agent solves blind, rubrics, grades, student comments and parent message drafts | Muath Al-Mutairi | [`plugins/teaching/mualim`](plugins/teaching/mualim) | MIT |
+
+Partners:
+
+| Plugin | What it does | Author | Source | License |
+|---|---|---|---|---|
+| `educator-toolkit` | 152 evidence-based teaching skills: curriculum and assessment, feedback, inclusion and language support. Its hook adds its rules to every message, so turn it on for teaching work only | Gareth Manning | [GarethManning/education-agent-skills](https://github.com/GarethManning/education-agent-skills) | CC-BY-SA-4.0 |
 
 ## Partner plugins
 
-Partner plugins are not copied here. Each entry points to its author's repository at the commit checked on 2026-12-28 (`caveman` and `recursive-research` on 2026-12-29), and belongs to its author. To move a partner to a newer commit, read what changed in its repository, update its `sha` in `.claude-plugin/marketplace.json`, then run `claude plugin validate .`.
+Partner plugins are not copied here. Each entry points to its author's repository at the commit checked on 2026-12-28 (those added later on 2026-12-29), and belongs to its author. To move a partner to a newer commit, read what changed in its repository, update its `sha` in `.claude-plugin/marketplace.json`, then run `claude plugin validate .`.
 
 ## بالعربي
 
-هذا المستودع لمعاذ المطيري، ويجمع بلوقناته لـ Claude في مكان واحد. فيه تسع مجالات: البحث عن وظيفة، وتصميم الواجهات، والتعلم، والمحتوى (إعلانات الفيديو والبوسترات والعروض)، والهندسة (الكود وقيت هب والبرومبتات والتجهيز لمناقشة المشروع)، وريادة الأعمال، والبيانات، والتسويق، والإنتاجية اليومية. كل مجال له بلوقنات أساسية مكتوبة هنا، ومعها بلوقنات شريكة من مطورين ثانين تنزل من مستودعاتهم.
+هذا المستودع لمعاذ المطيري، ويجمع بلوقناته لـ Claude في مكان واحد. فيه عشر مجالات: البحث عن وظيفة، وتصميم الواجهات، والتعلم، والمحتوى (إعلانات الفيديو والبوسترات والعروض)، والهندسة (الكود وقيت هب والبرومبتات والتجهيز لمناقشة المشروع)، وريادة الأعمال والمتاجر، والبيانات، والتسويق، والإنتاجية اليومية، والتعليم للمعلمين، والاستعداد للقدرات والتحصيلي والإنجليزي. كل مجال له بلوقنات أساسية مكتوبة هنا، ومعها بلوقنات شريكة من مطورين ثانين تنزل من مستودعاتهم.
 
-تضيف المستودع مرة وحدة من صفحة **Plugins** في تطبيق Claude باختيار **Add marketplace**، وتكتب `Muath477/Marketplace`. بعدها ثبّت اللي تحتاجه بس: `wazifa` للوظيفة، و`uiux-studio` للتصميم، و`fahm` للتعلم، و`poster` و`ad-montage` و`presentation` للمحتوى، و`code` و`github` للبرمجة، و`riyada` لفكرة مشروعك، و`bayan` لتحليل البيانات، و`taswiq` للتسويق، و`injaz` لإيميلاتك واجتماعاتك.
+تضيف المستودع مرة وحدة من صفحة **Plugins** في تطبيق Claude باختيار **Add marketplace**، وتكتب `Muath477/Marketplace`. بعدها ثبّت اللي تحتاجه بس: `wazifa` للوظيفة، و`uiux-studio` للتصميم، و`fahm` للتعلم، و`poster` و`ad-montage` و`presentation` للمحتوى، و`code` و`github` للبرمجة، و`riyada` لفكرة مشروعك، و`bayan` لتحليل البيانات، و`taswiq` للتسويق، و`injaz` لإيميلاتك واجتماعاتك، و`qudurat` للقدرات والتحصيلي وستيب، و`lugha` للإنجليزي، و`mualim` للمعلمين، و`matjar` لمتجرك في سلة أو زد.
 
 ## Rights
 
