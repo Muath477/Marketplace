@@ -1,12 +1,12 @@
 # Team protocol
 
-Every team workflow ("room") in this plugin runs the same protocol: blind parallel proposals, anonymized adversarial cross-critique with anti-sycophancy guardrails, adaptive convergence stopping (peak accuracy at 2 rounds, optional Devil's Advocate Round 3 only on premature consensus), and a neutral outside judge. Muath makes every taste call at the end.
+Every team workflow ("room") in this plugin runs the same protocol: blind parallel proposals, anonymized adversarial cross-critique with anti-sycophancy guardrails, adaptive convergence stopping (peak accuracy at 2 rounds, optional Devil's Advocate Round 3 only on premature consensus), and a neutral outside judge. The user makes every taste call at the end.
 
 `${CLAUDE_PLUGIN_ROOT}` below means the plugin folder, the one that holds this `references` folder.
 
 ## When a room is worth it
 
-Use a room when the result is a choice between real options: a plan, a price, an angle, a priority or a risky claim. Do not use a room for mechanical work (rendering, resizing, running a checker). A room of 3–4 members over 2 rounds plus a judge runs 7–9 isolated agent turns. Tell Muath the run count in one short Arabic line when opening a room, and open one room at a time.
+Use a room when the result is a choice between real options: a plan, a price, an angle, a priority or a risky claim. Do not use a room for mechanical work (rendering, resizing, running a checker). A room of 3–4 members over 2 rounds plus a judge runs 7–9 isolated agent turns. Tell the user the run count in one short Arabic line when opening a room, and open one room at a time.
 
 ## Two ways to run a room
 
@@ -15,7 +15,7 @@ Use a room when the result is a choice between real options: a plan, a price, an
 `/riyada:team-room ROOM_NAME` or the Workflow tool with `name: "riyada:team-room"` and
 
 ```json
-{ "room_type": "ROOM_NAME", "inputs": ["path/to/brief.md"], "user_constraints": ["what Muath asked for or ruled out"] }
+{ "room_type": "ROOM_NAME", "inputs": ["path/to/brief.md"], "user_constraints": ["what the user asked for or ruled out"] }
 ```
 
 Rooms it knows: `idea-court`, `pricing-room`, `pitch-room`. For any other room pass `question`, `criteria` and `members` (3 to 8, each with `name` and `stance`).
@@ -30,18 +30,18 @@ Open every input file yourself first and pass real paths. Save the returned deci
 | Moderator | main agent | frames the question, runs rounds, never votes, never writes a position |
 | Members | 3 to 8 isolated agents, each with a fixed stance | argue their stance from evidence; never anchor on or flatter peers |
 | Judge | one fresh outside agent | sees only anonymized texts and the scored criteria; never sees names |
-| Muath | the user | decides what the judge marks as taste |
+| The user | The user | decides what the judge marks as taste |
 
 ## Steps
 
 1. **Frame.** Write the question as one sentence, 3 to 6 scored criteria, the input file paths, and the stop rule (2 rounds, 1 optional Devil's Advocate round). Run:
    `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/room.py init ROOM_DIR --question "..." --members a,b,c`
-   Tell Muath in one Arabic line which room opened and who is in it.
+   Tell the user in one Arabic line which room opened and who is in it.
 2. **Round 1, blind.** Spawn all members in parallel (up to 3–4 at once). Each writes `ROOM_DIR/round1/MEMBER.md`. Members must not see each other's work. Run `room.py check ROOM_DIR round1` and `room.py anonymize ROOM_DIR round1`.
 3. **Round 2, adversarial cross-critique.** Spawn every member again in parallel. Each gets only `round1-anon.md`, the criteria, their own stance, and their own letter from `room.py letter ROOM_DIR MEMBER`. Each writes `ROOM_DIR/round2/MEMBER.md`. Run `room.py check ROOM_DIR round2` and `room.py anonymize ROOM_DIR round2`.
 4. **Adaptive convergence check.** Read `room.py check` output (`[CONVERGENCE WARNING]`) and both anonymized files. Stop at two rounds unless members agreed without naming concrete flaws. Only if members converged without naming concrete criterion-tied flaws, run Round 3 once: assign one member as Devil's Advocate to attack the leading option and write `round3/MEMBER.md`, then run `room.py check ROOM_DIR round3` and `room.py anonymize ROOM_DIR round3`. Never run a fourth round.
 5. **Judge.** Spawn a fresh outside agent (a new sub-agent). Give it only `round1-anon.md`, `round2-anon.md` (and `round3-anon.md` if present), the criteria, and the headings. It writes `ROOM_DIR/decision.md`. Run `room.py check ROOM_DIR decision`.
-6. **Gate.** Tell Muath in Arabic, eight lines at most: the winner and why, the runner-up, the strongest dissent, and the one taste question only he can decide. Wait for his answer before any later stage starts.
+6. **Gate.** Tell the user in Arabic, eight lines at most: the winner and why, the runner-up, the strongest dissent, and the one taste question only he can decide. Wait for his answer before any later stage starts.
 
 ## Member prompt (round 1 — blind pre-commitment)
 
@@ -85,7 +85,7 @@ The winner, then the runner-up.
 A markdown table of options by criterion.
 ## Dissent
 The strongest concrete argument against your decision.
-## Needs Muath
+## Needs the user
 What is pure taste/priority and not decidable from evidence, as one concise question he can answer in a word.
 Do not average scores just to look balanced. If an option fails a critical criterion, penalize it decisively.
 ```
@@ -100,17 +100,17 @@ Do not average scores just to look balanced. If an option fails a critical crite
 
 ## If sub-agents are unavailable
 
-Run each member sequentially yourself with strict role separation, writing each file before reading the next. Start `decision.md` with `"Not independent: one agent played every seat"` and inform Muath in one line.
+Run each member sequentially yourself with strict role separation, writing each file before reading the next. Start `decision.md` with `"Not independent: one agent played every seat"` and inform the user in one line.
 
 ## If rate-limited
 
-If a turn hits a quota/rate limit, do not retry in a tight loop. Check `room.py status ROOM_DIR --json`, keep the room folder intact, tell Muath in one Arabic line, and resume when ready.
+If a turn hits a quota/rate limit, do not retry in a tight loop. Check `room.py status ROOM_DIR --json`, keep the room folder intact, tell the user in one Arabic line, and resume when ready.
 
 ## Rules
 
 - A room never modifies files outside `ROOM_DIR` except through the stage skill that owns it.
 - Members read only the inputs provided; facts come from the brief/sources — never invent numbers, names, prices, or citations.
-- Announce each round to Muath in one short Arabic line; no long intermediate recaps.
+- Announce each round to the user in one short Arabic line; no long intermediate recaps.
 
 ## Lean reports
 
@@ -120,4 +120,4 @@ Every agent in this plugin ends its definition with a `Lean report` section: ver
 - Members keep the headings and word limits of their prompt. Terse is a style, not a shorter argument.
 - Before trusting "nothing found", "no issues" or "unchanged" from any agent, make one targeted check of the file, the search or the diff it names. Check that a cited line number exists.
 - Rerun a check only when the files it covers changed. Reuse a result whose files are the same.
-- What Muath reads stays in his Arabic voice and at full length: the gate lines, the decision summary and every deliverable.
+- What the user reads stays in his Arabic voice and at full length: the gate lines, the decision summary and every deliverable.

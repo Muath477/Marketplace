@@ -1,0 +1,21 @@
+{
+  "name": "lugha",
+  "version": "1.0.0",
+  "description": "English for Arabic speakers, from the letters up to STEP and IELTS level: a level check, short daily drills, grammar explained by contrast with Arabic, the sounds Arabic speakers mix up, words with spaced review, and writing corrected with a log of repeated mistakes.",
+  "author": {
+    "name": "the user Al-Mutairi"
+  },
+  "license": "MIT",
+  "keywords": [
+    "english",
+    "arabic-speakers",
+    "language-learning",
+    "grammar",
+    "vocabulary",
+    "step",
+    "ielts",
+    "agents",
+    "workflow",
+    "mcp"
+  ]
+}

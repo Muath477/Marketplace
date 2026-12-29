@@ -10,7 +10,7 @@ HEADINGS = {
     "round2": ["## Strongest rival", "## Attack", "## Changed my mind", "## Revised position"],
     "round3": ["## Final position", "## Still disagree"],
 }
-DECISION_HEADINGS = ["## Decision", "## Scores", "## Dissent", "## Needs Muath"]
+DECISION_HEADINGS = ["## Decision", "## Scores", "## Dissent", "## Needs the user"]
 LABELS = "ABCDEFGH"
 
 FLATTERY_PHRASES = (

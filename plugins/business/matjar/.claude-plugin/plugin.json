@@ -1,0 +1,22 @@
+{
+  "name": "matjar",
+  "version": "1.0.0",
+  "description": "For online stores on Salla, Zid or Shopify, in Arabic: connect the store's official connector safely, write product pages, audit the store, check that every price and discount still makes a profit, and draft customer replies in Saudi dialect. Every change to the store waits for the owner's yes.",
+  "author": {
+    "name": "the user Al-Mutairi"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ecommerce",
+    "salla",
+    "zid",
+    "shopify",
+    "product-descriptions",
+    "store-audit",
+    "pricing",
+    "customer-replies",
+    "agents",
+    "workflow",
+    "mcp"
+  ]
+}
