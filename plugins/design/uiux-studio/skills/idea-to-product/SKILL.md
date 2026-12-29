@@ -22,7 +22,9 @@ The full build path. Each step uses the skill named; this skill, run by the `stu
 
 Use one only if `pick-tools` shows it installed and the step needs it.
 
-- Step 2: `ui-ux-pro-max` for style, palette and font-pair lookups as extra candidates. They still need a live product behind them.
+- Step 2: `ui-ux-pro-max` with `--design-system` and the product type, once, for style, palette and font-pair candidates. For an Arabic interface run one more search with `--domain style --rtl` and drop any style marked `caveats`; a `partial` one needs its icons, carousels and charts checked in RTL. Each candidate still needs a live product behind it, or it is dropped.
+- Step 5: `ui-ux-pro-max` with `--domain ux` for one rule at a time (contrast, touch size, forms) to check the tokens against.
+- Step 6: `ui-ux-pro-max` with `--stack` and the project's stack for one implementation question.
 - Step 4: `taste-skill` or `hallmark` to sketch one extra direction to compare, never to replace the three.
 - Step 5: `figma` to push the tokens and screens into a Figma file, or `canva` for marketing visuals in the same palette.
 - Step 6: `shadcn` when the stack is React with shadcn/ui; `emil` for the one moment that must feel alive.

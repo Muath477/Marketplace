@@ -710,6 +710,28 @@
       "license": "CC-BY-4.0"
     },
     {
+      "name": "recursive-research",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Anjos2/recursive-research.git",
+        "path": "plugins/recursive-research",
+        "sha": "15ed326ae7162c674d7a1e477724148fa4435528"
+      },
+      "description": "Partner. Deep research in any field with ranked sources, decisions tested by inversion, and notes saved to disk so a long run survives context compaction.",
+      "category": "learning",
+      "tags": [
+        "research",
+        "sources",
+        "long-run"
+      ],
+      "author": {
+        "name": "Joseph Huayhualla"
+      },
+      "homepage": "https://github.com/Anjos2/recursive-research",
+      "repository": "https://github.com/Anjos2/recursive-research",
+      "license": "MIT"
+    },
+    {
       "name": "ad-montage",
       "source": "./plugins/content/ad-montage",
       "description": "Core. A full montage studio for any product, service, place or event: idea, hook, script, build, captions, every size and an independent check.",
@@ -860,6 +882,28 @@
         "name": "Muath Al-Mutairi"
       },
       "license": "MIT"
+    },
+    {
+      "name": "caveman",
+      "source": {
+        "source": "github",
+        "repo": "JuliusBrussee/caveman",
+        "sha": "35c0b3066f039a5e49f07faec2585270da15e37f",
+        "ref": "v5.1.0"
+      },
+      "description": "Partner. Short answers that keep every code, path and error exact, plus compressed subagents and a compressor for memory files. Its session hooks turn the short voice on in every reply, so turn it on for long coding sessions only.",
+      "category": "engineering",
+      "tags": [
+        "tokens",
+        "concise",
+        "subagents"
+      ],
+      "author": {
+        "name": "Julius Brussee"
+      },
+      "homepage": "https://github.com/JuliusBrussee/caveman",
+      "repository": "https://github.com/JuliusBrussee/caveman",
+      "license": "Apache-2.0"
     }
   ]
 }

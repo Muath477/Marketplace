@@ -9,14 +9,15 @@ A style made up from memory looks dated. Count first, design second.
 
 Start from `${CLAUDE_PLUGIN_ROOT}/references/market-2026.md` and refresh anything older than 30 days. Use the `google-search` tools when they answer, otherwise the session's web search.
 
-## Four angles
+## Five angles
 
 1. **Local competitors**: who advertises to the same person in Saudi Arabia and the Gulf, on which platform, with which offer (`google_ksa_ad_trends`).
 2. **What works now**: recent ads and launch films in the same category, anywhere (`google_search`).
 3. **Buyers' own words**: complaints in app stores, map reviews, forums and X (`google_buyer_complaints`). The best openings are hiding here.
 4. **Worn out**: openings, pictures and phrases repeated so often that people skip them.
+5. **Ad libraries**: what the named competitors pay to run now, from the free libraries in `${CLAUDE_PLUGIN_ROOT}/references/ad-libraries.md`. Many variants of one idea mean they are testing it.
 
-With the Workflow tool, `ad-montage:ad-trend-scan` does this step with four scouts and a checker. Without it, start two to four `ad-montage:trend-scout` agents, one platform each.
+With the Workflow tool, `ad-montage:ad-trend-scan` does this step with five scouts and a checker. Without it, start two to five `ad-montage:trend-scout` agents, one platform each.
 
 ## Count
 

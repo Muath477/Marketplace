@@ -121,6 +121,7 @@ Partners:
 | `visual-explainer` | HTML pages with diagrams, comparison tables, slides and data tables | nicobailon | [nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) | MIT |
 | `obsidian-visual-skills` | Excalidraw, Mermaid and Obsidian Canvas diagrams and mind maps from text | Axton Liu | [axtonliu/axton-obsidian-visual-skills](https://github.com/axtonliu/axton-obsidian-visual-skills) | MIT |
 | `learning-opportunities` | Short science-based exercises to understand code written with AI help | Dr. Cat Hicks | [DrCatHicks/learning-opportunities](https://github.com/DrCatHicks/learning-opportunities) | CC-BY-4.0 |
+| `recursive-research` | Deep research in any field with ranked sources, decisions tested by inversion, and notes saved to disk so a long run survives context compaction | Joseph Huayhualla | [Anjos2/recursive-research](https://github.com/Anjos2/recursive-research) | MIT |
 
 ## Content
 
@@ -144,9 +145,17 @@ Short beginner-readable code, GitHub under your own name, prompts, and project d
 | `project-mentor` | Asks you about your project like a technical expert, a mentor or an everyday person, and prepares you for the defense | Muath Al-Mutairi | [`plugins/engineering/project-mentor`](plugins/engineering/project-mentor) | MIT |
 | `muath-toolkit` | Seven separate helpers: codebase map, file translation, technical drawing sets, blog visuals, startup planning, library docs and skill search | Muath Al-Mutairi | [`plugins/engineering/muath-toolkit`](plugins/engineering/muath-toolkit) | MIT |
 
+Partners:
+
+| Plugin | What it does | Author | Source | License |
+|---|---|---|---|---|
+| `caveman` | Short answers that keep every code, path and error exact, compressed subagents, and a compressor for memory files. Its session hooks make every reply short, Arabic included, so turn it on for long coding sessions only, and keep commits with `github` | Julius Brussee | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Apache-2.0 |
+
+Every agent in the core plugins already writes its reports to the main agent the lean way: verdict first, short sentences, exact code, paths and numbers, and less reading. What you read stays full and in your voice.
+
 ## Partner plugins
 
-Partner plugins are not copied here. Each entry points to its author's repository at the commit checked on 2026-12-28, and belongs to its author. To move a partner to a newer commit, read what changed in its repository, update its `sha` in `.claude-plugin/marketplace.json`, then run `claude plugin validate .`.
+Partner plugins are not copied here. Each entry points to its author's repository at the commit checked on 2026-12-28 (`caveman` and `recursive-research` on 2026-12-29), and belongs to its author. To move a partner to a newer commit, read what changed in its repository, update its `sha` in `.claude-plugin/marketplace.json`, then run `claude plugin validate .`.
 
 ## بالعربي
 

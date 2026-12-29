@@ -1,7 +1,7 @@
 {
   "name": "github",
   "displayName": "GitHub & Git Studio",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "GitHub and git in one place under your own name only: account, profile, repos, commits, pull requests, issues and releases.",
   "author": {
     "name": "Muath Al-Mutairi"
