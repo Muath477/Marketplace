@@ -18,7 +18,6 @@ In Claude Code:
 /plugin install uiux-studio@muath
 /plugin install fahm@muath
 /plugin install poster@muath
-/plugin install code@muath
 /plugin install riyada@muath
 /plugin install bayan@muath
 /plugin install taswiq@muath
@@ -47,7 +46,6 @@ Install only the field you need. `uiux-studio` brings `ui-ux` with it, and `fahm
 | Video ads | `/ad-montage` | the product and where the ad will run |
 | Posters | `/poster` | the event or offer and the size |
 | Presentations | `/presentation` | the topic, the audience and the time |
-| Code | `/code` | the feature or the bug |
 | GitHub | `/github` | «رتب ريبوهاتي» or «سو PR» |
 | Prompts | `/prompt-engineering` | the prompt you want to build or fix |
 | Project defense | `/project-mentor` | «اسألني عن مشروعي» |
@@ -69,7 +67,7 @@ plugins/jobs/                     wazifa
 plugins/design/                   ui-ux, uiux-studio
 plugins/learning/                 fahm, iq, research-flow, eli12, study-brief, human-voice, qudurat, lugha
 plugins/content/                  ad-montage, poster, presentation
-plugins/engineering/              code, github, prompt-engineering, project-mentor, muath-toolkit
+plugins/engineering/              github, prompt-engineering, project-mentor, muath-toolkit
 plugins/business/                 riyada, matjar
 plugins/data/                     bayan
 plugins/marketing/                taswiq
@@ -166,11 +164,10 @@ Partners:
 
 ## Engineering
 
-Short beginner-readable code, GitHub under your own name, prompts, and project defense practice.
+GitHub under your own name, prompts, and project defense practice.
 
 | Plugin | What it does | Author | Source | License |
 |---|---|---|---|---|
-| `code` | Write, review, simplify and debug short beginner-readable code, with a five-reviewer check before handover | Muath Al-Mutairi | [`plugins/engineering/code`](plugins/engineering/code) | MIT |
 | `github` | GitHub and git in one place under your own name only: account, profile, repos, commits, pull requests, issues and releases | Muath Al-Mutairi | [`plugins/engineering/github`](plugins/engineering/github) | MIT |
 | `prompt-engineering` | Write, improve, fix and test prompts, explained simply for beginners in Arabic | Muath Al-Mutairi | [`plugins/engineering/prompt-engineering`](plugins/engineering/prompt-engineering) | MIT |
 | `project-mentor` | Asks you about your project like a technical expert, a mentor or an everyday person, and prepares you for the defense | Muath Al-Mutairi | [`plugins/engineering/project-mentor`](plugins/engineering/project-mentor) | MIT |
@@ -265,7 +262,7 @@ Partner plugins are not copied here. Each entry points to its author's repositor
 
 هذا المستودع لمعاذ المطيري، ويجمع بلوقناته لـ Claude في مكان واحد. فيه عشر مجالات: البحث عن وظيفة، وتصميم الواجهات، والتعلم، والمحتوى (إعلانات الفيديو والبوسترات والعروض)، والهندسة (الكود وقيت هب والبرومبتات والتجهيز لمناقشة المشروع)، وريادة الأعمال والمتاجر، والبيانات، والتسويق، والإنتاجية اليومية، والتعليم للمعلمين، والاستعداد للقدرات والتحصيلي والإنجليزي. كل مجال له بلوقنات أساسية مكتوبة هنا، ومعها بلوقنات شريكة من مطورين ثانين تنزل من مستودعاتهم.
 
-تضيف المستودع مرة وحدة من صفحة **Plugins** في تطبيق Claude باختيار **Add marketplace**، وتكتب `Muath477/Marketplace`. بعدها ثبّت اللي تحتاجه بس: `wazifa` للوظيفة، و`uiux-studio` للتصميم، و`fahm` للتعلم، و`poster` و`ad-montage` و`presentation` للمحتوى، و`code` و`github` للبرمجة، و`riyada` لفكرة مشروعك، و`bayan` لتحليل البيانات، و`taswiq` للتسويق، و`injaz` لإيميلاتك واجتماعاتك، و`qudurat` للقدرات والتحصيلي وستيب، و`lugha` للإنجليزي، و`mualim` للمعلمين، و`matjar` لمتجرك في سلة أو زد.
+تضيف المستودع مرة وحدة من صفحة **Plugins** في تطبيق Claude باختيار **Add marketplace**، وتكتب `Muath477/Marketplace`. بعدها ثبّت اللي تحتاجه بس: `wazifa` للوظيفة، و`uiux-studio` للتصميم، و`fahm` للتعلم، و`poster` و`ad-montage` و`presentation` للمحتوى، و`github` للبرمجة، و`riyada` لفكرة مشروعك، و`bayan` لتحليل البيانات، و`taswiq` للتسويق، و`injaz` لإيميلاتك واجتماعاتك، و`qudurat` للقدرات والتحصيلي وستيب، و`lugha` للإنجليزي، و`mualim` للمعلمين، و`matjar` لمتجرك في سلة أو زد.
 
 ## Rights
 
