@@ -1,6 +1,6 @@
 # Muath's Marketplace
 
-Claude plugins built by **Muath Al-Mutairi** ([@Muath477](https://github.com/Muath477)), Arabic first, in five fields: job search, UI/UX design, learning, content and engineering. Each field has its own core plugins written here, plus partner plugins from other authors, each installed from its own repository at a checked commit.
+Claude plugins built by **Muath Al-Mutairi** ([@Muath477](https://github.com/Muath477)), Arabic first, in nine fields: job search, UI/UX design, learning, content, engineering, business and startups, data, marketing and productivity. Each field has its own core plugins written here, plus partner plugins from other authors, each installed from its own repository at a checked commit.
 
 ## Install
 
@@ -19,6 +19,10 @@ In Claude Code:
 /plugin install fahm@muath
 /plugin install poster@muath
 /plugin install code@muath
+/plugin install riyada@muath
+/plugin install bayan@muath
+/plugin install taswiq@muath
+/plugin install injaz@muath
 ```
 
 On Claude Code 2.1.275 or later, one line adds the marketplace and the plugin together:
@@ -44,6 +48,10 @@ Install only the field you need. `uiux-studio` brings `ui-ux` with it, and `fahm
 | Prompts | `/prompt-engineering` | the prompt you want to build or fix |
 | Project defense | `/project-mentor` | «اسألني عن مشروعي» |
 | Helpers | `/muath-toolkit` | lists its seven helpers |
+| Startups | `/riyada` | the idea in one line |
+| Data | `/bayan` | attach a CSV and the decision it should help |
+| Marketing | `/taswiq` | what you sell, to whom, the monthly budget |
+| Daily work | `/injaz` | «رتب يومي» or «جهزني لاجتماع الساعة 10» |
 
 ## Layout
 
@@ -54,6 +62,10 @@ plugins/design/                   ui-ux, uiux-studio
 plugins/learning/                 fahm, iq, research-flow, eli12, study-brief, human-voice
 plugins/content/                  ad-montage, poster, presentation
 plugins/engineering/              code, github, prompt-engineering, project-mentor, muath-toolkit
+plugins/business/                 riyada
+plugins/data/                     bayan
+plugins/marketing/                taswiq
+plugins/productivity/             injaz
 ```
 
 ## Job search
@@ -153,15 +165,70 @@ Partners:
 
 Every agent in the core plugins already writes its reports to the main agent the lean way: verdict first, short sentences, exact code, paths and numbers, and less reading. What you read stays full and in your voice.
 
+## Business and startups
+
+Every core plugin in the four new fields has its own agents, a workflow that runs them in parallel, a debate room and an MCP server of small calculators that needs only Node.
+
+| Plugin | What it does | Author | Source | License |
+|---|---|---|---|---|
+| `riyada` | Idea check against real complaints, bottom-up market size, unit economics and runway, what to verify on official Saudi sites, first customers and the pitch | Muath Al-Mutairi | [`plugins/business/riyada`](plugins/business/riyada) | MIT |
+
+Partners:
+
+| Plugin | What it does | Author | Source | License |
+|---|---|---|---|---|
+| `small-business` | Cash flow, invoices, payroll prep, proposals and growth checks for a small shop | Anthropic | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 |
+| `finance` | Journal entries, reconciliation, statements and variance analysis | Anthropic | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 |
+| `sales` | Account research, call prep, outreach drafts and pipeline reviews | Anthropic | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 |
+| `product-management` | Feature specs, roadmaps, sprint planning and research synthesis | Anthropic | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 |
+| `legal` | Contract review, NDA triage and compliance checks. A first pass, not legal advice | Anthropic | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 |
+
+## Data
+
+| Plugin | What it does | Author | Source | License |
+|---|---|---|---|---|
+| `bayan` | Profile a CSV, clean a copy with a log, explore by group, compare groups honestly, Arabic charts and findings, every number recomputed by a second agent | Muath Al-Mutairi | [`plugins/data/bayan`](plugins/data/bayan) | MIT |
+
+Partners:
+
+| Plugin | What it does | Author | Source | License |
+|---|---|---|---|---|
+| `data` | Explore a dataset, SQL, statistics, charts and dashboards | Anthropic | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 |
+
+## Marketing
+
+| Plugin | What it does | Author | Source | License |
+|---|---|---|---|---|
+| `taswiq` | The buyer in their own words, a position, a campaign with budget split and funnel math, a calendar for the Saudi week, Arabic search words, UTM links and results | Muath Al-Mutairi | [`plugins/marketing/taswiq`](plugins/marketing/taswiq) | MIT |
+
+Partners:
+
+| Plugin | What it does | Author | Source | License |
+|---|---|---|---|---|
+| `marketing` | Campaign plans, content drafts, email sequences, SEO audits and performance reports | Anthropic | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 |
+
+## Productivity
+
+| Plugin | What it does | Author | Source | License |
+|---|---|---|---|---|
+| `injaz` | Inbox triage, meeting briefs, time blocks around real meetings, follow-ups and the weekly review with Gmail and Google Calendar. Drafts only, nothing sent without your yes | Muath Al-Mutairi | [`plugins/productivity/injaz`](plugins/productivity/injaz) | MIT |
+
+Partners:
+
+| Plugin | What it does | Author | Source | License |
+|---|---|---|---|---|
+| `productivity` | Task lists, daily planning and a memory of the context that matters | Anthropic | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 |
+| `document-skills` | Create, read and edit Word, Excel, PowerPoint and PDF files | Anthropic | [anthropics/skills](https://github.com/anthropics/skills) | see each skill's license |
+
 ## Partner plugins
 
 Partner plugins are not copied here. Each entry points to its author's repository at the commit checked on 2026-12-28 (`caveman` and `recursive-research` on 2026-12-29), and belongs to its author. To move a partner to a newer commit, read what changed in its repository, update its `sha` in `.claude-plugin/marketplace.json`, then run `claude plugin validate .`.
 
 ## بالعربي
 
-هذا المستودع لمعاذ المطيري، ويجمع بلوقناته لـ Claude في مكان واحد. فيه خمس مجالات: البحث عن وظيفة، وتصميم الواجهات، والتعلم، والمحتوى (إعلانات الفيديو والبوسترات والعروض)، والهندسة (الكود وقيت هب والبرومبتات والتجهيز لمناقشة المشروع). كل مجال له بلوقنات أساسية مكتوبة هنا، ومعها بلوقنات شريكة من مطورين ثانين تنزل من مستودعاتهم.
+هذا المستودع لمعاذ المطيري، ويجمع بلوقناته لـ Claude في مكان واحد. فيه تسع مجالات: البحث عن وظيفة، وتصميم الواجهات، والتعلم، والمحتوى (إعلانات الفيديو والبوسترات والعروض)، والهندسة (الكود وقيت هب والبرومبتات والتجهيز لمناقشة المشروع)، وريادة الأعمال، والبيانات، والتسويق، والإنتاجية اليومية. كل مجال له بلوقنات أساسية مكتوبة هنا، ومعها بلوقنات شريكة من مطورين ثانين تنزل من مستودعاتهم.
 
-تضيف المستودع مرة وحدة من صفحة **Plugins** في تطبيق Claude باختيار **Add marketplace**، وتكتب `Muath477/Marketplace`. بعدها ثبّت اللي تحتاجه بس: `wazifa` للوظيفة، و`uiux-studio` للتصميم، و`fahm` للتعلم، و`poster` و`ad-montage` و`presentation` للمحتوى، و`code` و`github` للبرمجة.
+تضيف المستودع مرة وحدة من صفحة **Plugins** في تطبيق Claude باختيار **Add marketplace**، وتكتب `Muath477/Marketplace`. بعدها ثبّت اللي تحتاجه بس: `wazifa` للوظيفة، و`uiux-studio` للتصميم، و`fahm` للتعلم، و`poster` و`ad-montage` و`presentation` للمحتوى، و`code` و`github` للبرمجة، و`riyada` لفكرة مشروعك، و`bayan` لتحليل البيانات، و`taswiq` للتسويق، و`injaz` لإيميلاتك واجتماعاتك.
 
 ## Rights
 
