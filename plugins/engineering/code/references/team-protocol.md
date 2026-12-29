@@ -108,3 +108,13 @@ If a turn hits a quota/rate limit, do not retry in a tight loop. Check `room.py 
 - A room never modifies files outside `ROOM_DIR` except through the stage skill that owns it.
 - Members read only the inputs provided; facts come from the brief/sources — never invent numbers, names, prices, or citations.
 - Announce each round to Muath in one short Arabic line; no long intermediate recaps.
+
+## Lean reports
+
+Every agent in this plugin ends its definition with a `Lean report` section: verdict first, short sentences, exact code, paths, numbers and links, `path:line` instead of pasted files, and less reading. A room costs most in the texts members pass to each other, so these rules cut the tokens of every round without cutting a fact.
+
+- When a member runs as a general sub-agent, not as this plugin's agent, add one line to its prompt: `Write terse: verdict first, short sentences, keep every code, path, number, link and negation exact.`
+- Members keep the headings and word limits of their prompt. Terse is a style, not a shorter argument.
+- Before trusting "nothing found", "no issues" or "unchanged" from any agent, make one targeted check of the file, the search or the diff it names. Check that a cited line number exists.
+- Rerun a check only when the files it covers changed. Reuse a result whose files are the same.
+- What Muath reads stays in his Arabic voice and at full length: the gate lines, the decision summary and every deliverable.

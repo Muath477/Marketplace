@@ -1,6 +1,6 @@
 export const meta = {
   name: "ad-trend-scan",
-  description: "Count what real recent ads do now on four angles, check every row, and write market-intel.md",
+  description: "Count what real recent ads do now on five angles, check every row, and write market-intel.md",
   phases: [{ title: "Scout" }, { title: "Check the rows" }, { title: "Decide" }],
 };
 
@@ -14,6 +14,7 @@ const angles = input.angles ?? [
   "Instagram Reels and YouTube Shorts ads for this category anywhere",
   "launch films and longer promos for this category",
   "published counts of editing styles and formats, and buyers' complaints in their own words",
+  "competitors' running ads in the free ad libraries listed in references/ad-libraries.md",
 ];
 
 const rowsShape = {

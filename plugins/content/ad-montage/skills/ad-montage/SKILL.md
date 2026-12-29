@@ -95,7 +95,7 @@ ad-brief (approved)
 
 With the Workflow tool in the session (Claude Code), run these by name. Without it, follow the same steps with the Agent tool and the agents in this plugin, three or four at a time. When a result has a `files` list, write each entry to its path. Inputs for each one are in `${CLAUDE_PLUGIN_ROOT}/workflows/README.md`.
 
-- **Trend Scan** (`ad-montage:ad-trend-scan`): four scouts open recent ads, checkers reopen every link, one writer counts.
+- **Trend Scan** (`ad-montage:ad-trend-scan`): five scouts open recent ads and the ad libraries, checkers reopen every link, one writer counts.
 - **Scenario Options** (`ad-montage:ad-scenario-options`): four writers who never see each other, three judges, a ranked list for him.
 - **Polish Loop** (`ad-montage:ad-polish-loop`): check, fix, check again with a fresh auditor, up to three rounds.
 - **Deep Think & Theme Direction** (`ad-montage:ad-theme-direction-flow`): Deep Thinking (`thinking-dossier.md`) -> Brand/Idea Theme Lock (`theme-lock.json`, `visual-direction.md`, ASS caption hex) -> 3 Metaphor Hooks -> Theme Audit.

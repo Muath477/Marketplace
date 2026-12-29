@@ -1,0 +1,21 @@
+{
+  "name": "riyada",
+  "version": "1.0.0",
+  "description": "Startups and small business in Arabic: test an idea against real complaints, size the market from the bottom up, check the unit economics and runway, list what to verify before launching in Saudi Arabia, and build the pitch.",
+  "author": {
+    "name": "Muath Al-Mutairi"
+  },
+  "license": "MIT",
+  "keywords": [
+    "startup",
+    "business",
+    "idea-validation",
+    "market-size",
+    "unit-economics",
+    "pitch",
+    "saudi",
+    "agents",
+    "workflow",
+    "mcp"
+  ]
+}

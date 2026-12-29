@@ -1,6 +1,6 @@
 {
   "name": "fahm",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Front door to the learning marketplace: organizes a messy idea into clear questions, sends it to iq to research and explain with drawings, and ends with the gist in three lines.",
   "author": {
     "name": "Muath Al-Mutairi"

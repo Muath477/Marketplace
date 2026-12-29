@@ -9,7 +9,7 @@ Each file here is a workflow that Claude Code runs in the background with many a
 | `/ad-montage:ad-production-flow` | Produce a short video ad from a brief: theme lock, competing hooks, script, storyboard, assets, edit, captions and an independent audit | `brief_path`, `mood_path` | `output_dir`, `brand_source`, `platforms`, `target_seconds` |
 | `/ad-montage:ad-polish-loop` | Check a render, fix what blocks it, check again with a fresh auditor, up to three rounds | `render_path`, `brief_path` | `max_rounds` |
 | `/ad-montage:ad-scenario-options` | Write several scenarios blind from the agreed mood and rank them | `mood_path` | `facts`, `shapes` |
-| `/ad-montage:ad-trend-scan` | Count what recent ads do on four angles, check every row, write `market-intel.md` | `category`, `today` | `project_dir`, `angles` |
+| `/ad-montage:ad-trend-scan` | Count what recent ads do on five angles, ad libraries included, check every row, write `market-intel.md` | `category`, `today` | `project_dir`, `angles` |
 | `/ad-montage:ad-theme-direction-flow` | Find the visual idea and lock colors, motion and caption style for a video ad before production starts | `brief_or_topic` | `project_dir`, `brand_source`, `platforms` |
 | `/ad-montage:team-room` | Run one debate room: blind positions, anonymous attacks, then a judge from outside the room. | `room_type` | `inputs`, `user_constraints`, `question`, `criteria`, `members` |
 

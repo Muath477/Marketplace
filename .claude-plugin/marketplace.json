@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "muath",
-  "description": "Muath Al-Mutairi's plugin marketplace, Arabic first: job search, UI/UX design, learning, content (video ads, posters, presentations) and engineering (code, GitHub, prompts, project mentoring). Each field has its own core plugins, plus partner plugins from other authors pinned to a checked commit.",
+  "description": "Muath Al-Mutairi's plugin marketplace, Arabic first: job search, UI/UX design, learning, content (video ads, posters, presentations), engineering (code, GitHub, prompts, project mentoring), business and startups, data, marketing and productivity. Each field has its own core plugins, plus partner plugins from other authors pinned to a checked commit.",
   "version": "1.0.0",
   "owner": {
     "name": "Muath Al-Mutairi",
@@ -710,6 +710,28 @@
       "license": "CC-BY-4.0"
     },
     {
+      "name": "recursive-research",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Anjos2/recursive-research.git",
+        "path": "plugins/recursive-research",
+        "sha": "15ed326ae7162c674d7a1e477724148fa4435528"
+      },
+      "description": "Partner. Deep research in any field with ranked sources, decisions tested by inversion, and notes saved to disk so a long run survives context compaction.",
+      "category": "learning",
+      "tags": [
+        "research",
+        "sources",
+        "long-run"
+      ],
+      "author": {
+        "name": "Joseph Huayhualla"
+      },
+      "homepage": "https://github.com/Anjos2/recursive-research",
+      "repository": "https://github.com/Anjos2/recursive-research",
+      "license": "MIT"
+    },
+    {
       "name": "ad-montage",
       "source": "./plugins/content/ad-montage",
       "description": "Core. A full montage studio for any product, service, place or event: idea, hook, script, build, captions, every size and an independent check.",
@@ -860,6 +882,297 @@
         "name": "Muath Al-Mutairi"
       },
       "license": "MIT"
+    },
+    {
+      "name": "caveman",
+      "source": {
+        "source": "github",
+        "repo": "JuliusBrussee/caveman",
+        "sha": "35c0b3066f039a5e49f07faec2585270da15e37f",
+        "ref": "v5.1.0"
+      },
+      "description": "Partner. Short answers that keep every code, path and error exact, plus compressed subagents and a compressor for memory files. Its session hooks turn the short voice on in every reply, so turn it on for long coding sessions only.",
+      "category": "engineering",
+      "tags": [
+        "tokens",
+        "concise",
+        "subagents"
+      ],
+      "author": {
+        "name": "Julius Brussee"
+      },
+      "homepage": "https://github.com/JuliusBrussee/caveman",
+      "repository": "https://github.com/JuliusBrussee/caveman",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "riyada",
+      "source": "./plugins/business/riyada",
+      "description": "Core. Startups and small business in Arabic: idea check against real complaints, bottom-up market size, unit economics and runway, what to verify before launching in Saudi Arabia, first customers and the pitch.",
+      "category": "business",
+      "tags": [
+        "core",
+        "startup",
+        "market-size",
+        "unit-economics",
+        "pitch"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "small-business",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/knowledge-work-plugins.git",
+        "path": "small-business",
+        "sha": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+      },
+      "description": "Partner. Anthropic's small business plugin: cash flow, invoices, payroll prep, proposals, social content and growth checks for a small shop or startup.",
+      "category": "business",
+      "tags": [
+        "startup",
+        "invoices",
+        "growth"
+      ],
+      "author": {
+        "name": "Anthropic"
+      },
+      "homepage": "https://github.com/anthropics/knowledge-work-plugins",
+      "repository": "https://github.com/anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "finance",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/knowledge-work-plugins.git",
+        "path": "finance",
+        "sha": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+      },
+      "description": "Partner. Anthropic's finance plugin: journal entries, reconciliation, financial statements, variance analysis and month-end close.",
+      "category": "business",
+      "tags": [
+        "accounting",
+        "statements"
+      ],
+      "author": {
+        "name": "Anthropic"
+      },
+      "homepage": "https://github.com/anthropics/knowledge-work-plugins",
+      "repository": "https://github.com/anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "sales",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/knowledge-work-plugins.git",
+        "path": "sales",
+        "sha": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+      },
+      "description": "Partner. Anthropic's sales plugin: account research, call prep and follow-up, outreach drafts, pipeline and deal reviews.",
+      "category": "business",
+      "tags": [
+        "sales",
+        "outreach"
+      ],
+      "author": {
+        "name": "Anthropic"
+      },
+      "homepage": "https://github.com/anthropics/knowledge-work-plugins",
+      "repository": "https://github.com/anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "product-management",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/knowledge-work-plugins.git",
+        "path": "product-management",
+        "sha": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+      },
+      "description": "Partner. Anthropic's product plugin: feature specs, roadmaps, sprint planning, user research synthesis and stakeholder updates.",
+      "category": "business",
+      "tags": [
+        "specs",
+        "roadmap",
+        "research"
+      ],
+      "author": {
+        "name": "Anthropic"
+      },
+      "homepage": "https://github.com/anthropics/knowledge-work-plugins",
+      "repository": "https://github.com/anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "legal",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/knowledge-work-plugins.git",
+        "path": "legal",
+        "sha": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+      },
+      "description": "Partner. Anthropic's legal plugin: contract review, NDA triage, risk assessment and compliance checks. A first pass, not legal advice.",
+      "category": "business",
+      "tags": [
+        "contracts",
+        "nda",
+        "compliance"
+      ],
+      "author": {
+        "name": "Anthropic"
+      },
+      "homepage": "https://github.com/anthropics/knowledge-work-plugins",
+      "repository": "https://github.com/anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "bayan",
+      "source": "./plugins/data/bayan",
+      "description": "Core. Data analysis in Arabic: profile a CSV, clean a copy with a log, explore by group, compare groups honestly, Arabic charts and findings, every number recomputed by a second agent.",
+      "category": "data",
+      "tags": [
+        "core",
+        "data",
+        "csv",
+        "statistics",
+        "charts"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "data",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/knowledge-work-plugins.git",
+        "path": "data",
+        "sha": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+      },
+      "description": "Partner. Anthropic's data plugin: explore a dataset, write SQL, statistics, charts and dashboards, and check the numbers before you share them.",
+      "category": "data",
+      "tags": [
+        "sql",
+        "analysis",
+        "charts"
+      ],
+      "author": {
+        "name": "Anthropic"
+      },
+      "homepage": "https://github.com/anthropics/knowledge-work-plugins",
+      "repository": "https://github.com/anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "taswiq",
+      "source": "./plugins/marketing/taswiq",
+      "description": "Core. Marketing in Arabic: the buyer in their own words, a position, a campaign with budget split and funnel math, a calendar for the Saudi week, Arabic search words, UTM links and results.",
+      "category": "marketing",
+      "tags": [
+        "core",
+        "marketing",
+        "campaign",
+        "seo",
+        "content-calendar"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "marketing",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/knowledge-work-plugins.git",
+        "path": "marketing",
+        "sha": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+      },
+      "description": "Partner. Anthropic's marketing plugin: campaign plans, content drafts, email sequences, SEO audits, competitor briefs and performance reports.",
+      "category": "marketing",
+      "tags": [
+        "campaigns",
+        "seo",
+        "content"
+      ],
+      "author": {
+        "name": "Anthropic"
+      },
+      "homepage": "https://github.com/anthropics/knowledge-work-plugins",
+      "repository": "https://github.com/anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "injaz",
+      "source": "./plugins/productivity/injaz",
+      "description": "Core. Daily work in Arabic with Gmail and Google Calendar: inbox triage, meeting briefs, time blocks around real meetings, follow-ups and the weekly review. Drafts only, nothing sent without your yes.",
+      "category": "productivity",
+      "tags": [
+        "core",
+        "email",
+        "calendar",
+        "planning",
+        "meetings"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "productivity",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/knowledge-work-plugins.git",
+        "path": "productivity",
+        "sha": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+      },
+      "description": "Partner. Anthropic's productivity plugin: task lists, daily planning and a memory of the context that matters to you.",
+      "category": "productivity",
+      "tags": [
+        "tasks",
+        "planning"
+      ],
+      "author": {
+        "name": "Anthropic"
+      },
+      "homepage": "https://github.com/anthropics/knowledge-work-plugins",
+      "repository": "https://github.com/anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "document-skills",
+      "source": {
+        "source": "github",
+        "repo": "anthropics/skills",
+        "sha": "719bc4d770751e89b8937629f83a2f87bcdef070"
+      },
+      "strict": false,
+      "skills": [
+        "./skills/xlsx",
+        "./skills/docx",
+        "./skills/pptx",
+        "./skills/pdf"
+      ],
+      "description": "Partner. Anthropic's file skills: create, read and edit Word, Excel, PowerPoint and PDF files with formulas, tracked changes, forms and layouts kept.",
+      "category": "productivity",
+      "tags": [
+        "word",
+        "excel",
+        "powerpoint",
+        "pdf"
+      ],
+      "author": {
+        "name": "Anthropic"
+      },
+      "homepage": "https://github.com/anthropics/skills",
+      "repository": "https://github.com/anthropics/skills"
     }
   ]
 }
