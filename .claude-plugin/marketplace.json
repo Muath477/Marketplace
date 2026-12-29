@@ -765,6 +765,26 @@
       "license": "MIT"
     },
     {
+      "name": "humanizer",
+      "source": {
+        "source": "github",
+        "repo": "blader/humanizer",
+        "sha": "897c4c2d4ba6af94e842382c0a1df9fea419e121"
+      },
+      "description": "Partner. Finds the signs of AI-written English text and rewrites them. Pairs with human-voice for Arabic.",
+      "category": "learning",
+      "tags": [
+        "writing",
+        "humanize"
+      ],
+      "author": {
+        "name": "blader"
+      },
+      "homepage": "https://github.com/blader/humanizer",
+      "repository": "https://github.com/blader/humanizer",
+      "license": "MIT"
+    },
+    {
       "name": "recursive-research",
       "source": {
         "source": "git-subdir",
@@ -842,6 +862,27 @@
         "name": "Muath Al-Mutairi"
       },
       "license": "MIT"
+    },
+    {
+      "name": "hyperframes",
+      "source": {
+        "source": "github",
+        "repo": "heygen-com/hyperframes",
+        "sha": "abdb1bdd463b6adc50e216b523f157af82c2b7a3"
+      },
+      "description": "Partner. Turns HTML into video: slideshows, motion graphics and reworked clips, rendered from code.",
+      "category": "content",
+      "tags": [
+        "video",
+        "motion",
+        "html"
+      ],
+      "author": {
+        "name": "HeyGen"
+      },
+      "homepage": "https://github.com/heygen-com/hyperframes",
+      "repository": "https://github.com/heygen-com/hyperframes",
+      "license": "Apache-2.0"
     },
     {
       "name": "code",
@@ -1103,6 +1144,50 @@
       "license": "Apache-2.0"
     },
     {
+      "name": "pm-product-discovery",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/phuryn/pm-skills.git",
+        "path": "pm-product-discovery",
+        "sha": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef"
+      },
+      "description": "Partner. Product discovery: ideas, risky assumptions, experiments, interview scripts and opportunity trees.",
+      "category": "business",
+      "tags": [
+        "product",
+        "discovery",
+        "startup"
+      ],
+      "author": {
+        "name": "Pawel Huryn"
+      },
+      "homepage": "https://github.com/phuryn/pm-skills",
+      "repository": "https://github.com/phuryn/pm-skills",
+      "license": "MIT"
+    },
+    {
+      "name": "pm-go-to-market",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/phuryn/pm-skills.git",
+        "path": "pm-go-to-market",
+        "sha": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef"
+      },
+      "description": "Partner. Go-to-market: launch plans, positioning, pricing and channels for a new product.",
+      "category": "business",
+      "tags": [
+        "launch",
+        "go-to-market",
+        "startup"
+      ],
+      "author": {
+        "name": "Pawel Huryn"
+      },
+      "homepage": "https://github.com/phuryn/pm-skills",
+      "repository": "https://github.com/phuryn/pm-skills",
+      "license": "MIT"
+    },
+    {
       "name": "bayan",
       "source": "./plugins/data/bayan",
       "description": "Core. Data analysis in Arabic: profile a CSV, clean a copy with a log, explore by group, compare groups honestly, Arabic charts and findings, every number recomputed by a second agent.",
@@ -1287,6 +1372,28 @@
       },
       "homepage": "https://github.com/anthropics/skills",
       "repository": "https://github.com/anthropics/skills"
+    },
+    {
+      "name": "obsidian",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/obsidianmd/obsidian-skills.git",
+        "path": "plugins/obsidian",
+        "sha": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5"
+      },
+      "description": "Partner. Teaches Claude Obsidian notes, Bases and JSON Canvas, for a second brain in your own vault.",
+      "category": "productivity",
+      "tags": [
+        "notes",
+        "obsidian",
+        "knowledge"
+      ],
+      "author": {
+        "name": "Obsidian"
+      },
+      "homepage": "https://github.com/obsidianmd/obsidian-skills",
+      "repository": "https://github.com/obsidianmd/obsidian-skills",
+      "license": "MIT"
     },
     {
       "name": "mualim",

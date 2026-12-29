@@ -146,6 +146,7 @@ Partners:
 | `learning-opportunities` | Short science-based exercises to understand code written with AI help | Dr. Cat Hicks | [DrCatHicks/learning-opportunities](https://github.com/DrCatHicks/learning-opportunities) | CC-BY-4.0 |
 | `recursive-research` | Deep research in any field with ranked sources, decisions tested by inversion, and notes saved to disk so a long run survives context compaction | Joseph Huayhualla | [Anjos2/recursive-research](https://github.com/Anjos2/recursive-research) | MIT |
 | `english-exam-coach` | IELTS, TOEFL iBT and Cambridge practice with criteria-based feedback, retests of mistakes and mock tests | Oleksii Dotsenko | [OleksiiDotsenko/english-exam-coach](https://github.com/OleksiiDotsenko/english-exam-coach) | MIT |
+| `humanizer` | Finds the signs of AI-written English text and rewrites them. Pairs with human-voice for Arabic | blader | [blader/humanizer](https://github.com/blader/humanizer) | MIT |
 
 ## Content
 
@@ -156,6 +157,12 @@ Video ads, posters and presentations, Arabic first, each with measured checks be
 | `ad-montage` | A full montage studio for any product, service, place or event: idea, hook, script, build, captions, every size and an independent check | Muath Al-Mutairi | [`plugins/content/ad-montage`](plugins/content/ad-montage) | MIT |
 | `poster` | Arabic and English posters for any topic, for print and social media: idea, words, design, measured checks and motion versions | Muath Al-Mutairi | [`plugins/content/poster`](plugins/content/poster) | MIT |
 | `presentation` | Make a presentation on any topic: storyline, slides, speaker notes, Arabic design, measured checks, PDF and PowerPoint | Muath Al-Mutairi | [`plugins/content/presentation`](plugins/content/presentation) | MIT |
+
+Partners:
+
+| Plugin | What it does | Author | Source | License |
+|---|---|---|---|---|
+| `hyperframes` | Turns HTML into video: slideshows, motion graphics and reworked clips, rendered from code | HeyGen | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
 
 ## Engineering
 
@@ -195,6 +202,8 @@ Partners:
 | `sales` | Account research, call prep, outreach drafts and pipeline reviews | Anthropic | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 |
 | `product-management` | Feature specs, roadmaps, sprint planning and research synthesis | Anthropic | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 |
 | `legal` | Contract review, NDA triage and compliance checks. A first pass, not legal advice | Anthropic | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 |
+| `pm-product-discovery` | Product discovery: ideas, risky assumptions, experiments, interview scripts | Pawel Huryn | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | MIT |
+| `pm-go-to-market` | Launch plans, positioning, pricing and channels for a new product | Pawel Huryn | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | MIT |
 
 ## Data
 
@@ -234,6 +243,7 @@ Partners:
 |---|---|---|---|---|
 | `productivity` | Task lists, daily planning and a memory of the context that matters | Anthropic | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 |
 | `document-skills` | Create, read and edit Word, Excel, PowerPoint and PDF files | Anthropic | [anthropics/skills](https://github.com/anthropics/skills) | see each skill's license |
+| `obsidian` | Obsidian notes, Bases and JSON Canvas for a second brain in your own vault | Obsidian | [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | MIT |
 
 ## Teaching
 
