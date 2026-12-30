@@ -23,6 +23,10 @@ The still poster must work first. Motion stops the eye, it does not rescue a wea
    The first frame must say what the poster is about. All facts must stay still for at least 2 seconds.
 4. Send the video with SendUserFile and one Arabic line.
 
+## Kinetic type
+
+Read `../../../plugins/content/poster/references/motion-2026.md`. Kinetic type is the most used motion look now, because stories and feeds play muted. With `reveal`, the headline arrives first and alone. Arabic headlines arrive word by word with the first word read first, never letter by letter, so joined letters stay joined in every frame. Check the frame sheet for broken words, then run `python3 ../../../plugins/content/poster/scripts/motion_lint.py posters/<slug>` on the page.
+
 ## Length
 
 Six to ten seconds. More than five details need ten, or fewer details. The film has no sound.

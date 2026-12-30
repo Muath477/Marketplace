@@ -29,6 +29,10 @@ If two jobs fit, ask once which one.
 3. `second-opinion` sends the result to the partner plugins that are installed and returns only the findings that survive the ui-ux verifier.
 4. Fixes go back through `/ui-ux:build` or `/ui-ux:polish`, one round for the second-opinion findings.
 
+## Motion
+
+Any job with motion reads `../../../plugins/design/uiux-studio/references/motion-2026.md` and then `$ui-ux-motion-polish`. CSS first (scroll-driven animations, View Transitions, `linear()` springs, `@starting-style`), a library only for what CSS cannot do, one signature moment per page, Arabic moved by word. Run `python3 ../../../plugins/design/uiux-studio/scripts/motion_lint.py <folder>` before the second opinion.
+
 ## Standing rules
 
 - `ui-ux` is the judge. A partner plugin may suggest, never overrule the theme lock or `verdict.py`.
