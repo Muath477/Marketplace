@@ -1,6 +1,6 @@
 import json
 import re
-from pathlib import Path
+import shlex
 
 from plugin_list import local_plugins
 
@@ -34,6 +34,21 @@ def openai_yaml(skill_name, description, servers):
     return "\n".join(lines) + "\n"
 
 
+def command_part(part, plugin_path):
+    if "${CLAUDE_PLUGIN_ROOT}" not in part:
+        return part
+    return '"' + part.replace("${CLAUDE_PLUGIN_ROOT}", f"{REPO_ROOT}/{plugin_path}") + '"'
+
+
+def group_commands(groups, plugin_path):
+    commands = []
+    for group in groups:
+        for hook in group["hooks"]:
+            parts = shlex.split(hook["command"]) + hook.get("args", [])
+            commands.append(" ".join(command_part(part, plugin_path) for part in parts))
+    return commands
+
+
 def plugin_hooks(repo):
     found = []
     for plugin, root in local_plugins(repo):
@@ -42,26 +57,25 @@ def plugin_hooks(repo):
             continue
         plugin_path = root.relative_to(repo).as_posix()
         for event, groups in json.loads(config.read_text(encoding="utf-8"))["hooks"].items():
-            for group in groups:
-                for hook in group["hooks"]:
-                    script = hook["args"][0].replace("${CLAUDE_PLUGIN_ROOT}", plugin_path)
-                    found.append((plugin, event, f'"{REPO_ROOT}/{script}"'))
+            found += [(plugin, event, command) for command in group_commands(groups, plugin_path)]
     return found
 
 
 def codex_hooks(repo):
     events = {}
-    for plugin, event, script in plugin_hooks(repo):
-        hook = {"type": "command", "command": f"node {script}", "statusMessage": f"Loading {plugin}"}
+    for plugin, event, command in plugin_hooks(repo):
+        hook = {"type": "command", "command": command, "statusMessage": f"Loading {plugin}"}
         events.setdefault(event, []).append({"hooks": [hook]})
     return {"hooks": events}
 
 
 def gemini_settings(repo):
     events = {}
-    for plugin, event, script in plugin_hooks(repo):
+    for plugin, event, command in plugin_hooks(repo):
+        if event not in GEMINI_EVENTS:
+            continue
         wrapper = f'"{REPO_ROOT}/scripts/gemini_hook.mjs"'
-        hook = {"type": "command", "name": plugin, "timeout": 10000, "command": f"node {wrapper} {script}"}
+        hook = {"type": "command", "name": plugin, "timeout": 10000, "command": f"node {wrapper} {command}"}
         events.setdefault(GEMINI_EVENTS[event], []).append({"hooks": [hook]})
     return {"hooks": events}
 

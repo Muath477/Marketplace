@@ -7,7 +7,7 @@
             "type": "command",
             "name": "human-voice",
             "timeout": 10000,
-            "command": "node \"$(git rev-parse --show-toplevel)/scripts/gemini_hook.mjs\" \"$(git rev-parse --show-toplevel)/plugins/learning/human-voice/scripts/voice_hook.mjs\""
+            "command": "node \"$(git rev-parse --show-toplevel)/scripts/gemini_hook.mjs\" node \"$(git rev-parse --show-toplevel)/plugins/learning/human-voice/scripts/voice_hook.mjs\""
           }
         ]
       }
@@ -19,7 +19,7 @@
             "type": "command",
             "name": "prompt-engineering",
             "timeout": 10000,
-            "command": "node \"$(git rev-parse --show-toplevel)/scripts/gemini_hook.mjs\" \"$(git rev-parse --show-toplevel)/plugins/engineering/prompt-engineering/scripts/beginner_voice_hook.mjs\""
+            "command": "node \"$(git rev-parse --show-toplevel)/scripts/gemini_hook.mjs\" node \"$(git rev-parse --show-toplevel)/plugins/engineering/prompt-engineering/scripts/beginner_voice_hook.mjs\""
           }
         ]
       }

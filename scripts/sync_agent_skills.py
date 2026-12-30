@@ -14,6 +14,14 @@ REPO = Path(__file__).resolve().parent.parent
 TARGET = REPO / ".agents" / "skills"
 
 
+HOOK_FILES = [".codex/hooks.json", ".gemini/settings.json"]
+
+
+def file_changed(fresh_root, name):
+    current = REPO / name
+    return not current.exists() or not filecmp.cmp(fresh_root / name, current, shallow=False)
+
+
 def same_tree(first, second):
     compare = filecmp.dircmp(first, second)
     if compare.left_only or compare.right_only or compare.diff_files or compare.funny_files:
@@ -33,8 +41,7 @@ def check(entry_only):
         fresh = Path(folder) / "skills"
         build_skills(REPO, fresh, entry_only)
         write_platform_files(REPO, Path(folder))
-        files = [".codex/hooks.json", ".gemini/settings.json"]
-        stale = any(not (REPO / name).exists() or not filecmp.cmp(Path(folder) / name, REPO / name, shallow=False) for name in files)
+        stale = any(file_changed(Path(folder), name) for name in HOOK_FILES)
         if stale or not TARGET.exists() or not same_tree(fresh, TARGET):
             sys.exit(".agents/skills or the hook files are out of date. Run: python3 scripts/sync_agent_skills.py")
     print(".agents/skills is up to date")

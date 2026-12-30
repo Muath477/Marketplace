@@ -21,7 +21,7 @@ Two plugins ship hooks: human-voice loads your writing style when a session star
 | Codex | `.codex/hooks.json` | SessionStart, UserPromptSubmit |
 | Gemini CLI | `.gemini/settings.json` | SessionStart, BeforeAgent |
 
-Gemini CLI reads hook output only as JSON, so `scripts/gemini_hook.mjs` runs the same hook script and wraps its text as `additionalContext`. Codex asks you to trust new hooks the first time; run `/hooks` to review them.
+Gemini CLI reads hook output only as JSON, so `scripts/gemini_hook.mjs` runs the same hook script and wraps its text as `additionalContext`. Codex asks you to trust new hooks the first time; run `/hooks` to review them. These hook files are project files: the hooks run when Codex or Gemini CLI is started inside this cloned repo, and `--install` copies skills only, not hooks.
 
 ## Use it
 
@@ -62,4 +62,4 @@ The `agent-skills` GitHub Action runs `--check` on every pull request and fails 
 
 ## بالعربي
 
-نفس الإضافات الحين تشتغل في Claude Code وCodex وGemini CLI. Claude يقرأ الإضافات زي ما هي، وCodex وGemini يقرون مجلد `.agents/skills/` اللي يولّده السكربت من نفس الملفات. والهوكس تشتغل في الثلاثة: Claude من ملف الإضافة، وCodex من `.codex/hooks.json`، وGemini من `.gemini/settings.json`. كل ما عدّلت مهارة أو هوك، شغّل `python3 scripts/sync_agent_skills.py`، والفحص التلقائي في GitHub ينبهك إذا نسيت.
+نفس الإضافات الحين تشتغل في Claude Code وCodex وGemini CLI. Claude يقرأ الإضافات زي ما هي، وCodex وGemini يقرون مجلد `.agents/skills/` اللي يولّده السكربت من نفس الملفات. والهوكس تشتغل في الثلاثة: Claude من ملف الإضافة، وCodex من `.codex/hooks.json`، وGemini من `.gemini/settings.json`. هوكس Codex وGemini تشتغل لما تفتحهم داخل مجلد الماركت بليس نفسه، والأمر `--install` ينسخ المهارات بس بدون الهوكس. كل ما عدّلت مهارة أو هوك، شغّل `python3 scripts/sync_agent_skills.py`، والفحص التلقائي في GitHub ينبهك إذا نسيت.

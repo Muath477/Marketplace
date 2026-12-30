@@ -2,8 +2,6 @@ import json
 import os
 import re
 import shutil
-from pathlib import Path
-
 from platform_files import openai_yaml, plugin_servers
 from plugin_list import local_plugins
 
