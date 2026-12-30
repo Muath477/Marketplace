@@ -1,6 +1,6 @@
 ---
 name: pixel-portrait
-description: "Start here for avatars: thinks with him through questions, turns a photo or description into a crisp animated pixel avatar, or gives an existing pixel or illustrated avatar a new backdrop from his own world, tests it at 20 px and has a blind panel judge it. Use for: غير خلفية الأفاتار, صورة بكسل, حول صورتي بكسل, أفاتار بكسل, بكسل آرت, pixel portrait, pixel avatar, 8-bit me."
+description: "Start here for avatars: thinks with him through questions, turns a photo or description into a crisp animated pixel avatar or a drawn illustrated avatar, or gives an existing pixel or illustrated avatar a new backdrop from his own world, tests it at 20 px and has a blind panel judge it. Use for: غير خلفية الأفاتار, ارسمني, أفاتار مرسوم, صورة بكسل, حول صورتي بكسل, أفاتار بكسل, بكسل آرت, pixel portrait, pixel avatar, 8-bit me."
 ---
 
 # Pixel portrait studio
@@ -10,7 +10,7 @@ Turns a photo or a written description into a pixel portrait that reads clearly 
 ## The path
 
 1. `think-together`: questions with a recommended answer each, until `avatar-brief.md` is complete (workflow `pixel-portrait:avatar-discovery`).
-2. `create` or `photo` for a new pixel avatar; `backdrop` for a new background on an existing avatar.
+2. `create` or `photo` for a new pixel avatar; `illustrated` for a drawn avatar from his photo through his Canva account; `backdrop` for a new background on an existing avatar.
 3. `backdrop-lab` when he wants a backdrop idea nobody else has (workflow `pixel-portrait:backdrop-lab`).
 4. `palette` for comfortable colors, matched to his site when he has one.
 5. `small-size`: the 20 px circle test on GitHub light and dark.
@@ -41,6 +41,7 @@ If he says "you choose", take `clean`, dusk, face framing, and animate.
 | Sizes and cards | `export` | none |
 | Check a pixel image | `check` | none |
 | Questions first | `think-together` | `pixel-portrait:avatar-discovery` |
+| Drawn (illustrated) avatar from a photo | `illustrated` | none |
 | New backdrop for any avatar | `backdrop` | none |
 | Original backdrop ideas | `backdrop-lab` | `pixel-portrait:backdrop-lab` |
 | Comfortable colors | `palette` | none |
@@ -63,6 +64,6 @@ Nothing reaches him until `audit_pixel_image` says PASS on `avatar_512.png`: who
 
 ## Rules
 
-- A real person's photo stays on his machine; never upload it anywhere.
+- A real person's photo stays on his machine. The one exception is `illustrated`: after his clear yes, his photo goes to his own Canva account, and nowhere else.
 - Never draw a known character, mascot or brand figure.
 - Write outputs to a new folder he names, or `pixel-out/` next to the photo.

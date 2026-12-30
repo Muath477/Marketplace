@@ -1,6 +1,6 @@
 ---
 name: pixel-portrait
-description: "Start here for avatars: thinks with him through questions, turns a photo or description into a crisp animated pixel avatar, or gives an existing pixel or illustrated avatar a new backdrop from his own world, tests it at 20 px and has a blind panel judge it. Use for: غير خلفية الأفاتار, صورة بكسل, حول صورتي بكسل, أفاتار بكسل, بكسل آرت, pixel portrait, pixel avatar, 8-bit me."
+description: "Start here for avatars: thinks with him through questions, turns a photo or description into a crisp animated pixel avatar or a drawn illustrated avatar, or gives an existing pixel or illustrated avatar a new backdrop from his own world, tests it at 20 px and has a blind panel judge it. Use for: غير خلفية الأفاتار, ارسمني, أفاتار مرسوم, صورة بكسل, حول صورتي بكسل, أفاتار بكسل, بكسل آرت, pixel portrait, pixel avatar, 8-bit me."
 ---
 
 > Paths that start with `../../../plugins/design/pixel-portrait` are relative to the folder of this SKILL.md. Turn them into absolute paths before you run a command. If that folder is missing, this skill was installed without the Muath Al-Mutairi marketplace: ask the user to clone https://github.com/Muath477/Marketplace and run `python3 scripts/sync_agent_skills.py --install ~/.agents/skills`.
@@ -12,7 +12,7 @@ Turns a photo or a written description into a pixel portrait that reads clearly 
 ## The path
 
 1. `think-together`: questions with a recommended answer each, until `avatar-brief.md` is complete (workflow `../../../plugins/design/pixel-portrait/workflows/avatar-discovery.js`).
-2. `create` or `photo` for a new pixel avatar; `backdrop` for a new background on an existing avatar.
+2. `create` or `photo` for a new pixel avatar; `illustrated` for a drawn avatar from his photo through his Canva account; `backdrop` for a new background on an existing avatar.
 3. `backdrop-lab` when he wants a backdrop idea nobody else has (workflow `../../../plugins/design/pixel-portrait/skills/backdrop-lab/SKILL.md`).
 4. `palette` for comfortable colors, matched to his site when he has one.
 5. `small-size`: the 20 px circle test on GitHub light and dark.
@@ -43,6 +43,7 @@ If he says "you choose", take `clean`, dusk, face framing, and animate.
 | Sizes and cards | `export` | none |
 | Check a pixel image | `check` | none |
 | Questions first | `think-together` | `../../../plugins/design/pixel-portrait/workflows/avatar-discovery.js` |
+| Drawn (illustrated) avatar from a photo | `illustrated` | none |
 | New backdrop for any avatar | `backdrop` | none |
 | Original backdrop ideas | `backdrop-lab` | `../../../plugins/design/pixel-portrait/skills/backdrop-lab/SKILL.md` |
 | Comfortable colors | `palette` | none |
@@ -65,7 +66,7 @@ Nothing reaches him until `audit_pixel_image` says PASS on `avatar_512.png`: who
 
 ## Rules
 
-- A real person's photo stays on his machine; never upload it anywhere.
+- A real person's photo stays on his machine. The one exception is `illustrated`: after his clear yes, his photo goes to his own Canva account, and nowhere else.
 - Never draw a known character, mascot or brand figure.
 - Write outputs to a new folder he names, or `pixel-out/` next to the photo.
 
@@ -80,6 +81,7 @@ Read the file of the one that fits the request, then follow it.
 - `check`: `../../../plugins/design/pixel-portrait/skills/check/SKILL.md`
 - `create`: `../../../plugins/design/pixel-portrait/skills/create/SKILL.md`
 - `export`: `../../../plugins/design/pixel-portrait/skills/export/SKILL.md`
+- `illustrated`: `../../../plugins/design/pixel-portrait/skills/illustrated/SKILL.md`
 - `palette`: `../../../plugins/design/pixel-portrait/skills/palette/SKILL.md`
 - `photo`: `../../../plugins/design/pixel-portrait/skills/photo/SKILL.md`
 - `small-size`: `../../../plugins/design/pixel-portrait/skills/small-size/SKILL.md`
