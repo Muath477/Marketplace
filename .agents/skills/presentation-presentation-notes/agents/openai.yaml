@@ -1,0 +1,10 @@
+interface:
+  display_name: "Presentation Presentation Notes"
+  short_description: "Writes what to say on each slide."
+  default_prompt: "Use $presentation-presentation-notes for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "deck-tools"
+      description: "deck-tools tools from the plugin"
+      transport: "stdio"

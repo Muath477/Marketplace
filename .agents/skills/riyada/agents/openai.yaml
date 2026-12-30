@@ -1,0 +1,10 @@
+interface:
+  display_name: "Riyada"
+  short_description: "Start here for a startup or a small business:"
+  default_prompt: "Use $riyada for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "riyada-tools"
+      description: "riyada-tools tools from the plugin"
+      transport: "stdio"

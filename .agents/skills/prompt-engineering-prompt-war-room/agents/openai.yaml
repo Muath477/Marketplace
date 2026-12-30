@@ -1,0 +1,10 @@
+interface:
+  display_name: "Prompt Engineering Prompt War Room"
+  short_description: "Three writers compete on one prompt and a judge picks."
+  default_prompt: "Use $prompt-engineering-prompt-war-room for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "prompt-engineering-tools"
+      description: "prompt-engineering-tools tools from the plugin"
+      transport: "stdio"

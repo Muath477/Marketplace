@@ -1,0 +1,14 @@
+interface:
+  display_name: "Wazifa Pivot Room"
+  short_description: "A team debates whether to stay, narrow or change direction."
+  default_prompt: "Use $wazifa-pivot-room for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "id-tools"
+      description: "id-tools tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "human-voice-tools"
+      description: "human-voice-tools tools from the plugin"
+      transport: "stdio"

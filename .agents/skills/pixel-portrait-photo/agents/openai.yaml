@@ -1,0 +1,10 @@
+interface:
+  display_name: "Pixel Portrait Photo"
+  short_description: "One quick photo-to-pixel render with a style preset, then the..."
+  default_prompt: "Use $pixel-portrait-photo for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "pixel-studio"
+      description: "pixel-studio tools from the plugin"
+      transport: "stdio"

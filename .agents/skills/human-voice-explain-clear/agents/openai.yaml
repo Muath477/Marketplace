@@ -1,0 +1,10 @@
+interface:
+  display_name: "Human Voice Explain Clear"
+  short_description: "Explains a concept, code or a bug clearly from the first line."
+  default_prompt: "Use $human-voice-explain-clear for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "human-voice-tools"
+      description: "human-voice-tools tools from the plugin"
+      transport: "stdio"

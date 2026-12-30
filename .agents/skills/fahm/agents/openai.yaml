@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fahm"
+  short_description: "Start here to understand anything:"
+  default_prompt: "Use $fahm for this task."

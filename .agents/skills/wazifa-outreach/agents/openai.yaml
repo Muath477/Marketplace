@@ -1,0 +1,14 @@
+interface:
+  display_name: "Wazifa Outreach"
+  short_description: "Writes short messages to recruiters and people who can refer..."
+  default_prompt: "Use $wazifa-outreach for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "id-tools"
+      description: "id-tools tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "human-voice-tools"
+      description: "human-voice-tools tools from the plugin"
+      transport: "stdio"

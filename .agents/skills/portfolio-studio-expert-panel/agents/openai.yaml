@@ -1,0 +1,18 @@
+interface:
+  display_name: "Portfolio Studio Expert Panel"
+  short_description: "Six blind reviewers on the built site at once:"
+  default_prompt: "Use $portfolio-studio-expert-panel for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "portfolio-engine"
+      description: "portfolio-engine tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "github"
+      description: "github tools from the plugin"
+      transport: "streamable_http"
+    - type: "mcp"
+      value: "playwright"
+      description: "playwright tools from the plugin"
+      transport: "stdio"

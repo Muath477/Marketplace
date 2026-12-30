@@ -1,0 +1,18 @@
+interface:
+  display_name: "Poster Poster Market Intel"
+  short_description: "Counts what real posters in this topic look like now."
+  default_prompt: "Use $poster-poster-market-intel for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "poster-tools"
+      description: "poster-tools tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "google-search"
+      description: "google-search tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "poster-studio"
+      description: "poster-studio tools from the plugin"
+      transport: "stdio"

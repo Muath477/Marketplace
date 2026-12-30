@@ -1,0 +1,14 @@
+interface:
+  display_name: "Wazifa Job Titles"
+  short_description: "Finds the job titles that fit your CV and the words to search..."
+  default_prompt: "Use $wazifa-job-titles for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "id-tools"
+      description: "id-tools tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "human-voice-tools"
+      description: "human-voice-tools tools from the plugin"
+      transport: "stdio"

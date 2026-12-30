@@ -1,0 +1,10 @@
+interface:
+  display_name: "Project Mentor"
+  short_description: "Asks you about your project one question at a time, like an e..."
+  default_prompt: "Use $project-mentor for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "project-mentor-tools"
+      description: "project-mentor-tools tools from the plugin"
+      transport: "stdio"

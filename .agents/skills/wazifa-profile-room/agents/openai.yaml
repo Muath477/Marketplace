@@ -1,0 +1,14 @@
+interface:
+  display_name: "Wazifa Profile Room"
+  short_description: "A team checks that CV, LinkedIn and GitHub tell one story."
+  default_prompt: "Use $wazifa-profile-room for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "id-tools"
+      description: "id-tools tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "human-voice-tools"
+      description: "human-voice-tools tools from the plugin"
+      transport: "stdio"

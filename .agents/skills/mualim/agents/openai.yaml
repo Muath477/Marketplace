@@ -1,0 +1,10 @@
+interface:
+  display_name: "Mualim"
+  short_description: "Start here for teaching:"
+  default_prompt: "Use $mualim for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "mualim-tools"
+      description: "mualim-tools tools from the plugin"
+      transport: "stdio"

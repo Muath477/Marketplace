@@ -1,0 +1,4 @@
+interface:
+  display_name: "Uiux Studio Expert Brief"
+  short_description: "Writes the one-page design brief from a project idea, asking..."
+  default_prompt: "Use $uiux-studio-expert-brief for this task."

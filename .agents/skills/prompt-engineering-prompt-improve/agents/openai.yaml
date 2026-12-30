@@ -1,0 +1,10 @@
+interface:
+  display_name: "Prompt Engineering Prompt Improve"
+  short_description: "Makes an existing prompt clearer and shorter with the same in..."
+  default_prompt: "Use $prompt-engineering-prompt-improve for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "prompt-engineering-tools"
+      description: "prompt-engineering-tools tools from the plugin"
+      transport: "stdio"

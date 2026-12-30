@@ -1,0 +1,10 @@
+interface:
+  display_name: "Qudurat Explain Mistake"
+  short_description: "Explains why an answer was wrong, the idea behind it and the..."
+  default_prompt: "Use $qudurat-explain-mistake for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "qudurat-tools"
+      description: "qudurat-tools tools from the plugin"
+      transport: "stdio"

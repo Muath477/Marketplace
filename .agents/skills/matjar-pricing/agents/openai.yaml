@@ -1,0 +1,10 @@
+interface:
+  display_name: "Matjar Pricing"
+  short_description: "Checks whether a price makes money after cost, shipping, fees..."
+  default_prompt: "Use $matjar-pricing for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "matjar-tools"
+      description: "matjar-tools tools from the plugin"
+      transport: "stdio"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Muath Toolkit Drawing Set Sheets"
+  short_description: "Presents a topic as a detailed technical drawing set."
+  default_prompt: "Use $muath-toolkit-drawing-set-sheets for this task."

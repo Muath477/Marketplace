@@ -1,0 +1,14 @@
+interface:
+  display_name: "Wazifa Doctor"
+  short_description: "Checks that the plugin has what it needs and says what to ins..."
+  default_prompt: "Use $wazifa-doctor for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "id-tools"
+      description: "id-tools tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "human-voice-tools"
+      description: "human-voice-tools tools from the plugin"
+      transport: "stdio"

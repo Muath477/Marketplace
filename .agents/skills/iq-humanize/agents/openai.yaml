@@ -1,0 +1,4 @@
+interface:
+  display_name: "Iq Humanize"
+  short_description: "Rewrites Arabic text so it reads as written by a person, not..."
+  default_prompt: "Use $iq-humanize for this task."

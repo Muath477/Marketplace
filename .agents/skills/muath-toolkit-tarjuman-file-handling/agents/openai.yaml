@@ -1,0 +1,4 @@
+interface:
+  display_name: "Muath Toolkit Tarjuman File Handling"
+  short_description: "Translates Word, PowerPoint, Excel or PDF files and keeps the..."
+  default_prompt: "Use $muath-toolkit-tarjuman-file-handling for this task."

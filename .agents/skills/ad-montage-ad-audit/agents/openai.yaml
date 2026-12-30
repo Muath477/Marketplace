@@ -1,0 +1,18 @@
+interface:
+  display_name: "Ad Montage Ad Audit"
+  short_description: "Independent final check of a finished ad by someone who did n..."
+  default_prompt: "Use $ad-montage-ad-audit for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "ad-montage-tools"
+      description: "ad-montage-tools tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "google-search"
+      description: "google-search tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "montage-studio"
+      description: "montage-studio tools from the plugin"
+      transport: "stdio"

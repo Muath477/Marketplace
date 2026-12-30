@@ -1,0 +1,4 @@
+interface:
+  display_name: "Iq Research"
+  short_description: "Searches the web in depth on one topic and writes verified no..."
+  default_prompt: "Use $iq-research for this task."

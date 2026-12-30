@@ -1,0 +1,14 @@
+interface:
+  display_name: "Wazifa Id"
+  short_description: "Start here with an idea or a project decision:"
+  default_prompt: "Use $wazifa-id for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "id-tools"
+      description: "id-tools tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "human-voice-tools"
+      description: "human-voice-tools tools from the plugin"
+      transport: "stdio"

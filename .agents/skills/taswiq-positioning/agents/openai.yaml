@@ -1,0 +1,10 @@
+interface:
+  display_name: "Taswiq Positioning"
+  short_description: "Writes the one-line position and its proof from the buyer's w..."
+  default_prompt: "Use $taswiq-positioning for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "taswiq-tools"
+      description: "taswiq-tools tools from the plugin"
+      transport: "stdio"

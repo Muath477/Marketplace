@@ -1,0 +1,18 @@
+interface:
+  display_name: "Ad Montage Montage Script"
+  short_description: "Crew step:"
+  default_prompt: "Use $ad-montage-montage-script for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "ad-montage-tools"
+      description: "ad-montage-tools tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "google-search"
+      description: "google-search tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "montage-studio"
+      description: "montage-studio tools from the plugin"
+      transport: "stdio"
