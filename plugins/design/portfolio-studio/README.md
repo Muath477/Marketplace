@@ -97,3 +97,7 @@ python3 scripts/palette_check.py --hue 25 --harmony spread --mode dark
 python3 scripts/cliche_check.py --site dist
 python3 scripts/glance_check.py screenshot.png
 ```
+
+## 3.1.0: motion
+
+كل شغل فيه حركة يقرأ `references/motion-2026.md`: أجدد اللي يشتغل اليوم (حركة مع السكرول بـ CSS في كل المتصفحات، View Transitions، نوابض `linear()`، GSAP صار مجاني، Rive للرسومات اللي تتفاعل، والنص المتحرك للفيديو). الأداة `scripts/motion_lint.py` تفحص الأخطاء الشائعة، والنص العربي يتحرك بالكلمة مو بالحرف.

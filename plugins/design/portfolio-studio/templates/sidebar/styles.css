@@ -55,8 +55,9 @@ h1, h2, h3, h4, p { margin: 0; }
 
 .jump ul { list-style: none; margin: 4rem 0 0; padding: 0; display: grid; gap: .9rem; }
 .jump a { display: inline-flex; align-items: center; gap: 1rem; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-.jump .line { display: inline-block; width: 2rem; height: 1px; background: var(--muted); transition: width .2s ease, background .2s ease; }
-.jump a:hover .line, .jump a.active .line { width: 4rem; background: var(--ink); }
+.jump .line { display: inline-block; width: 4rem; height: 1px; background: var(--muted); transform: scaleX(.5); transform-origin: left; transition: transform .2s ease, background .2s ease; }
+[dir="rtl"] .jump .line { transform-origin: right; }
+.jump a:hover .line, .jump a.active .line { transform: scaleX(1); background: var(--ink); }
 .jump a:hover, .jump a.active { color: var(--ink); }
 
 .social { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; font-size: .9rem; }

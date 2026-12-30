@@ -84,7 +84,7 @@ body.present .slide{display:none;position:absolute;left:50%;top:50%;margin-left:
 body.present .slide.active{display:flex}
 .hud{display:none}
 body.present .hud{display:block}
-.hud__bar{position:fixed;left:0;bottom:0;height:5px;background:var(--accent);width:0;z-index:5;transition:width .2s}
+.hud__bar{position:fixed;left:0;bottom:0;height:5px;background:var(--accent);width:100%;transform:scaleX(0);transform-origin:left;z-index:5;transition:transform .2s}
 .hud__count{position:fixed;left:16px;bottom:14px;color:#fff;font:600 14px/1 sans-serif;opacity:.6;z-index:5;direction:ltr}
 .hud__notes{position:fixed;inset-inline:0;bottom:0;max-height:34vh;overflow:auto;background:rgba(0,0,0,.88);color:#fff;font-size:20px;line-height:1.6;padding:18px 32px;z-index:6;display:none}
 body.show-notes .hud__notes{display:block}
