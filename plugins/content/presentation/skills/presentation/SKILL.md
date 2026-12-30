@@ -43,6 +43,7 @@ Run the stages in order. For each stage: `deck_flow.py start decks/<slug> <stage
 | An existing deck checked | `presentation:presentation-check` |
 | A second opinion on a deck | `presentation:presentation-review` |
 | Only the speaker notes | `presentation:presentation-notes` |
+| Builds, slide transitions or kinetic headlines | `presentation:presentation-motion` |
 | Only Arabic wording or typography | `presentation:presentation-arabic` |
 | A change after the deck is finished | `deck_flow.py reopen decks/<slug> <stage> "<reason>"` from the earliest stage the change touches: facts go to brief, order goes to storyline, words go to content, look goes to design |
 

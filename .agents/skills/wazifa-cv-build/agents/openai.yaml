@@ -1,0 +1,14 @@
+interface:
+  display_name: "Wazifa Cv Build"
+  short_description: "Improves a CV and builds it as PDF and Word files that applic..."
+  default_prompt: "Use $wazifa-cv-build for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "id-tools"
+      description: "id-tools tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "human-voice-tools"
+      description: "human-voice-tools tools from the plugin"
+      transport: "stdio"

@@ -1,0 +1,10 @@
+interface:
+  display_name: "Study Brief Study Exam Drill"
+  short_description: "Three to five likely exam questions with short solutions."
+  default_prompt: "Use $study-brief-study-exam-drill for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "study-brief-tools"
+      description: "study-brief-tools tools from the plugin"
+      transport: "stdio"

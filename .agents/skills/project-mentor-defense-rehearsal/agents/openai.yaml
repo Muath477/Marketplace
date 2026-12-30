@@ -1,0 +1,10 @@
+interface:
+  display_name: "Project Mentor Defense Rehearsal"
+  short_description: "A six-round mock project defense with a score."
+  default_prompt: "Use $project-mentor-defense-rehearsal for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "project-mentor-tools"
+      description: "project-mentor-tools tools from the plugin"
+      transport: "stdio"

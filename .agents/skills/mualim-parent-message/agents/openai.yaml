@@ -1,0 +1,10 @@
+interface:
+  display_name: "Mualim Parent Message"
+  short_description: "A short, warm message to a parent about progress, a concern o..."
+  default_prompt: "Use $mualim-parent-message for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "mualim-tools"
+      description: "mualim-tools tools from the plugin"
+      transport: "stdio"

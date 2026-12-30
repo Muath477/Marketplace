@@ -1,0 +1,14 @@
+interface:
+  display_name: "Wazifa Cross Check"
+  short_description: "Sends a finished CV to the partner reviewers that are install..."
+  default_prompt: "Use $wazifa-cross-check for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "id-tools"
+      description: "id-tools tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "human-voice-tools"
+      description: "human-voice-tools tools from the plugin"
+      transport: "stdio"

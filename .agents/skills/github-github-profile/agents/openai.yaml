@@ -1,0 +1,10 @@
+interface:
+  display_name: "Github Github Profile"
+  short_description: "Builds and audits your GitHub profile:"
+  default_prompt: "Use $github-github-profile for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "github-tools"
+      description: "github-tools tools from the plugin"
+      transport: "stdio"

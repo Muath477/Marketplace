@@ -56,6 +56,7 @@ The plugin serves any product, service, place or event. Never carry one project'
 |---|---|---|
 | `ad-montage:montage-script` | research, script | hook options, proof, script |
 | `ad-montage:montage-storyboard` | scene_plan | second-by-second scene plan |
+| `ad-montage:montage-motion` | scene_plan | mute test, one motion signature, motion sheet per shot |
 | `ad-montage:montage-assets` | assets | asset manifest with rights |
 | `ad-montage:montage-sound` | assets, compose | voice, music, final mix |
 | `ad-montage:montage-edit` | edit | the paced cut |

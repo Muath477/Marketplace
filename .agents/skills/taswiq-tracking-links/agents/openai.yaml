@@ -1,0 +1,10 @@
+interface:
+  display_name: "Taswiq Tracking Links"
+  short_description: "Makes UTM links for every post, ad and QR so results are read..."
+  default_prompt: "Use $taswiq-tracking-links for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "taswiq-tools"
+      description: "taswiq-tools tools from the plugin"
+      transport: "stdio"

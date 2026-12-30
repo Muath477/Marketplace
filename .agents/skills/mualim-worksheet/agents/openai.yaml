@@ -1,0 +1,10 @@
+interface:
+  display_name: "Mualim Worksheet"
+  short_description: "A worksheet on one goal at three levels:"
+  default_prompt: "Use $mualim-worksheet for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "mualim-tools"
+      description: "mualim-tools tools from the plugin"
+      transport: "stdio"

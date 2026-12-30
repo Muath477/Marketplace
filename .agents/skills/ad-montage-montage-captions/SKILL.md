@@ -10,6 +10,7 @@ Crew role: captions and finish. Inputs: the edit, the final mix from the sound r
 ## Steps
 
 1. Read `../../../plugins/content/ad-montage/skills/ad-production/references/arabic-video.md` and `platform-specs.md`. Follow them for fonts, joining, direction, numerals and safe zones.
+1b. Follow the motion sheet from `montage-motion` for how on-screen words enter, hold and leave.
 2. Captions: take the words from the final audio, not from the script file, so they match what is said. Maximum two lines, short phrases, timed to the voice. Arabic reads right to left, punctuation is not reversed, numerals are consistent with the on-screen text, and the font must support Arabic shaping with no clipped dots.
 3. Typography: one font family from the brief, two weights at most, high contrast against the footage, a plate or shadow only when the background needs it.
 4. Place captions, logo and CTA inside the placement's safe zone. Keep the lower area that the platform's interface covers free.

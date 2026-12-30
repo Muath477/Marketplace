@@ -1,0 +1,10 @@
+interface:
+  display_name: "Pixel Portrait Check"
+  short_description: "Checks any pixel-art PNG for blur, uneven scaling, half-trans..."
+  default_prompt: "Use $pixel-portrait-check for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "pixel-studio"
+      description: "pixel-studio tools from the plugin"
+      transport: "stdio"

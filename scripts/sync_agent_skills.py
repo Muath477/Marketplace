@@ -6,10 +6,20 @@ import sys
 import tempfile
 from pathlib import Path
 
-from agent_skills import build_skills, local_plugins
+from agent_skills import build_skills
+from platform_files import write_platform_files
+from plugin_list import local_plugins
 
 REPO = Path(__file__).resolve().parent.parent
 TARGET = REPO / ".agents" / "skills"
+
+
+HOOK_FILES = [".codex/hooks.json", ".gemini/settings.json"]
+
+
+def file_changed(fresh_root, name):
+    current = REPO / name
+    return not current.exists() or not filecmp.cmp(fresh_root / name, current, shallow=False)
 
 
 def same_tree(first, second):
@@ -22,15 +32,18 @@ def same_tree(first, second):
 def sync(entry_only):
     shutil.rmtree(TARGET, ignore_errors=True)
     made = build_skills(REPO, TARGET, entry_only)
-    print(f"{len(made)} skills written to .agents/skills")
+    write_platform_files(REPO, REPO)
+    print(f"{len(made)} skills written to .agents/skills, hooks written to .codex and .gemini")
 
 
 def check(entry_only):
     with tempfile.TemporaryDirectory(dir=REPO) as folder:
         fresh = Path(folder) / "skills"
         build_skills(REPO, fresh, entry_only)
-        if not TARGET.exists() or not same_tree(fresh, TARGET):
-            sys.exit(".agents/skills is out of date. Run: python3 scripts/sync_agent_skills.py")
+        write_platform_files(REPO, Path(folder))
+        stale = any(file_changed(Path(folder), name) for name in HOOK_FILES)
+        if stale or not TARGET.exists() or not same_tree(fresh, TARGET):
+            sys.exit(".agents/skills or the hook files are out of date. Run: python3 scripts/sync_agent_skills.py")
     print(".agents/skills is up to date")
 
 

@@ -67,7 +67,13 @@ No bounce or elastic easing in product UI; no `ease-in` on things that appear (i
 
 - Check in the browser's performance panel that the animation stays at 60 fps on a mid-range phone profile.
 
-## 5. Review format
+## 5. What ships in 2026
+
+Read `${CLAUDE_PLUGIN_ROOT}/references/motion-2026.md` before choosing a tool. In short: scroll reveals in pure CSS (`animation-timeline: view()`, Baseline in every current browser since October 2026); moves between states with View Transitions; springs with CSS `linear()` where a spring helps (a drag release, a sheet snapping into place); `@starting-style` for elements that appear; GSAP or Motion only when CSS cannot do the job. Arabic text moves by word or line, never by letter.
+
+Before handing over, run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/motion_lint.py <folder>`; it must say `pass`.
+
+## 6. Review format
 
 Always a table, one row per issue:
 

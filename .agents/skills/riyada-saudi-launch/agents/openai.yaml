@@ -1,0 +1,10 @@
+interface:
+  display_name: "Riyada Saudi Launch"
+  short_description: "Lists what to verify on official Saudi sites before launching:"
+  default_prompt: "Use $riyada-saudi-launch for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "riyada-tools"
+      description: "riyada-tools tools from the plugin"
+      transport: "stdio"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Iq"
+  short_description: "Start here to study any topic:"
+  default_prompt: "Use $iq for this task."

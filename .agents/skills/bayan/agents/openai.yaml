@@ -1,0 +1,10 @@
+interface:
+  display_name: "Bayan"
+  short_description: "Start here for data:"
+  default_prompt: "Use $bayan for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "bayan-tools"
+      description: "bayan-tools tools from the plugin"
+      transport: "stdio"

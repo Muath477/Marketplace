@@ -1,0 +1,10 @@
+interface:
+  display_name: "Lugha"
+  short_description: "Start here to learn English as an Arabic speaker, from the le..."
+  default_prompt: "Use $lugha for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "lugha-tools"
+      description: "lugha-tools tools from the plugin"
+      transport: "stdio"

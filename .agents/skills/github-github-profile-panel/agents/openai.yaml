@@ -1,0 +1,10 @@
+interface:
+  display_name: "Github Github Profile Panel"
+  short_description: "A team reviews a GitHub profile the way a visitor sees it."
+  default_prompt: "Use $github-github-profile-panel for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "github-tools"
+      description: "github-tools tools from the plugin"
+      transport: "stdio"

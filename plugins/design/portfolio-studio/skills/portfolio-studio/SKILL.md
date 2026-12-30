@@ -17,6 +17,7 @@ A portfolio wins in the first 50 ms and convinces in the next two minutes. This 
 | 4. Invent the idea | `idea-lab` | `portfolio-studio:idea-lab` | three concepts, he picks one |
 | 5. Color | `palette` | inside `idea-lab` | tokens for light and dark |
 | 6. Lock the system | `design` | none | layout, type, motion rules |
+| 6b. Motion | `motion` | none | one signature moment, reveals, reduced-motion twins |
 | 7. Write project pages | `case-study` | none | project blocks in profile.md |
 | 8. Build | `build` | none | the site folder |
 | 9. First glance | `first-glance` | none | eye-path report |

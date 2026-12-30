@@ -1,0 +1,4 @@
+interface:
+  display_name: "Muath Toolkit Find Skills"
+  short_description: "Finds skills, plugins and connectors and checks their safety..."
+  default_prompt: "Use $muath-toolkit-find-skills for this task."

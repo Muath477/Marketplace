@@ -29,3 +29,7 @@ Author: Muath Al-Mutairi. License: MIT. Partner plugins belong to their authors 
 ```text
 /plugin install uiux-studio --marketplace Muath477/Marketplace
 ```
+
+## 1.2.0: motion
+
+كل شغل فيه حركة يقرأ `references/motion-2026.md`: أجدد اللي يشتغل اليوم (حركة مع السكرول بـ CSS في كل المتصفحات، View Transitions، نوابض `linear()`، GSAP صار مجاني، Rive للرسومات اللي تتفاعل، والنص المتحرك للفيديو). الأداة `scripts/motion_lint.py` تفحص الأخطاء الشائعة، والنص العربي يتحرك بالكلمة مو بالحرف.

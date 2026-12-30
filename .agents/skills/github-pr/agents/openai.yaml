@@ -1,0 +1,10 @@
+interface:
+  display_name: "Github Pr"
+  short_description: "Opens or updates a pull request with a clean human title and..."
+  default_prompt: "Use $github-pr for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "github-tools"
+      description: "github-tools tools from the plugin"
+      transport: "stdio"

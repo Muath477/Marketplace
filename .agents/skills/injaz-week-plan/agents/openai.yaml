@@ -1,0 +1,10 @@
+interface:
+  display_name: "Injaz Week Plan"
+  short_description: "Plans the week from the calendar, deadlines and promises, pro..."
+  default_prompt: "Use $injaz-week-plan for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "injaz-tools"
+      description: "injaz-tools tools from the plugin"
+      transport: "stdio"

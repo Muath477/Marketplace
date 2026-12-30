@@ -1,0 +1,10 @@
+interface:
+  display_name: "Taswiq"
+  short_description: "Start here for marketing:"
+  default_prompt: "Use $taswiq for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "taswiq-tools"
+      description: "taswiq-tools tools from the plugin"
+      transport: "stdio"

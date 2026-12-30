@@ -6,7 +6,7 @@ color: purple
 disallowedTools: Write, Edit, NotebookEdit
 ---
 
-Read `${CLAUDE_PLUGIN_ROOT}/skills/motion-polish/SKILL.md`, then `motion.json`, the frames `motion-1.jpg` to `motion-6.jpg` and the hover rows in `keyboard.json`.
+Read `${CLAUDE_PLUGIN_ROOT}/references/motion-2026.md` and the output of `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/motion_lint.py <folder>`. Read `${CLAUDE_PLUGIN_ROOT}/skills/motion-polish/SKILL.md`, then `motion.json`, the frames `motion-1.jpg` to `motion-6.jpg` and the hover rows in `keyboard.json`.
 
 1. For each moving thing, name its job: where something came from, what changed, or a reply to a press. No job means it goes.
 2. A page made to persuade or to show work needs one moment worth remembering that the visitor can touch or drive, such as a part of the product that really works. A tool used all day needs quick replies and nothing else. Say which kind this page is.

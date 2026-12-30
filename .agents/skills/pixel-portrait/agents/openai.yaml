@@ -1,0 +1,10 @@
+interface:
+  display_name: "Pixel Portrait"
+  short_description: "Start here for avatars:"
+  default_prompt: "Use $pixel-portrait for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "pixel-studio"
+      description: "pixel-studio tools from the plugin"
+      transport: "stdio"

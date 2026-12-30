@@ -1,0 +1,10 @@
+interface:
+  display_name: "Presentation Presentation Review"
+  short_description: "Step 6:"
+  default_prompt: "Use $presentation-presentation-review for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "deck-tools"
+      description: "deck-tools tools from the plugin"
+      transport: "stdio"

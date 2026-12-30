@@ -1,0 +1,10 @@
+interface:
+  display_name: "Mualim Feedback"
+  short_description: "Short comments on students' work:"
+  default_prompt: "Use $mualim-feedback for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "mualim-tools"
+      description: "mualim-tools tools from the plugin"
+      transport: "stdio"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Iq Explain"
+  short_description: "Turns research or attached material into sections that explai..."
+  default_prompt: "Use $iq-explain for this task."

@@ -234,7 +234,7 @@ figcaption { margin-block-start: .75rem; font-size: .9rem; color: var(--muted); 
 .swatch { width: .75rem; height: .75rem; border-radius: 2px; background: var(--layer); transition: background .3s; }
 .layer-toggle[aria-pressed="false"] .swatch { background: transparent; box-shadow: inset 0 0 0 1.5px var(--off); }
 
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
 .reveal.shown { opacity: 1; transform: none; }
 
 @media (max-width: 860px) {

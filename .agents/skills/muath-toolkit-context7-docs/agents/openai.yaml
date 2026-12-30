@@ -1,0 +1,4 @@
+interface:
+  display_name: "Muath Toolkit Context7 Docs"
+  short_description: "Looks up current library and framework docs before writing code."
+  default_prompt: "Use $muath-toolkit-context7-docs for this task."

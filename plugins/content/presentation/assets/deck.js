@@ -16,7 +16,7 @@ function show(index) {
     slide.classList.toggle('active', position === state.current);
   });
   const total = state.slides.length;
-  document.querySelector('.hud__bar').style.width = ((state.current + 1) / total * 100) + '%';
+  document.querySelector('.hud__bar').style.transform = 'scaleX(' + (state.current + 1) / total + ')';
   document.querySelector('.hud__count').textContent = (state.current + 1) + ' / ' + total;
   showNotes();
   history.replaceState(null, '', '#' + (state.current + 1));
