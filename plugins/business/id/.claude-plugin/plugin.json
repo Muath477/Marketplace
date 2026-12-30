@@ -1,0 +1,21 @@
+{
+  "name": "id",
+  "version": "2.0.0",
+  "description": "Think an idea through: one question at a time, market research with checked sources, a score out of 50 and the cheapest test.",
+  "author": {
+    "name": "Muath Al-Mutairi"
+  },
+  "license": "MIT",
+  "keywords": [
+    "idea",
+    "validation",
+    "market-research",
+    "pre-mortem",
+    "mvp",
+    "mcp",
+    "agents",
+    "workflow",
+    "arabic",
+    "startup"
+  ]
+}

@@ -18,6 +18,7 @@ In Claude Code:
 /plugin install uiux-studio@muath
 /plugin install fahm@muath
 /plugin install poster@muath
+/plugin install id@muath
 /plugin install riyada@muath
 /plugin install bayan@muath
 /plugin install taswiq@muath
@@ -57,6 +58,7 @@ The same skills work in Codex and Gemini CLI through the open Agent Skills stand
 | Prompts | `/prompt-engineering` | the prompt you want to build or fix |
 | Project defense | `/project-mentor` | «اسألني عن مشروعي» |
 | Helpers | `/muath-toolkit` | lists its seven helpers |
+| Ideas | `/id` | «عندي فكرة» or «فكر معي» |
 | Startups | `/riyada` | the idea in one line |
 | Data | `/bayan` | attach a CSV and the decision it should help |
 | Marketing | `/taswiq` | what you sell, to whom, the monthly budget |
@@ -75,7 +77,7 @@ plugins/design/                   ui-ux, uiux-studio, portfolio-studio, pixel-po
 plugins/learning/                 fahm, iq, research-flow, eli12, study-brief, human-voice, qudurat, lugha
 plugins/content/                  ad-montage, poster, presentation
 plugins/engineering/              github, prompt-engineering, project-mentor, muath-toolkit
-plugins/business/                 riyada, matjar
+plugins/business/                 id, riyada, matjar
 plugins/data/                     bayan
 plugins/marketing/                taswiq
 plugins/productivity/             injaz
@@ -196,6 +198,7 @@ Every core plugin in the four new fields has its own agents, a workflow that run
 
 | Plugin | What it does | Author | Source | License |
 |---|---|---|---|---|
+| `id` | Think an idea through before building: one question at a time, market research with checked sources, a score out of 50, the cheapest seven-day test, idea courts and councils, and an idea bank | Muath Al-Mutairi | [`plugins/business/id`](plugins/business/id) | MIT |
 | `riyada` | Idea check against real complaints, bottom-up market size, unit economics and runway, what to verify on official Saudi sites, first customers and the pitch | Muath Al-Mutairi | [`plugins/business/riyada`](plugins/business/riyada) | MIT |
 | `matjar` | Online stores on Salla, Zid or Shopify: safe connector setup, product pages, a read-only audit, profit checks for prices and offers, customer replies in Saudi dialect. Every store change waits for your yes | Muath Al-Mutairi | [`plugins/business/matjar`](plugins/business/matjar) | MIT |
 
@@ -271,7 +274,7 @@ Partner plugins are not copied here. Each entry points to its author's repositor
 
 هذا المستودع لمعاذ المطيري، ويجمع بلوقناته لـ Claude في مكان واحد. فيه عشر مجالات: البحث عن وظيفة، وتصميم الواجهات، والتعلم، والمحتوى (إعلانات الفيديو والبوسترات والعروض)، والهندسة (الكود وقيت هب والبرومبتات والتجهيز لمناقشة المشروع)، وريادة الأعمال والمتاجر، والبيانات، والتسويق، والإنتاجية اليومية، والتعليم للمعلمين، والاستعداد للقدرات والتحصيلي والإنجليزي. كل مجال له بلوقنات أساسية مكتوبة هنا، ومعها بلوقنات شريكة من مطورين ثانين تنزل من مستودعاتهم.
 
-تضيف المستودع مرة وحدة من صفحة **Plugins** في تطبيق Claude باختيار **Add marketplace**، وتكتب `Muath477/Marketplace`. بعدها ثبّت اللي تحتاجه بس: `wazifa` للوظيفة، و`uiux-studio` للتصميم، و`portfolio-studio` للبورتفوليو، و`pixel-portrait` للأفاتار، و`fahm` للتعلم، و`poster` و`ad-montage` و`presentation` للمحتوى، و`github` للبرمجة، و`riyada` لفكرة مشروعك، و`bayan` لتحليل البيانات، و`taswiq` للتسويق، و`injaz` لإيميلاتك واجتماعاتك، و`qudurat` للقدرات والتحصيلي وستيب، و`lugha` للإنجليزي، و`mualim` للمعلمين، و`matjar` لمتجرك في سلة أو زد.
+تضيف المستودع مرة وحدة من صفحة **Plugins** في تطبيق Claude باختيار **Add marketplace**، وتكتب `Muath477/Marketplace`. بعدها ثبّت اللي تحتاجه بس: `wazifa` للوظيفة، و`uiux-studio` للتصميم، و`portfolio-studio` للبورتفوليو، و`pixel-portrait` للأفاتار، و`fahm` للتعلم، و`poster` و`ad-montage` و`presentation` للمحتوى، و`github` للبرمجة، و`id` عشان تفكر بفكرتك وتختبرها، و`riyada` لفكرة مشروعك، و`bayan` لتحليل البيانات، و`taswiq` للتسويق، و`injaz` لإيميلاتك واجتماعاتك، و`qudurat` للقدرات والتحصيلي وستيب، و`lugha` للإنجليزي، و`mualim` للمعلمين، و`matjar` لمتجرك في سلة أو زد.
 
 ## Rights
 

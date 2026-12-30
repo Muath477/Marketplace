@@ -1019,6 +1019,23 @@
       "license": "Apache-2.0"
     },
     {
+      "name": "id",
+      "source": "./plugins/business/id",
+      "description": "Core. Think an idea through before building: one question at a time, market research with checked sources, a score out of 50, the cheapest seven-day test, idea courts and councils, and an idea bank that brings back the ones worth another look.",
+      "category": "business",
+      "tags": [
+        "core",
+        "idea",
+        "validation",
+        "market-research",
+        "mvp"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
       "name": "riyada",
       "source": "./plugins/business/riyada",
       "description": "Core. Startups and small business in Arabic: idea check against real complaints, bottom-up market size, unit economics and runway, what to verify before launching in Saudi Arabia, first customers and the pitch.",

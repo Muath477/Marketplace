@@ -1,0 +1,16 @@
+{
+  "server": "id-bank",
+  "version": "2.0.0",
+  "tools": [
+    {"name": "id_card_gaps", "about": "Read an idea card and return what is missing and the next question to ask.", "script": "scripts/card_gaps.py",
+     "inputs": [{"name": "card", "required": true, "about": "path to the idea card"}]},
+    {"name": "id_bank_add", "about": "Save an idea in ideas/bank.json.", "script": "scripts/idea_bank.py", "start": ["add"],
+     "inputs": [{"name": "title", "flag": "--title", "required": true, "about": "the idea in a few words"}, {"name": "who", "flag": "--who", "required": true, "about": "the exact person"}, {"name": "pain", "flag": "--pain", "required": true, "about": "the problem"}, {"name": "waiting_for", "flag": "--waiting-for", "about": "what would make it worth opening again"}]},
+    {"name": "id_bank_list", "about": "List the saved ideas.", "script": "scripts/idea_bank.py", "start": ["list"],
+     "inputs": [{"name": "state", "flag": "--state", "choices": ["raw", "thinking", "testing", "building", "dropped"], "about": "only this state"}]},
+    {"name": "id_bank_move", "about": "Change the state of a saved idea. A dropped idea needs a note.", "script": "scripts/idea_bank.py", "start": ["move"],
+     "inputs": [{"name": "number", "type": "number", "required": true, "about": "idea number"}, {"name": "state", "required": true, "choices": ["raw", "thinking", "testing", "building", "dropped"], "about": "new state"}, {"name": "note", "flag": "--note", "about": "what happened"}]},
+    {"name": "id_bank_due", "about": "List ideas nobody looked at for a while.", "script": "scripts/idea_bank.py", "start": ["due"],
+     "inputs": [{"name": "days", "flag": "--days", "type": "number", "about": "30 by default"}]}
+  ]
+}

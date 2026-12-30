@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "id-tools": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/id_mcp.mjs"
+      ]
+    },
+    "id-bank": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/run_tools.mjs"
+      ]
+    }
+  }
+}
