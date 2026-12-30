@@ -3,6 +3,8 @@ name: prompt-engineering
 description: "Start here for prompts: write, improve, fix or test one. Use for: هندسة البرومبت, برومبت, ساعدني في برومبت."
 ---
 
+> Paths that start with `../../../plugins/engineering/prompt-engineering` are relative to the folder of this SKILL.md. Turn them into absolute paths before you run a command. If that folder is missing, this skill was installed without the Muath Al-Mutairi marketplace: ask the user to clone https://github.com/Muath477/Marketplace and run `python3 scripts/sync_agent_skills.py --install ~/.agents/skills`.
+
 # Prompt Engineering (للمبتدئين والخبراء بأسلوب Human-GPT)
 
 نقطة الدخول الرئيسية لكل شغل هندسة البرومبت. إذا كان المستخدم **مبتدئاً أو كلامه عاماً**، ابدأ مباشرة بأسلوب **Human-GPT البشري السهل** في `../../references/human-gpt-voice.md` و`../../references/beginner-glossary.md`.
@@ -18,19 +20,19 @@ description: "Start here for prompts: write, improve, fix or test one. Use for: 
 
 | وش يبي المستخدم؟ | المهارة المطلوبة |
 |---|---|
-| مبتدئ أو ما يعرف يصيغ طلبه ("ما أعرف أكتب برومبت", "علّمني") | `$prompt-engineering-prompt-beginner-coach` |
-| عنده فكرة ويبغى برومبت احترافي جديد | `$prompt-engineering-prompt-architect` |
-| عنده برومبت يبي يرتّبه أو يقصّره أو يحسّنه | `$prompt-engineering-prompt-improve` |
-| عنده برومبت يهلوس أو يعطي إجابات غلط | `$prompt-engineering-prompt-debug` |
-| يبي أمثلة داخل البرومبت أو النموذج ينسخ الأمثلة حرفياً | `$prompt-engineering-few-shot-examples` |
-| يبي المخرجات بصيغة JSON أو XML يقرأها الكود | `$prompt-engineering-structured-output` |
-| يبي يتأكد إن البرومبت شغال أو يقارن بين نسختين | `$prompt-engineering-prompt-eval` |
-| يبني System Prompt لمساعد أو أداة تلقائية | `$prompt-engineering-system-prompts` |
-| يبي الردود بالعربي الفصيح أو اللهجة السعودية البيضاء | `$prompt-engineering-arabic-prompts` |
-| يبي تدقيقاً مستقلاً قبل الاعتماد | `$prompt-engineering-prompt-auditor` |
-| يبي أقوى برومبت عبر منافسة 3 كتّاب وناقد (`war-room`) | `$prompt-engineering-prompt-war-room` |
-| عنده برومبت يفشل ومحتار في السبب (`clinic`) | `$prompt-engineering-prompt-clinic` |
-| يبي تصميم فريق عملاء ذكي لأي شغل (`team-designer`) | `$prompt-engineering-agent-team-designer` |
+| مبتدئ أو ما يعرف يصيغ طلبه ("ما أعرف أكتب برومبت", "علّمني") | `../../../plugins/engineering/prompt-engineering/skills/prompt-beginner-coach/SKILL.md` |
+| عنده فكرة ويبغى برومبت احترافي جديد | `../../../plugins/engineering/prompt-engineering/skills/prompt-architect/SKILL.md` |
+| عنده برومبت يبي يرتّبه أو يقصّره أو يحسّنه | `../../../plugins/engineering/prompt-engineering/skills/prompt-improve/SKILL.md` |
+| عنده برومبت يهلوس أو يعطي إجابات غلط | `../../../plugins/engineering/prompt-engineering/skills/prompt-debug/SKILL.md` |
+| يبي أمثلة داخل البرومبت أو النموذج ينسخ الأمثلة حرفياً | `../../../plugins/engineering/prompt-engineering/skills/few-shot-examples/SKILL.md` |
+| يبي المخرجات بصيغة JSON أو XML يقرأها الكود | `../../../plugins/engineering/prompt-engineering/skills/structured-output/SKILL.md` |
+| يبي يتأكد إن البرومبت شغال أو يقارن بين نسختين | `../../../plugins/engineering/prompt-engineering/skills/prompt-eval/SKILL.md` |
+| يبني System Prompt لمساعد أو أداة تلقائية | `../../../plugins/engineering/prompt-engineering/skills/system-prompts/SKILL.md` |
+| يبي الردود بالعربي الفصيح أو اللهجة السعودية البيضاء | `../../../plugins/engineering/prompt-engineering/skills/arabic-prompts/SKILL.md` |
+| يبي تدقيقاً مستقلاً قبل الاعتماد | `../../../plugins/engineering/prompt-engineering/skills/prompt-auditor/SKILL.md` |
+| يبي أقوى برومبت عبر منافسة 3 كتّاب وناقد (`war-room`) | `../../../plugins/engineering/prompt-engineering/skills/prompt-war-room/SKILL.md` |
+| عنده برومبت يفشل ومحتار في السبب (`clinic`) | `../../../plugins/engineering/prompt-engineering/skills/prompt-clinic/SKILL.md` |
+| يبي تصميم فريق عملاء ذكي لأي شغل (`team-designer`) | `../../../plugins/engineering/prompt-engineering/skills/agent-team-designer/SKILL.md` |
 
 ## الأدوات، العملاء والأوامر المرفقة
 
@@ -49,6 +51,24 @@ With the Workflow tool in the session (Claude Code), run these by name. Without 
 
 **When the tools are not in the chat** (the phone app and the web do not load them), run any of them from the shell: `node ../../../plugins/engineering/prompt-engineering/mcp/call_tool.mjs <tool> '<json>'`. Without a tool name it lists them all.
 
+## Other skills in this plugin
+
+Read the file of the one that fits the request, then follow it.
+
+- `agent-team-designer`: `../../../plugins/engineering/prompt-engineering/skills/agent-team-designer/SKILL.md`
+- `arabic-prompts`: `../../../plugins/engineering/prompt-engineering/skills/arabic-prompts/SKILL.md`
+- `few-shot-examples`: `../../../plugins/engineering/prompt-engineering/skills/few-shot-examples/SKILL.md`
+- `prompt-architect`: `../../../plugins/engineering/prompt-engineering/skills/prompt-architect/SKILL.md`
+- `prompt-auditor`: `../../../plugins/engineering/prompt-engineering/skills/prompt-auditor/SKILL.md`
+- `prompt-beginner-coach`: `../../../plugins/engineering/prompt-engineering/skills/prompt-beginner-coach/SKILL.md`
+- `prompt-clinic`: `../../../plugins/engineering/prompt-engineering/skills/prompt-clinic/SKILL.md`
+- `prompt-debug`: `../../../plugins/engineering/prompt-engineering/skills/prompt-debug/SKILL.md`
+- `prompt-eval`: `../../../plugins/engineering/prompt-engineering/skills/prompt-eval/SKILL.md`
+- `prompt-improve`: `../../../plugins/engineering/prompt-engineering/skills/prompt-improve/SKILL.md`
+- `prompt-war-room`: `../../../plugins/engineering/prompt-engineering/skills/prompt-war-room/SKILL.md`
+- `structured-output`: `../../../plugins/engineering/prompt-engineering/skills/structured-output/SKILL.md`
+- `system-prompts`: `../../../plugins/engineering/prompt-engineering/skills/system-prompts/SKILL.md`
+
 ## On Codex and Gemini CLI
 
-This skill comes from the `prompt-engineering` plugin in the Muath Al-Mutairi marketplace. Where it says to run an agent, read `../../../plugins/engineering/prompt-engineering/agents/<agent>.md` and do that job yourself. Where it says to run a workflow, read `../../../plugins/engineering/prompt-engineering/workflows/<workflow>.js` and follow its phases in order. Where it names another skill as `plugin:skill`, use `${plugin}-${skill}`. MCP tools are listed in `docs/cross-platform.md`.
+This skill comes from the `prompt-engineering` plugin. Where it says to run an agent, read `../../../plugins/engineering/prompt-engineering/agents/<agent>.md` and do that job yourself. Where it says to run a workflow, read `../../../plugins/engineering/prompt-engineering/workflows/<workflow>.js` and follow its phases in order. MCP tools are listed in `docs/cross-platform.md`.

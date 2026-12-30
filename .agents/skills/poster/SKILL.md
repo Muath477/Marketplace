@@ -3,11 +3,13 @@ name: poster
 description: "Start here for any poster: event, course, product, campaign or notice. Use for: بوستر, بوسترات, سو لي بوستر, make a poster."
 ---
 
+> Paths that start with `../../../plugins/content/poster` are relative to the folder of this SKILL.md. Turn them into absolute paths before you run a command. If that folder is missing, this skill was installed without the Muath Al-Mutairi marketplace: ask the user to clone https://github.com/Muath477/Marketplace and run `python3 scripts/sync_agent_skills.py --install ~/.agents/skills`.
+
 # Poster
 
 Single entry point. The topic can be anything. Your job is to take one line from Muath ("بوستر عن ...") and talk the mood through with him, then carry it through the workflow until he holds a print-ready file, stopping only at the gates.
 
-**Talk before tokens.** Every new poster starts with `$poster-poster-mood`. No research, agent, workflow or preview runs before his yes on the feeling and the scene. Checking, resizing or exporting an existing poster skips it.
+**Talk before tokens.** Every new poster starts with `../../../plugins/content/poster/skills/poster-mood/SKILL.md`. No research, agent, workflow or preview runs before his yes on the feeling and the scene. Checking, resizing or exporting an existing poster skips it.
 
 ## Set up
 
@@ -17,9 +19,9 @@ Single entry point. The topic can be anything. Your job is to take one line from
 
 ## Start from an idea or his project
 
-- When the poster starts from a rough or untested idea ("فكرة بوستر", "اختبر فكرة البوستر", `/poster:idea`), run `$poster-poster-deep-think` -> `$poster-poster-idea-lab` -> `$poster-poster-market-intel` (`google-search` MCP) -> `$poster-poster-stress-test` (`/50` scorecard + pre-mortem) -> `$poster-poster-theme-studio` before locking `brief.md`.
-- When designing around an existing brand or synthesizing an idea-born theme ("تصميم على الثيم", "على ثيم المنصة", `/poster:theme`), run `$poster-poster-theme-studio` (`poster_theme_extract` + `poster_theme_lock`, verified by `poster_theme_audit`).
-- When the poster is about his own project or platform and `posters/{slug}/project_profile.md` does not exist, load `$poster-poster-project-scan` before the brief. It reads the project, searches Google across comparable campaigns and galleries, and writes `project_profile.md`. Skip it for any other topic.
+- When the poster starts from a rough or untested idea ("فكرة بوستر", "اختبر فكرة البوستر", `/poster:idea`), run `../../../plugins/content/poster/skills/poster-deep-think/SKILL.md` -> `../../../plugins/content/poster/skills/poster-idea-lab/SKILL.md` -> `../../../plugins/content/poster/skills/poster-market-intel/SKILL.md` (`google-search` MCP) -> `../../../plugins/content/poster/skills/poster-stress-test/SKILL.md` (`/50` scorecard + pre-mortem) -> `../../../plugins/content/poster/skills/poster-theme-studio/SKILL.md` before locking `brief.md`.
+- When designing around an existing brand or synthesizing an idea-born theme ("تصميم على الثيم", "على ثيم المنصة", `/poster:theme`), run `../../../plugins/content/poster/skills/poster-theme-studio/SKILL.md` (`poster_theme_extract` + `poster_theme_lock`, verified by `poster_theme_audit`).
+- When the poster is about his own project or platform and `posters/{slug}/project_profile.md` does not exist, load `../../../plugins/content/poster/skills/poster-project-scan/SKILL.md` before the brief. It reads the project, searches Google across comparable campaigns and galleries, and writes `project_profile.md`. Skip it for any other topic.
 
 ## The workflow
 
@@ -27,16 +29,16 @@ Run the stages in order. For each stage: `poster_flow.py start posters/<slug> <s
 
 | Stage | Skill | Gate | Closes when |
 |---|---|---|---|
-| mood | `$poster-poster-mood` | yes | `mood.md` exists |
-| idea (optional) | `$poster-poster-idea-lab` -> `poster-market-intel` -> `poster-stress-test` | yes | `idea-card.md` and `stress-test-report.md` exist |
-| brief | `$poster-poster-brief` | yes | `brief.md` exists |
-| look | `$poster-poster-market-intel`, or the `../../../plugins/content/poster/workflows/poster-trend-scan.js` workflow | no | `market-intel.md` exists and was read in the last 30 days |
-| concept | `$poster-poster-concept` | yes | `concept.md` and `poster.json` exist |
-| copy | `$poster-poster-copy` (with `$poster-poster-arabic` for Arabic) | no | `copy.md` exists |
-| build | `$poster-poster-layout`, `$poster-poster-visual` when there is an image or logo | no | `poster.html` exists |
-| check | `$poster-poster-check` | no | `check-report.json` has zero blockers and is newer than `poster.html` |
-| review | `$poster-poster-review` | yes | `review.md` says `Verdict: ship` and `export/preview.png` exists |
-| export | `$poster-poster-export` | no | the print PDF exists |
+| mood | `../../../plugins/content/poster/skills/poster-mood/SKILL.md` | yes | `mood.md` exists |
+| idea (optional) | `../../../plugins/content/poster/skills/poster-idea-lab/SKILL.md` -> `poster-market-intel` -> `poster-stress-test` | yes | `idea-card.md` and `stress-test-report.md` exist |
+| brief | `../../../plugins/content/poster/skills/poster-brief/SKILL.md` | yes | `brief.md` exists |
+| look | `../../../plugins/content/poster/skills/poster-market-intel/SKILL.md`, or the `../../../plugins/content/poster/workflows/poster-trend-scan.js` workflow | no | `market-intel.md` exists and was read in the last 30 days |
+| concept | `../../../plugins/content/poster/skills/poster-concept/SKILL.md` | yes | `concept.md` and `poster.json` exist |
+| copy | `../../../plugins/content/poster/skills/poster-copy/SKILL.md` (with `../../../plugins/content/poster/skills/poster-arabic/SKILL.md` for Arabic) | no | `copy.md` exists |
+| build | `../../../plugins/content/poster/skills/poster-layout/SKILL.md`, `../../../plugins/content/poster/skills/poster-visual/SKILL.md` when there is an image or logo | no | `poster.html` exists |
+| check | `../../../plugins/content/poster/skills/poster-check/SKILL.md` | no | `check-report.json` has zero blockers and is newer than `poster.html` |
+| review | `../../../plugins/content/poster/skills/poster-review/SKILL.md` | yes | `review.md` says `Verdict: ship` and `export/preview.png` exists |
+| export | `../../../plugins/content/poster/skills/poster-export/SKILL.md` | no | the print PDF exists |
 
 `poster_flow.py status posters/<slug>` shows where things stand. Use it after any interruption.
 
@@ -44,19 +46,19 @@ Run the stages in order. For each stage: `poster_flow.py start posters/<slug> <s
 
 | He wants | Load |
 |---|---|
-| Think together on a poster angle & stress-test it out of 50 | `$poster-poster-idea-lab`, `$poster-poster-market-intel`, `$poster-poster-stress-test` |
-| A poster about his own project or platform, read from the project itself | `$poster-poster-project-scan`, then the workflow |
-| The same poster in other sizes, social crops, a second language, a dark version, headline tests | `$poster-poster-variants` |
-| An existing poster checked | `$poster-poster-check` |
-| A second opinion on a poster | `$poster-poster-review` |
-| Help only with Arabic wording or typography | `$poster-poster-arabic` |
-| A team to debate the direction before the three previews | `$poster-poster-design-room` |
-| A team to debate and rank headlines | `$poster-poster-hook-room` |
-| A moving version for stories, feeds and screens ("بوستر متحرك") | `$poster-poster-motion` |
-| A reaction to a poster ("قديم", "مو ملفت", "أحسن وأكثر إبداع") | `$poster-poster-feedback` |
-| A poster that belongs to a video campaign | `theme_bridge.py` in `$poster-poster-theme-studio`, then the workflow |
-| A whole series of different posters (20, 30, more) | `$poster-poster-series-studio` |
-| A panel of viewers to decide ship or fix | `$poster-poster-launch-panel` |
+| Think together on a poster angle & stress-test it out of 50 | `../../../plugins/content/poster/skills/poster-idea-lab/SKILL.md`, `../../../plugins/content/poster/skills/poster-market-intel/SKILL.md`, `../../../plugins/content/poster/skills/poster-stress-test/SKILL.md` |
+| A poster about his own project or platform, read from the project itself | `../../../plugins/content/poster/skills/poster-project-scan/SKILL.md`, then the workflow |
+| The same poster in other sizes, social crops, a second language, a dark version, headline tests | `../../../plugins/content/poster/skills/poster-variants/SKILL.md` |
+| An existing poster checked | `../../../plugins/content/poster/skills/poster-check/SKILL.md` |
+| A second opinion on a poster | `../../../plugins/content/poster/skills/poster-review/SKILL.md` |
+| Help only with Arabic wording or typography | `../../../plugins/content/poster/skills/poster-arabic/SKILL.md` |
+| A team to debate the direction before the three previews | `../../../plugins/content/poster/skills/poster-design-room/SKILL.md` |
+| A team to debate and rank headlines | `../../../plugins/content/poster/skills/poster-hook-room/SKILL.md` |
+| A moving version for stories, feeds and screens ("بوستر متحرك") | `../../../plugins/content/poster/skills/poster-motion/SKILL.md` |
+| A reaction to a poster ("قديم", "مو ملفت", "أحسن وأكثر إبداع") | `../../../plugins/content/poster/skills/poster-feedback/SKILL.md` |
+| A poster that belongs to a video campaign | `theme_bridge.py` in `../../../plugins/content/poster/skills/poster-theme-studio/SKILL.md`, then the workflow |
+| A whole series of different posters (20, 30, more) | `../../../plugins/content/poster/skills/poster-series-studio/SKILL.md` |
+| A panel of viewers to decide ship or fix | `../../../plugins/content/poster/skills/poster-launch-panel/SKILL.md` |
 | A change after the poster is finished | `poster_flow.py reopen posters/<slug> <stage> "<reason>"` from the earliest stage the change touches: facts go to brief, look goes to build, words go to copy |
 
 ## Team workflows
@@ -97,6 +99,34 @@ With the Workflow tool in the session (Claude Code), run these by name. Without 
 
 **When the tools are not in the chat** (the phone app and the web do not load them), any tool above runs from the shell: `node ../../../plugins/content/poster/mcp/call_tool.mjs <tool> '<json>'`. Without a tool name it lists them all.
 
+## Other skills in this plugin
+
+Read the file of the one that fits the request, then follow it.
+
+- `poster-arabic`: `../../../plugins/content/poster/skills/poster-arabic/SKILL.md`
+- `poster-brief`: `../../../plugins/content/poster/skills/poster-brief/SKILL.md`
+- `poster-check`: `../../../plugins/content/poster/skills/poster-check/SKILL.md`
+- `poster-concept`: `../../../plugins/content/poster/skills/poster-concept/SKILL.md`
+- `poster-copy`: `../../../plugins/content/poster/skills/poster-copy/SKILL.md`
+- `poster-deep-think`: `../../../plugins/content/poster/skills/poster-deep-think/SKILL.md`
+- `poster-design-room`: `../../../plugins/content/poster/skills/poster-design-room/SKILL.md`
+- `poster-export`: `../../../plugins/content/poster/skills/poster-export/SKILL.md`
+- `poster-feedback`: `../../../plugins/content/poster/skills/poster-feedback/SKILL.md`
+- `poster-hook-room`: `../../../plugins/content/poster/skills/poster-hook-room/SKILL.md`
+- `poster-idea-lab`: `../../../plugins/content/poster/skills/poster-idea-lab/SKILL.md`
+- `poster-launch-panel`: `../../../plugins/content/poster/skills/poster-launch-panel/SKILL.md`
+- `poster-layout`: `../../../plugins/content/poster/skills/poster-layout/SKILL.md`
+- `poster-market-intel`: `../../../plugins/content/poster/skills/poster-market-intel/SKILL.md`
+- `poster-mood`: `../../../plugins/content/poster/skills/poster-mood/SKILL.md`
+- `poster-motion`: `../../../plugins/content/poster/skills/poster-motion/SKILL.md`
+- `poster-project-scan`: `../../../plugins/content/poster/skills/poster-project-scan/SKILL.md`
+- `poster-review`: `../../../plugins/content/poster/skills/poster-review/SKILL.md`
+- `poster-series-studio`: `../../../plugins/content/poster/skills/poster-series-studio/SKILL.md`
+- `poster-stress-test`: `../../../plugins/content/poster/skills/poster-stress-test/SKILL.md`
+- `poster-theme-studio`: `../../../plugins/content/poster/skills/poster-theme-studio/SKILL.md`
+- `poster-variants`: `../../../plugins/content/poster/skills/poster-variants/SKILL.md`
+- `poster-visual`: `../../../plugins/content/poster/skills/poster-visual/SKILL.md`
+
 ## On Codex and Gemini CLI
 
-This skill comes from the `poster` plugin in the Muath Al-Mutairi marketplace. Where it says to run an agent, read `../../../plugins/content/poster/agents/<agent>.md` and do that job yourself. Where it says to run a workflow, read `../../../plugins/content/poster/workflows/<workflow>.js` and follow its phases in order. Where it names another skill as `plugin:skill`, use `${plugin}-${skill}`. MCP tools are listed in `docs/cross-platform.md`.
+This skill comes from the `poster` plugin. Where it says to run an agent, read `../../../plugins/content/poster/agents/<agent>.md` and do that job yourself. Where it says to run a workflow, read `../../../plugins/content/poster/workflows/<workflow>.js` and follow its phases in order. MCP tools are listed in `docs/cross-platform.md`.

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Muath Toolkit Tech Blog Visuals"
-  short_description: "Makes the hero image and diagram for a technical blog post."
-  default_prompt: "Use $muath-toolkit-tech-blog-visuals for this task."

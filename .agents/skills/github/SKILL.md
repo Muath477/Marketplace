@@ -3,6 +3,8 @@ name: github
 description: "Start here for GitHub and git: account, profile, repos, commits, PRs, releases. Use for: قيت هب, قيت, جت, git."
 ---
 
+> Paths that start with `../../../plugins/engineering/github` are relative to the folder of this SKILL.md. Turn them into absolute paths before you run a command. If that folder is missing, this skill was installed without the Muath Al-Mutairi marketplace: ask the user to clone https://github.com/Muath477/Marketplace and run `python3 scripts/sync_agent_skills.py --install ~/.agents/skills`.
+
 # github
 
 One plugin for GitHub work and git work, always under his authorship rules. This skill routes the request, holds the shared facts and lists the workflows. Each capability is its own skill, loaded with the Skill tool and followed in full.
@@ -11,26 +13,26 @@ One plugin for GitHub work and git work, always under his authorship rules. This
 
 | The person wants to... | Skill |
 |---|---|
-| The rules themselves, or any git, code or docs work that touches a repository | `$github-authorship-rules` |
-| Check his GitHub account: email, SSH keys, signing, second factor, token scopes | `$github-github-account` |
-| Improve his profile: bio, profile README, pinned repositories | `$github-github-profile` |
-| Write or rewrite a README | `$github-readme-writer` |
-| Make one repository look finished: description, topics, license, community files | `$github-repo-polish` |
-| Set up a repository's settings and protection | `$github-repo-settings` |
-| Tidy all his repositories: archive, rename, hide, fill the gaps | `$github-repo-tidy` |
-| Start a new repository, with or without a GitHub remote | `$github-repo-init` |
-| Check identity, staged changes and the message before committing or pushing | `$github-pre-commit-check` |
-| Commit his changes with a short human message | `$github-commit` |
-| Open or update a pull request, write its title and description | `$github-pr` |
-| Review a pull request, his own or someone else's, or merge it | `$github-pr-review` |
-| Triage open issues, write an issue, reply to one | `$github-issue-triage` |
-| Turn a plan into a project board | `$github-project-board` |
-| Tag a version and publish a release with notes | `$github-release-manager` |
-| Add GitHub Actions: tests, lint, the authorship check | `$github-workflow-builder` |
-| Contribute to someone else's repository | `$github-fork-and-contribute` |
-| Keep AI instruction files out of a repository, or untrack ones already in it | `$github-ignore-ai-files` |
-| Check existing commits for AI attribution or the wrong author, and repair them | `$github-history-audit` |
-| Enforce the rules automatically in a repository with local hooks | `$github-install-hooks` |
+| The rules themselves, or any git, code or docs work that touches a repository | `../../../plugins/engineering/github/skills/authorship-rules/SKILL.md` |
+| Check his GitHub account: email, SSH keys, signing, second factor, token scopes | `../../../plugins/engineering/github/skills/github-account/SKILL.md` |
+| Improve his profile: bio, profile README, pinned repositories | `../../../plugins/engineering/github/skills/github-profile/SKILL.md` |
+| Write or rewrite a README | `../../../plugins/engineering/github/skills/readme-writer/SKILL.md` |
+| Make one repository look finished: description, topics, license, community files | `../../../plugins/engineering/github/skills/repo-polish/SKILL.md` |
+| Set up a repository's settings and protection | `../../../plugins/engineering/github/skills/repo-settings/SKILL.md` |
+| Tidy all his repositories: archive, rename, hide, fill the gaps | `../../../plugins/engineering/github/skills/repo-tidy/SKILL.md` |
+| Start a new repository, with or without a GitHub remote | `../../../plugins/engineering/github/skills/repo-init/SKILL.md` |
+| Check identity, staged changes and the message before committing or pushing | `../../../plugins/engineering/github/skills/pre-commit-check/SKILL.md` |
+| Commit his changes with a short human message | `../../../plugins/engineering/github/skills/commit/SKILL.md` |
+| Open or update a pull request, write its title and description | `../../../plugins/engineering/github/skills/pr/SKILL.md` |
+| Review a pull request, his own or someone else's, or merge it | `../../../plugins/engineering/github/skills/pr-review/SKILL.md` |
+| Triage open issues, write an issue, reply to one | `../../../plugins/engineering/github/skills/issue-triage/SKILL.md` |
+| Turn a plan into a project board | `../../../plugins/engineering/github/skills/project-board/SKILL.md` |
+| Tag a version and publish a release with notes | `../../../plugins/engineering/github/skills/release-manager/SKILL.md` |
+| Add GitHub Actions: tests, lint, the authorship check | `../../../plugins/engineering/github/skills/workflow-builder/SKILL.md` |
+| Contribute to someone else's repository | `../../../plugins/engineering/github/skills/fork-and-contribute/SKILL.md` |
+| Keep AI instruction files out of a repository, or untrack ones already in it | `../../../plugins/engineering/github/skills/ignore-ai-files/SKILL.md` |
+| Check existing commits for AI attribution or the wrong author, and repair them | `../../../plugins/engineering/github/skills/history-audit/SKILL.md` |
+| Enforce the rules automatically in a repository with local hooks | `../../../plugins/engineering/github/skills/install-hooks/SKILL.md` |
 
 If a request spans several (for example "commit and open a PR"), run them in the order he would. If nothing fits, ask one short question with options.
 
@@ -40,13 +42,13 @@ Rooms are optional. Each is a team of sub-agents with opposing stances and a jud
 
 | Room | Team | Feeds |
 |---|---|---|
-| `$github-commit-room` | diff reader, splitter, message writer, authorship guard, scope skeptic | `$github-commit` |
-| `$github-pr-room` | cold reviewer, risk hunter, scope checker, authorship guard, description writer | `$github-pr` |
-| `$github-repo-launch-room` | maintainer, newcomer, security checker, authorship guard, README writer | `$github-repo-init` |
-| `$github-github-profile-panel` | ten-second visitor, senior developer, privacy guard, voice editor | `$github-github-profile` |
-| `$github-tidy-room` | archivist, keeper, visitor view, link guard | `$github-repo-tidy` |
-| `$github-release-room` | changelog reader, strict semver, risk hunter, notes writer | `$github-release-manager` |
-| `$github-settings-room` | security hawk, solo pragmatist, automation skeptic, recovery planner | `$github-repo-settings` |
+| `../../../plugins/engineering/github/skills/commit-room/SKILL.md` | diff reader, splitter, message writer, authorship guard, scope skeptic | `../../../plugins/engineering/github/skills/commit/SKILL.md` |
+| `../../../plugins/engineering/github/skills/pr-room/SKILL.md` | cold reviewer, risk hunter, scope checker, authorship guard, description writer | `../../../plugins/engineering/github/skills/pr/SKILL.md` |
+| `../../../plugins/engineering/github/skills/repo-launch-room/SKILL.md` | maintainer, newcomer, security checker, authorship guard, README writer | `../../../plugins/engineering/github/skills/repo-init/SKILL.md` |
+| `../../../plugins/engineering/github/skills/github-profile-panel/SKILL.md` | ten-second visitor, senior developer, privacy guard, voice editor | `../../../plugins/engineering/github/skills/github-profile/SKILL.md` |
+| `../../../plugins/engineering/github/skills/tidy-room/SKILL.md` | archivist, keeper, visitor view, link guard | `../../../plugins/engineering/github/skills/repo-tidy/SKILL.md` |
+| `../../../plugins/engineering/github/skills/release-room/SKILL.md` | changelog reader, strict semver, risk hunter, notes writer | `../../../plugins/engineering/github/skills/release-manager/SKILL.md` |
+| `../../../plugins/engineering/github/skills/settings-room/SKILL.md` | security hawk, solo pragmatist, automation skeptic, recovery planner | `../../../plugins/engineering/github/skills/repo-settings/SKILL.md` |
 
 ## Common sequences
 
@@ -104,6 +106,38 @@ With the Workflow tool in the session (Claude Code), run these by name. Without 
 
 **When the tools are not in the chat** (the phone app and the web do not load them), run any of them from the shell: `node ../../../plugins/engineering/github/mcp/call_tool.mjs <tool> '<json>'`. Without a tool name it lists them all.
 
+## Other skills in this plugin
+
+Read the file of the one that fits the request, then follow it.
+
+- `authorship-rules`: `../../../plugins/engineering/github/skills/authorship-rules/SKILL.md`
+- `commit`: `../../../plugins/engineering/github/skills/commit/SKILL.md`
+- `commit-room`: `../../../plugins/engineering/github/skills/commit-room/SKILL.md`
+- `fork-and-contribute`: `../../../plugins/engineering/github/skills/fork-and-contribute/SKILL.md`
+- `github-account`: `../../../plugins/engineering/github/skills/github-account/SKILL.md`
+- `github-profile`: `../../../plugins/engineering/github/skills/github-profile/SKILL.md`
+- `github-profile-panel`: `../../../plugins/engineering/github/skills/github-profile-panel/SKILL.md`
+- `history-audit`: `../../../plugins/engineering/github/skills/history-audit/SKILL.md`
+- `ignore-ai-files`: `../../../plugins/engineering/github/skills/ignore-ai-files/SKILL.md`
+- `install-hooks`: `../../../plugins/engineering/github/skills/install-hooks/SKILL.md`
+- `issue-triage`: `../../../plugins/engineering/github/skills/issue-triage/SKILL.md`
+- `pr`: `../../../plugins/engineering/github/skills/pr/SKILL.md`
+- `pr-review`: `../../../plugins/engineering/github/skills/pr-review/SKILL.md`
+- `pr-room`: `../../../plugins/engineering/github/skills/pr-room/SKILL.md`
+- `pre-commit-check`: `../../../plugins/engineering/github/skills/pre-commit-check/SKILL.md`
+- `project-board`: `../../../plugins/engineering/github/skills/project-board/SKILL.md`
+- `readme-writer`: `../../../plugins/engineering/github/skills/readme-writer/SKILL.md`
+- `release-manager`: `../../../plugins/engineering/github/skills/release-manager/SKILL.md`
+- `release-room`: `../../../plugins/engineering/github/skills/release-room/SKILL.md`
+- `repo-init`: `../../../plugins/engineering/github/skills/repo-init/SKILL.md`
+- `repo-launch-room`: `../../../plugins/engineering/github/skills/repo-launch-room/SKILL.md`
+- `repo-polish`: `../../../plugins/engineering/github/skills/repo-polish/SKILL.md`
+- `repo-settings`: `../../../plugins/engineering/github/skills/repo-settings/SKILL.md`
+- `repo-tidy`: `../../../plugins/engineering/github/skills/repo-tidy/SKILL.md`
+- `settings-room`: `../../../plugins/engineering/github/skills/settings-room/SKILL.md`
+- `tidy-room`: `../../../plugins/engineering/github/skills/tidy-room/SKILL.md`
+- `workflow-builder`: `../../../plugins/engineering/github/skills/workflow-builder/SKILL.md`
+
 ## On Codex and Gemini CLI
 
-This skill comes from the `github` plugin in the Muath Al-Mutairi marketplace. Where it says to run an agent, read `../../../plugins/engineering/github/agents/<agent>.md` and do that job yourself. Where it says to run a workflow, read `../../../plugins/engineering/github/workflows/<workflow>.js` and follow its phases in order. Where it names another skill as `plugin:skill`, use `${plugin}-${skill}`. MCP tools are listed in `docs/cross-platform.md`.
+This skill comes from the `github` plugin. Where it says to run an agent, read `../../../plugins/engineering/github/agents/<agent>.md` and do that job yourself. Where it says to run a workflow, read `../../../plugins/engineering/github/workflows/<workflow>.js` and follow its phases in order. MCP tools are listed in `docs/cross-platform.md`.

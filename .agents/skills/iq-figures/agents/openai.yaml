@@ -1,4 +1,0 @@
-interface:
-  display_name: "Iq Figures"
-  short_description: "Draws the diagrams of a study page as inline SVG that reads r..."
-  default_prompt: "Use $iq-figures for this task."

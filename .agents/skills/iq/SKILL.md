@@ -3,6 +3,8 @@ name: iq
 description: "Start here to study any topic: researches it in depth, explains it with drawings, and ends with the sources. Use for: ادرس لي, اشرح لي الموضوع, ابحث واشرح, سو لي دليل, iq, study this topic, research and explain."
 ---
 
+> Paths that start with `../../../plugins/learning/iq` are relative to the folder of this SKILL.md. Turn them into absolute paths before you run a command. If that folder is missing, this skill was installed without the Muath Al-Mutairi marketplace: ask the user to clone https://github.com/Muath477/Marketplace and run `python3 scripts/sync_agent_skills.py --install ~/.agents/skills`.
+
 # iq
 
 One plugin for studying a topic properly: research it from real sources, explain it the way Muath understands best, and end the page with the resources.
@@ -13,24 +15,24 @@ The method in one line: **answer first, then a drawing, then the one line of cod
 
 | He wants to... | Skill |
 |---|---|
-| Study or understand a topic (the default for any topic name) | run the pipeline below, starting with `$iq-research` |
-| Search the web and build a verified source list only | `$iq-research` |
-| Explain something he already has notes or files for | `$iq-explain` |
-| Add or fix a drawing | `$iq-figures` |
-| Make text sound written by a person, not a model | `$iq-humanize` |
-| Build and publish the page | `$iq-page` |
-| Check a finished page before he reads it | `$iq-check` |
+| Study or understand a topic (the default for any topic name) | run the pipeline below, starting with `../../../plugins/learning/iq/skills/research/SKILL.md` |
+| Search the web and build a verified source list only | `../../../plugins/learning/iq/skills/research/SKILL.md` |
+| Explain something he already has notes or files for | `../../../plugins/learning/iq/skills/explain/SKILL.md` |
+| Add or fix a drawing | `../../../plugins/learning/iq/skills/figures/SKILL.md` |
+| Make text sound written by a person, not a model | `../../../plugins/learning/iq/skills/humanize/SKILL.md` |
+| Build and publish the page | `../../../plugins/learning/iq/skills/page/SKILL.md` |
+| Check a finished page before he reads it | `../../../plugins/learning/iq/skills/check/SKILL.md` |
 
 ## The pipeline
 
-1. `$iq-research` — search, open the real pages, write `notes.md` and `sources.json`.
-2. `$iq-explain` — turn the notes into sections: الزبدة, the drawing, the mechanism, why it matters.
-3. `$iq-figures` — draw each diagram as inline SVG that reads right to left.
-4. `$iq-humanize` — read every section back and take out what sounds model-written.
-5. `$iq-page` — build `index.html` from the template and publish it as an artifact. Resources are the last section, always.
-6. `$iq-check` — measure the page in a real browser, fix what it reports, then hand it over.
+1. `../../../plugins/learning/iq/skills/research/SKILL.md` — search, open the real pages, write `notes.md` and `sources.json`.
+2. `../../../plugins/learning/iq/skills/explain/SKILL.md` — turn the notes into sections: الزبدة, the drawing, the mechanism, why it matters.
+3. `../../../plugins/learning/iq/skills/figures/SKILL.md` — draw each diagram as inline SVG that reads right to left.
+4. `../../../plugins/learning/iq/skills/humanize/SKILL.md` — read every section back and take out what sounds model-written.
+5. `../../../plugins/learning/iq/skills/page/SKILL.md` — build `index.html` from the template and publish it as an artifact. Resources are the last section, always.
+6. `../../../plugins/learning/iq/skills/check/SKILL.md` — measure the page in a real browser, fix what it reports, then hand it over.
 
-A request that names only research stops after step 1. A request to explain attached files skips step 1 and starts at `$iq-explain`.
+A request that names only research stops after step 1. A request to explain attached files skips step 1 and starts at `../../../plugins/learning/iq/skills/explain/SKILL.md`.
 
 ## Shared facts
 
@@ -84,6 +86,17 @@ Inputs are in `../../../plugins/learning/iq/workflows/README.md`.
 - `check_page.py` reported no error, and the voice auditor scored the text 35 or more out of 50.
 - He was told in one line that sharing the page is his step.
 
+## Other skills in this plugin
+
+Read the file of the one that fits the request, then follow it.
+
+- `check`: `../../../plugins/learning/iq/skills/check/SKILL.md`
+- `explain`: `../../../plugins/learning/iq/skills/explain/SKILL.md`
+- `figures`: `../../../plugins/learning/iq/skills/figures/SKILL.md`
+- `humanize`: `../../../plugins/learning/iq/skills/humanize/SKILL.md`
+- `page`: `../../../plugins/learning/iq/skills/page/SKILL.md`
+- `research`: `../../../plugins/learning/iq/skills/research/SKILL.md`
+
 ## On Codex and Gemini CLI
 
-This skill comes from the `iq` plugin in the Muath Al-Mutairi marketplace. Where it says to run an agent, read `../../../plugins/learning/iq/agents/<agent>.md` and do that job yourself. Where it says to run a workflow, read `../../../plugins/learning/iq/workflows/<workflow>.js` and follow its phases in order. Where it names another skill as `plugin:skill`, use `${plugin}-${skill}`. MCP tools are listed in `docs/cross-platform.md`.
+This skill comes from the `iq` plugin. Where it says to run an agent, read `../../../plugins/learning/iq/agents/<agent>.md` and do that job yourself. Where it says to run a workflow, read `../../../plugins/learning/iq/workflows/<workflow>.js` and follow its phases in order. MCP tools are listed in `docs/cross-platform.md`.

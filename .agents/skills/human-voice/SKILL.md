@@ -3,6 +3,8 @@ name: human-voice
 description: "Start here for natural human writing in Arabic or English, in your own voice. Use for: أسلوب بشري, نفس شات جبتي, قلد أسلوبي."
 ---
 
+> Paths that start with `../../../plugins/learning/human-voice` are relative to the folder of this SKILL.md. Turn them into absolute paths before you run a command. If that folder is missing, this skill was installed without the Muath Al-Mutairi marketplace: ask the user to clone https://github.com/Muath477/Marketplace and run `python3 scripts/sync_agent_skills.py --install ~/.agents/skills`.
+
 # human-voice: الأسلوب البشري
 
 يصف البلوجين **ما تكتبه** و**لماذا** بالإيجاب، مع أمثلة قبل/بعد لكل قناة وتقييم ذاتي من 50، ويعمل تلقائياً عبر `hooks/hooks.json` بصيغة حقائق تفضيلية.
@@ -38,6 +40,16 @@ description: "Start here for natural human writing in Arabic or English, in your
 - `../../../plugins/learning/human-voice/workflows/rewrite-and-score.js`: يكتب محرر، ويقيّمه مراجع مستقل، ويعيد الكتابة حتى ينجح أو تخلص ثلاث جولات. المدخل `text`، والاختياري `channel` و`voice_file`. يشتغل في Claude Code. بدونه نفّذ نفس الخطوات بأداة Agent.
 - إذا أدوات البلوقن ما ظهرت في المحادثة (الجوال والويب)، شغّلها من الشل: `node ../../../plugins/learning/human-voice/mcp/call_tool.mjs <tool> '<json>'`.
 
+## Other skills in this plugin
+
+Read the file of the one that fits the request, then follow it.
+
+- `channel-write`: `../../../plugins/learning/human-voice/skills/channel-write/SKILL.md`
+- `clone-voice`: `../../../plugins/learning/human-voice/skills/clone-voice/SKILL.md`
+- `explain-clear`: `../../../plugins/learning/human-voice/skills/explain-clear/SKILL.md`
+- `humanize-text`: `../../../plugins/learning/human-voice/skills/humanize-text/SKILL.md`
+- `quick-brief`: `../../../plugins/learning/human-voice/skills/quick-brief/SKILL.md`
+
 ## On Codex and Gemini CLI
 
-This skill comes from the `human-voice` plugin in the Muath Al-Mutairi marketplace. Where it says to run an agent, read `../../../plugins/learning/human-voice/agents/<agent>.md` and do that job yourself. Where it says to run a workflow, read `../../../plugins/learning/human-voice/workflows/<workflow>.js` and follow its phases in order. Where it names another skill as `plugin:skill`, use `${plugin}-${skill}`. MCP tools are listed in `docs/cross-platform.md`.
+This skill comes from the `human-voice` plugin. Where it says to run an agent, read `../../../plugins/learning/human-voice/agents/<agent>.md` and do that job yourself. Where it says to run a workflow, read `../../../plugins/learning/human-voice/workflows/<workflow>.js` and follow its phases in order. MCP tools are listed in `docs/cross-platform.md`.

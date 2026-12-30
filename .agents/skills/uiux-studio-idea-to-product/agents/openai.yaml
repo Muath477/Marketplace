@@ -1,4 +1,0 @@
-interface:
-  display_name: "Uiux Studio Idea To Product"
-  short_description: "Builds a product's interface from the idea:"
-  default_prompt: "Use $uiux-studio-idea-to-product for this task."

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Uiux Studio Pick Tools"
-  short_description: "Shows which plugins of this marketplace are installed, what e..."
-  default_prompt: "Use $uiux-studio-pick-tools for this task."

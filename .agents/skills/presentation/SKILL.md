@@ -3,6 +3,8 @@ name: presentation
 description: "Start here for any presentation: talk, pitch, course or project. Use for: برزنتيشن, عرض تقديمي, سو لي برزنتيشن, make a deck."
 ---
 
+> Paths that start with `../../../plugins/content/presentation` are relative to the folder of this SKILL.md. Turn them into absolute paths before you run a command. If that folder is missing, this skill was installed without the Muath Al-Mutairi marketplace: ask the user to clone https://github.com/Muath477/Marketplace and run `python3 scripts/sync_agent_skills.py --install ~/.agents/skills`.
+
 # Presentation
 
 Single entry point. The topic can be anything. Take one line from Muath ("برزنتيشن عن ...") and carry it through the workflow until he holds a finished deck, stopping only at the gates.
@@ -15,7 +17,7 @@ Single entry point. The topic can be anything. Take one line from Muath ("برز
 
 ## Start from his project
 
-When the deck is about his own project or platform and `decks/<slug>/project_profile.md` does not exist, load `$presentation-project-scan` before the brief. It reads the project, looks across the web and social platforms, and writes the profile that the brief, storyline and sources start from. Skip it for any other topic.
+When the deck is about his own project or platform and `decks/<slug>/project_profile.md` does not exist, load `../../../plugins/content/presentation/skills/project-scan/SKILL.md` before the brief. It reads the project, looks across the web and social platforms, and writes the profile that the brief, storyline and sources start from. Skip it for any other topic.
 
 ## The workflow
 
@@ -23,13 +25,13 @@ Run the stages in order. For each stage: `deck_flow.py start decks/<slug> <stage
 
 | Stage | Skill | Gate | Closes when |
 |---|---|---|---|
-| brief | `$presentation-presentation-brief` | yes | `brief.md` exists |
-| storyline | `$presentation-presentation-storyline` | yes | `storyline.md` exists |
-| content | `$presentation-presentation-content` (with `presentation-research` for facts, `presentation-notes` for speaker notes, `presentation-arabic` for Arabic) | no | `deck.json` and `sources.md` exist |
-| design | `$presentation-presentation-design`, `$presentation-presentation-visuals` when there are images | no | `deck.html` exists and is newer than `deck.json` |
-| check | `$presentation-presentation-check` | no | `check-report.json` has zero blockers and is newer than the deck |
-| review | `$presentation-presentation-review` | yes | `review.md` says `Verdict: ship` and `export/contact-sheet.png` exists |
-| export | `$presentation-presentation-export` | no | `export/deck.pdf` and `export/speaker-notes.md` exist |
+| brief | `../../../plugins/content/presentation/skills/presentation-brief/SKILL.md` | yes | `brief.md` exists |
+| storyline | `../../../plugins/content/presentation/skills/presentation-storyline/SKILL.md` | yes | `storyline.md` exists |
+| content | `../../../plugins/content/presentation/skills/presentation-content/SKILL.md` (with `presentation-research` for facts, `presentation-notes` for speaker notes, `presentation-arabic` for Arabic) | no | `deck.json` and `sources.md` exist |
+| design | `../../../plugins/content/presentation/skills/presentation-design/SKILL.md`, `../../../plugins/content/presentation/skills/presentation-visuals/SKILL.md` when there are images | no | `deck.html` exists and is newer than `deck.json` |
+| check | `../../../plugins/content/presentation/skills/presentation-check/SKILL.md` | no | `check-report.json` has zero blockers and is newer than the deck |
+| review | `../../../plugins/content/presentation/skills/presentation-review/SKILL.md` | yes | `review.md` says `Verdict: ship` and `export/contact-sheet.png` exists |
+| export | `../../../plugins/content/presentation/skills/presentation-export/SKILL.md` | no | `export/deck.pdf` and `export/speaker-notes.md` exist |
 
 `deck_flow.py status decks/<slug>` shows where things stand. Use it after any interruption.
 
@@ -37,14 +39,14 @@ Run the stages in order. For each stage: `deck_flow.py start decks/<slug> <stage
 
 | He wants | Load |
 |---|---|
-| A deck about his own project or platform, read from the project itself | `$presentation-project-scan`, then the workflow |
-| A PowerPoint file, or the PDF again | `$presentation-presentation-export` |
-| A shorter or longer version, another language, another theme, a handout | `$presentation-presentation-versions` |
-| An existing deck checked | `$presentation-presentation-check` |
-| A second opinion on a deck | `$presentation-presentation-review` |
-| Only the speaker notes | `$presentation-presentation-notes` |
-| Builds, slide transitions or kinetic headlines | `$presentation-presentation-motion` |
-| Only Arabic wording or typography | `$presentation-presentation-arabic` |
+| A deck about his own project or platform, read from the project itself | `../../../plugins/content/presentation/skills/project-scan/SKILL.md`, then the workflow |
+| A PowerPoint file, or the PDF again | `../../../plugins/content/presentation/skills/presentation-export/SKILL.md` |
+| A shorter or longer version, another language, another theme, a handout | `../../../plugins/content/presentation/skills/presentation-versions/SKILL.md` |
+| An existing deck checked | `../../../plugins/content/presentation/skills/presentation-check/SKILL.md` |
+| A second opinion on a deck | `../../../plugins/content/presentation/skills/presentation-review/SKILL.md` |
+| Only the speaker notes | `../../../plugins/content/presentation/skills/presentation-notes/SKILL.md` |
+| Builds, slide transitions or kinetic headlines | `../../../plugins/content/presentation/skills/presentation-motion/SKILL.md` |
+| Only Arabic wording or typography | `../../../plugins/content/presentation/skills/presentation-arabic/SKILL.md` |
 | A change after the deck is finished | `deck_flow.py reopen decks/<slug> <stage> "<reason>"` from the earliest stage the change touches: facts go to brief, order goes to storyline, words go to content, look goes to design |
 
 ## Team workflows
@@ -53,9 +55,9 @@ Rooms are teams of sub-agents with opposing stances. They propose blind, attack 
 
 | Room | Open it when |
 |---|---|
-| `$presentation-storyline-room` | Which slide order and which action titles carry this talk to its goal inside the time? |
-| `$presentation-rehearsal-panel` | Would this deck hold a real room, and which slides will lose it? |
-| `$presentation-opening-closing-room` | Which opening and which closing make the room lean in and remember one thing? |
+| `../../../plugins/content/presentation/skills/storyline-room/SKILL.md` | Which slide order and which action titles carry this talk to its goal inside the time? |
+| `../../../plugins/content/presentation/skills/rehearsal-panel/SKILL.md` | Would this deck hold a real room, and which slides will lose it? |
+| `../../../plugins/content/presentation/skills/opening-closing-room/SKILL.md` | Which opening and which closing make the room lean in and remember one thing? |
 
 A room costs about nine agent runs for four members and one judge, so open one at a time and only for a decision that is worth it. State of a room is kept with `scripts/room.py` (`init`, `anonymize`, `check`, `status`, `letter`).
 
@@ -92,6 +94,28 @@ With the Workflow tool in the session (Claude Code), run these by name. Without 
 
 **When the tools are not in the chat** (the phone app and the web do not load them), run any of them from the shell: `node ../../../plugins/content/presentation/mcp/call_tool.mjs <tool> '<json>'`. Without a tool name it lists them all.
 
+## Other skills in this plugin
+
+Read the file of the one that fits the request, then follow it.
+
+- `opening-closing-room`: `../../../plugins/content/presentation/skills/opening-closing-room/SKILL.md`
+- `presentation-arabic`: `../../../plugins/content/presentation/skills/presentation-arabic/SKILL.md`
+- `presentation-brief`: `../../../plugins/content/presentation/skills/presentation-brief/SKILL.md`
+- `presentation-check`: `../../../plugins/content/presentation/skills/presentation-check/SKILL.md`
+- `presentation-content`: `../../../plugins/content/presentation/skills/presentation-content/SKILL.md`
+- `presentation-design`: `../../../plugins/content/presentation/skills/presentation-design/SKILL.md`
+- `presentation-export`: `../../../plugins/content/presentation/skills/presentation-export/SKILL.md`
+- `presentation-motion`: `../../../plugins/content/presentation/skills/presentation-motion/SKILL.md`
+- `presentation-notes`: `../../../plugins/content/presentation/skills/presentation-notes/SKILL.md`
+- `presentation-research`: `../../../plugins/content/presentation/skills/presentation-research/SKILL.md`
+- `presentation-review`: `../../../plugins/content/presentation/skills/presentation-review/SKILL.md`
+- `presentation-storyline`: `../../../plugins/content/presentation/skills/presentation-storyline/SKILL.md`
+- `presentation-versions`: `../../../plugins/content/presentation/skills/presentation-versions/SKILL.md`
+- `presentation-visuals`: `../../../plugins/content/presentation/skills/presentation-visuals/SKILL.md`
+- `project-scan`: `../../../plugins/content/presentation/skills/project-scan/SKILL.md`
+- `rehearsal-panel`: `../../../plugins/content/presentation/skills/rehearsal-panel/SKILL.md`
+- `storyline-room`: `../../../plugins/content/presentation/skills/storyline-room/SKILL.md`
+
 ## On Codex and Gemini CLI
 
-This skill comes from the `presentation` plugin in the Muath Al-Mutairi marketplace. Where it says to run an agent, read `../../../plugins/content/presentation/agents/<agent>.md` and do that job yourself. Where it says to run a workflow, read `../../../plugins/content/presentation/workflows/<workflow>.js` and follow its phases in order. Where it names another skill as `plugin:skill`, use `${plugin}-${skill}`. MCP tools are listed in `docs/cross-platform.md`.
+This skill comes from the `presentation` plugin. Where it says to run an agent, read `../../../plugins/content/presentation/agents/<agent>.md` and do that job yourself. Where it says to run a workflow, read `../../../plugins/content/presentation/workflows/<workflow>.js` and follow its phases in order. MCP tools are listed in `docs/cross-platform.md`.

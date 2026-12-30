@@ -3,6 +3,8 @@ name: pixel-portrait
 description: "Start here for avatars: thinks with him through questions, turns a photo or description into a crisp animated pixel avatar, or gives an existing pixel or illustrated avatar a new backdrop from his own world, tests it at 20 px and has a blind panel judge it. Use for: غير خلفية الأفاتار, صورة بكسل, حول صورتي بكسل, أفاتار بكسل, بكسل آرت, pixel portrait, pixel avatar, 8-bit me."
 ---
 
+> Paths that start with `../../../plugins/design/pixel-portrait` are relative to the folder of this SKILL.md. Turn them into absolute paths before you run a command. If that folder is missing, this skill was installed without the Muath Al-Mutairi marketplace: ask the user to clone https://github.com/Muath477/Marketplace and run `python3 scripts/sync_agent_skills.py --install ~/.agents/skills`.
+
 # Pixel portrait studio
 
 Turns a photo or a written description into a pixel portrait that reads clearly at 20 px and still looks good at 1024 px, or gives an avatar he already has a backdrop that is his. Then it animates, exports every size, and has it judged.
@@ -11,10 +13,10 @@ Turns a photo or a written description into a pixel portrait that reads clearly 
 
 1. `think-together`: questions with a recommended answer each, until `avatar-brief.md` is complete (workflow `../../../plugins/design/pixel-portrait/workflows/avatar-discovery.js`).
 2. `create` or `photo` for a new pixel avatar; `backdrop` for a new background on an existing avatar.
-3. `backdrop-lab` when he wants a backdrop idea nobody else has (workflow `$pixel-portrait-backdrop-lab`).
+3. `backdrop-lab` when he wants a backdrop idea nobody else has (workflow `../../../plugins/design/pixel-portrait/skills/backdrop-lab/SKILL.md`).
 4. `palette` for comfortable colors, matched to his site when he has one.
 5. `small-size`: the 20 px circle test on GitHub light and dark.
-6. `avatar-panel`: four blind reviewers (workflow `$pixel-portrait-avatar-panel`).
+6. `avatar-panel`: four blind reviewers (workflow `../../../plugins/design/pixel-portrait/skills/avatar-panel/SKILL.md`).
 7. `animate` and `export`.
 
 ## Quick start when he wants it fast
@@ -42,10 +44,10 @@ If he says "you choose", take `clean`, dusk, face framing, and animate.
 | Check a pixel image | `check` | none |
 | Questions first | `think-together` | `../../../plugins/design/pixel-portrait/workflows/avatar-discovery.js` |
 | New backdrop for any avatar | `backdrop` | none |
-| Original backdrop ideas | `backdrop-lab` | `$pixel-portrait-backdrop-lab` |
+| Original backdrop ideas | `backdrop-lab` | `../../../plugins/design/pixel-portrait/skills/backdrop-lab/SKILL.md` |
 | Comfortable colors | `palette` | none |
 | Does it read at 20 px | `small-size` | none |
-| Blind review | `avatar-panel` | `$pixel-portrait-avatar-panel` |
+| Blind review | `avatar-panel` | `../../../plugins/design/pixel-portrait/skills/avatar-panel/SKILL.md` |
 
 ## Tools
 
@@ -67,6 +69,23 @@ Nothing reaches him until `audit_pixel_image` says PASS on `avatar_512.png`: who
 - Never draw a known character, mascot or brand figure.
 - Write outputs to a new folder he names, or `pixel-out/` next to the photo.
 
+## Other skills in this plugin
+
+Read the file of the one that fits the request, then follow it.
+
+- `animate`: `../../../plugins/design/pixel-portrait/skills/animate/SKILL.md`
+- `avatar-panel`: `../../../plugins/design/pixel-portrait/skills/avatar-panel/SKILL.md`
+- `backdrop`: `../../../plugins/design/pixel-portrait/skills/backdrop/SKILL.md`
+- `backdrop-lab`: `../../../plugins/design/pixel-portrait/skills/backdrop-lab/SKILL.md`
+- `check`: `../../../plugins/design/pixel-portrait/skills/check/SKILL.md`
+- `create`: `../../../plugins/design/pixel-portrait/skills/create/SKILL.md`
+- `export`: `../../../plugins/design/pixel-portrait/skills/export/SKILL.md`
+- `palette`: `../../../plugins/design/pixel-portrait/skills/palette/SKILL.md`
+- `photo`: `../../../plugins/design/pixel-portrait/skills/photo/SKILL.md`
+- `small-size`: `../../../plugins/design/pixel-portrait/skills/small-size/SKILL.md`
+- `styles`: `../../../plugins/design/pixel-portrait/skills/styles/SKILL.md`
+- `think-together`: `../../../plugins/design/pixel-portrait/skills/think-together/SKILL.md`
+
 ## On Codex and Gemini CLI
 
-This skill comes from the `pixel-portrait` plugin in the Muath Al-Mutairi marketplace. Where it says to run an agent, read `../../../plugins/design/pixel-portrait/agents/<agent>.md` and do that job yourself. Where it says to run a workflow, read `../../../plugins/design/pixel-portrait/workflows/<workflow>.js` and follow its phases in order. Where it names another skill as `plugin:skill`, use `${plugin}-${skill}`. MCP tools are listed in `docs/cross-platform.md`.
+This skill comes from the `pixel-portrait` plugin. Where it says to run an agent, read `../../../plugins/design/pixel-portrait/agents/<agent>.md` and do that job yourself. Where it says to run a workflow, read `../../../plugins/design/pixel-portrait/workflows/<workflow>.js` and follow its phases in order. MCP tools are listed in `docs/cross-platform.md`.

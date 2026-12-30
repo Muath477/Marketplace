@@ -1,4 +1,0 @@
-interface:
-  display_name: "Fahm Organize"
-  short_description: "Turns a messy idea or many thoughts into one clear sentence,..."
-  default_prompt: "Use $fahm-organize for this task."
