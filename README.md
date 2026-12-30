@@ -36,6 +36,13 @@ On Claude Code 2.1.275 or later, one line adds the marketplace and the plugin to
 
 Install only the field you need. `uiux-studio` brings `ui-ux` with it, and `fahm` brings `iq` and `eli12`.
 
+
+## Codex and Gemini CLI
+
+The same skills work in Codex and Gemini CLI through the open Agent Skills standard. They live in `.agents/skills/`, generated from the plugins by `scripts/sync_agent_skills.py`. See [docs/cross-platform.md](docs/cross-platform.md).
+
+نفس المهارات تشتغل في Codex وGemini CLI من مجلد `.agents/skills/`. التفاصيل في [docs/cross-platform.md](docs/cross-platform.md).
+
 ## Start here
 
 | Field | Start with | Write something like |
@@ -64,7 +71,7 @@ Install only the field you need. `uiux-studio` brings `ui-ux` with it, and `fahm
 ```text
 .claude-plugin/marketplace.json   the list of every plugin
 plugins/jobs/                     wazifa
-plugins/design/                   ui-ux, uiux-studio
+plugins/design/                   ui-ux, uiux-studio, portfolio-studio, pixel-portrait
 plugins/learning/                 fahm, iq, research-flow, eli12, study-brief, human-voice, qudurat, lugha
 plugins/content/                  ad-montage, poster, presentation
 plugins/engineering/              github, prompt-engineering, project-mentor, muath-toolkit
@@ -100,6 +107,8 @@ Left out on purpose: plugins that submit applications on their own, send LinkedI
 |---|---|---|---|---|
 | `ui-ux` | Arabic-first interface design from the first scan to finished screens: live market research, three directions, locked tokens, measured browser checks and six independent checkers | Muath Al-Mutairi | [`plugins/design/ui-ux`](plugins/design/ui-ux) | MIT |
 | `uiux-studio` | The expert front door: turns an idea into a brief and built screens through ui-ux, then gathers verified second opinions from the partner plugins you installed | Muath Al-Mutairi | [`plugins/design/uiux-studio`](plugins/design/uiux-studio) | MIT |
+| `portfolio-studio` | Arabic-first developer portfolio that thinks with you: discovery questions, checkable proof from your repos, an idea lab with a cliché hunter, comfortable palettes, interactive layouts and a blind expert panel | Muath Al-Mutairi | [`plugins/design/portfolio-studio`](plugins/design/portfolio-studio) | MIT |
+| `pixel-portrait` | Avatars that are yours: questions first, crisp animated pixel avatars, new backdrops from your own world, a 16 px circle test and a blind review panel | Muath Al-Mutairi | [`plugins/design/pixel-portrait`](plugins/design/pixel-portrait) | MIT |
 
 Partners:
 
@@ -262,7 +271,7 @@ Partner plugins are not copied here. Each entry points to its author's repositor
 
 هذا المستودع لمعاذ المطيري، ويجمع بلوقناته لـ Claude في مكان واحد. فيه عشر مجالات: البحث عن وظيفة، وتصميم الواجهات، والتعلم، والمحتوى (إعلانات الفيديو والبوسترات والعروض)، والهندسة (الكود وقيت هب والبرومبتات والتجهيز لمناقشة المشروع)، وريادة الأعمال والمتاجر، والبيانات، والتسويق، والإنتاجية اليومية، والتعليم للمعلمين، والاستعداد للقدرات والتحصيلي والإنجليزي. كل مجال له بلوقنات أساسية مكتوبة هنا، ومعها بلوقنات شريكة من مطورين ثانين تنزل من مستودعاتهم.
 
-تضيف المستودع مرة وحدة من صفحة **Plugins** في تطبيق Claude باختيار **Add marketplace**، وتكتب `Muath477/Marketplace`. بعدها ثبّت اللي تحتاجه بس: `wazifa` للوظيفة، و`uiux-studio` للتصميم، و`fahm` للتعلم، و`poster` و`ad-montage` و`presentation` للمحتوى، و`github` للبرمجة، و`riyada` لفكرة مشروعك، و`bayan` لتحليل البيانات، و`taswiq` للتسويق، و`injaz` لإيميلاتك واجتماعاتك، و`qudurat` للقدرات والتحصيلي وستيب، و`lugha` للإنجليزي، و`mualim` للمعلمين، و`matjar` لمتجرك في سلة أو زد.
+تضيف المستودع مرة وحدة من صفحة **Plugins** في تطبيق Claude باختيار **Add marketplace**، وتكتب `Muath477/Marketplace`. بعدها ثبّت اللي تحتاجه بس: `wazifa` للوظيفة، و`uiux-studio` للتصميم، و`portfolio-studio` للبورتفوليو، و`pixel-portrait` للأفاتار، و`fahm` للتعلم، و`poster` و`ad-montage` و`presentation` للمحتوى، و`github` للبرمجة، و`riyada` لفكرة مشروعك، و`bayan` لتحليل البيانات، و`taswiq` للتسويق، و`injaz` لإيميلاتك واجتماعاتك، و`qudurat` للقدرات والتحصيلي وستيب، و`lugha` للإنجليزي، و`mualim` للمعلمين، و`matjar` لمتجرك في سلة أو زد.
 
 ## Rights
 
