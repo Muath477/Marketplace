@@ -7,7 +7,7 @@ description: "Start here for prompts: write, improve, fix or test one. Use for: 
 
 # Prompt Engineering (للمبتدئين والخبراء بأسلوب Human-GPT)
 
-نقطة الدخول الرئيسية لكل شغل هندسة البرومبت. إذا كان المستخدم **مبتدئاً أو كلامه عاماً**، ابدأ مباشرة بأسلوب **Human-GPT البشري السهل** في `../../references/human-gpt-voice.md` و`../../references/beginner-glossary.md`.
+نقطة الدخول الرئيسية لكل شغل هندسة البرومبت. إذا كان المستخدم **مبتدئاً أو كلامه عاماً**، ابدأ مباشرة بأسلوب **Human-GPT البشري السهل** في `../../../plugins/engineering/prompt-engineering/references/human-gpt-voice.md` و`../../../plugins/engineering/prompt-engineering/references/beginner-glossary.md`.
 
 ## عقد الأسلوب الإلزامي في كل المهارات
 

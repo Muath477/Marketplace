@@ -10,11 +10,11 @@ description: "Start here for natural human writing in Arabic or English, in your
 يصف البلوجين **ما تكتبه** و**لماذا** بالإيجاب، مع أمثلة قبل/بعد لكل قناة وتقييم ذاتي من 50، ويعمل تلقائياً عبر `hooks/hooks.json` بصيغة حقائق تفضيلية.
 
 ## المراجع الأساسية
-- التعليمات الإيجابية ومفاتيح الضبط: `../../references/core-instructions.md`
-- مقياس التقييم من 50 (`stop-slop`): `../../references/stop-slop-rubric.md`
-- 15 مثال قبل/بعد عبر القنوات الخمس: `../../references/channel-presets.md`
-- الأساس البحثي: `../../references/research-basis.md`
-- قاموس الأنماط والبدائل: `../../references/banned-phrases.md`
+- التعليمات الإيجابية ومفاتيح الضبط: `../../../plugins/learning/human-voice/references/core-instructions.md`
+- مقياس التقييم من 50 (`stop-slop`): `../../../plugins/learning/human-voice/references/stop-slop-rubric.md`
+- 15 مثال قبل/بعد عبر القنوات الخمس: `../../../plugins/learning/human-voice/references/channel-presets.md`
+- الأساس البحثي: `../../../plugins/learning/human-voice/references/research-basis.md`
+- قاموس الأنماط والبدائل: `../../../plugins/learning/human-voice/references/banned-phrases.md`
 
 ## الركائز الخمس
 

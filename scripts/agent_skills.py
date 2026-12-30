@@ -57,6 +57,13 @@ def link_skills(body, plugins, here, all_skills):
     return re.sub(pattern, lambda found: resolve_link(found.group(1), found.group(2), plugins, here, all_skills), body)
 
 
+def fix_relative(body, source_dir, here):
+    def rewrite(found):
+        path = (source_dir / found.group(0)).resolve()
+        return relative(path, here) if path.exists() else found.group(0)
+    return re.sub(r"(?:\.\./)+[\w./-]*\w", rewrite, body)
+
+
 def fill_root(folder, plugin_root):
     for file in folder.rglob("*.md"):
         text = file.read_text(encoding="utf-8")
@@ -84,6 +91,7 @@ def convert_skill(skill_file, plugin, plugin_root, target_root, plugins, all_ski
     root = relative(plugin_root, target)
     fields, body = split_frontmatter(skill_file.read_text(encoding="utf-8"))
     description = fields.get("description", "").strip('"')[:DESCRIPTION_LIMIT]
+    body = fix_relative(body, skill_file.parent, target)
     body = link_skills(body.replace("${CLAUDE_PLUGIN_ROOT}", root), plugins, target, all_skills)
     target.mkdir(parents=True, exist_ok=True)
     copy_folders(skill_file, target, plugin_root)
