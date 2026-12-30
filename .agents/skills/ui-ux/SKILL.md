@@ -3,6 +3,8 @@ name: ui-ux
 description: "Start here for interface design: from an idea, or improve one you have. Use for: واجهة, صمم لي واجهة, حسّن التصميم, ثيم, UI/UX, redesign."
 ---
 
+> Paths that start with `../../../plugins/design/ui-ux` are relative to the folder of this SKILL.md. Turn them into absolute paths before you run a command. If that folder is missing, this skill was installed without the Muath Al-Mutairi marketplace: ask the user to clone https://github.com/Muath477/Marketplace and run `python3 scripts/sync_agent_skills.py --install ~/.agents/skills`.
+
 # UI/UX
 
 The entry point of the UI/UX plugin. Two modes, one standard: the result must read as hand-crafted by a designer, never as AI output, and its code must read as written by a careful developer at a weak-to-good level.
@@ -80,9 +82,9 @@ Rooms are teams of sub-agents with opposing stances. They propose blind, attack 
 
 | Room | Open it when |
 |---|---|
-| `$ui-ux-direction-room` | Which design direction suits this product and its users inside the platform's constraints? |
-| `$ui-ux-ux-copy-room` | Which words make each button, label, error and empty state clear on the first read? |
-| `$ui-ux-screen-review-panel` | What stops this screen from being clear, accessible and right in Arabic, in the order to fix it? |
+| `../../../plugins/design/ui-ux/skills/direction-room/SKILL.md` | Which design direction suits this product and its users inside the platform's constraints? |
+| `../../../plugins/design/ui-ux/skills/ux-copy-room/SKILL.md` | Which words make each button, label, error and empty state clear on the first read? |
+| `../../../plugins/design/ui-ux/skills/screen-review-panel/SKILL.md` | What stops this screen from being clear, accessible and right in Arabic, in the order to fix it? |
 
 A room costs about nine agent runs for four members and one judge, so open one at a time and only for a decision that is worth it. State of a room is kept with `scripts/room.py` (`init`, `anonymize`, `check`, `status`, `letter`).
 
@@ -122,6 +124,32 @@ With the Workflow tool in the session (Claude Code), run these by name, with `pl
 
 **When the tools are not in the chat** (the phone app and the web do not load them), run any of them from the shell: `node ../../../plugins/design/ui-ux/mcp/call_tool.mjs <tool> '<json>'`. Without a tool name it lists them all.
 
+## Other skills in this plugin
+
+Read the file of the one that fits the request, then follow it.
+
+- `accessibility-audit`: `../../../plugins/design/ui-ux/skills/accessibility-audit/SKILL.md`
+- `auditors`: `../../../plugins/design/ui-ux/skills/auditors/SKILL.md`
+- `code-gate`: `../../../plugins/design/ui-ux/skills/code-gate/SKILL.md`
+- `data-interfaces`: `../../../plugins/design/ui-ux/skills/data-interfaces/SKILL.md`
+- `design-tokens`: `../../../plugins/design/ui-ux/skills/design-tokens/SKILL.md`
+- `direction-room`: `../../../plugins/design/ui-ux/skills/direction-room/SKILL.md`
+- `flows-and-ia`: `../../../plugins/design/ui-ux/skills/flows-and-ia/SKILL.md`
+- `forms-and-input`: `../../../plugins/design/ui-ux/skills/forms-and-input/SKILL.md`
+- `layout-and-responsive`: `../../../plugins/design/ui-ux/skills/layout-and-responsive/SKILL.md`
+- `live-check`: `../../../plugins/design/ui-ux/skills/live-check/SKILL.md`
+- `market-now`: `../../../plugins/design/ui-ux/skills/market-now/SKILL.md`
+- `motion-polish`: `../../../plugins/design/ui-ux/skills/motion-polish/SKILL.md`
+- `platform-design`: `../../../plugins/design/ui-ux/skills/platform-design/SKILL.md`
+- `project-scan`: `../../../plugins/design/ui-ux/skills/project-scan/SKILL.md`
+- `screen-review-panel`: `../../../plugins/design/ui-ux/skills/screen-review-panel/SKILL.md`
+- `ui-critique`: `../../../plugins/design/ui-ux/skills/ui-critique/SKILL.md`
+- `ui-hardening`: `../../../plugins/design/ui-ux/skills/ui-hardening/SKILL.md`
+- `ui-steer`: `../../../plugins/design/ui-ux/skills/ui-steer/SKILL.md`
+- `ux-copy-room`: `../../../plugins/design/ui-ux/skills/ux-copy-room/SKILL.md`
+- `ux-writing`: `../../../plugins/design/ui-ux/skills/ux-writing/SKILL.md`
+- `web-interface-review`: `../../../plugins/design/ui-ux/skills/web-interface-review/SKILL.md`
+
 ## On Codex and Gemini CLI
 
-This skill comes from the `ui-ux` plugin in the Muath Al-Mutairi marketplace. Where it says to run an agent, read `../../../plugins/design/ui-ux/agents/<agent>.md` and do that job yourself. Where it says to run a workflow, read `../../../plugins/design/ui-ux/workflows/<workflow>.js` and follow its phases in order. Where it names another skill as `plugin:skill`, use `${plugin}-${skill}`. MCP tools are listed in `docs/cross-platform.md`.
+This skill comes from the `ui-ux` plugin. Where it says to run an agent, read `../../../plugins/design/ui-ux/agents/<agent>.md` and do that job yourself. Where it says to run a workflow, read `../../../plugins/design/ui-ux/workflows/<workflow>.js` and follow its phases in order. MCP tools are listed in `docs/cross-platform.md`.

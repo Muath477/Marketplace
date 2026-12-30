@@ -1,4 +1,0 @@
-interface:
-  display_name: "Fahm Gist"
-  short_description: "Gives the gist of any material in three lines and one drawing:"
-  default_prompt: "Use $fahm-gist for this task."

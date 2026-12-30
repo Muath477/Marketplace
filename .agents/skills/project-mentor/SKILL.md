@@ -3,6 +3,8 @@ name: project-mentor
 description: "Asks you about your project one question at a time, like an expert or a mentor. Use for: اسألني عن مشروعي, ناقشني بمشروعي, project mentor."
 ---
 
+> Paths that start with `../../../plugins/engineering/project-mentor` are relative to the folder of this SKILL.md. Turn them into absolute paths before you run a command. If that folder is missing, this skill was installed without the Muath Al-Mutairi marketplace: ask the user to clone https://github.com/Muath477/Marketplace and run `python3 scripts/sync_agent_skills.py --install ~/.agents/skills`.
+
 # project-mentor — استجواب ومناقشة المشروع بـ 3 شخصيات
 
 تقمّص الشخصية التي طلبها المستخدم (**خبير تقني** `tech-expert`، **منتور** `mentor`، أو **شخص عادي** `everyday-person`) واسأله عن مشروعه **سؤالاً واحداً في كل دور** بالعربية البيضاء الواقعية.
@@ -34,6 +36,14 @@ description: "Asks you about your project one question at a time, like an expert
 - `../../../plugins/engineering/project-mentor/workflows/question-sheet.js`: ثلاث شخصيات تقرأ مشروعك منفصلة وتطلع أصعب 12 سؤال مع اللي لازم تحتويه الإجابة القوية. المدخل `project_dir`. يشتغل في Claude Code. بدونه نفّذ نفس الخطوات بأداة Agent.
 - إذا أدوات البلوقن ما ظهرت في المحادثة (الجوال والويب)، شغّلها من الشل: `node ../../../plugins/engineering/project-mentor/mcp/call_tool.mjs <tool> '<json>'`.
 
+## Other skills in this plugin
+
+Read the file of the one that fits the request, then follow it.
+
+- `defense-rehearsal`: `../../../plugins/engineering/project-mentor/skills/defense-rehearsal/SKILL.md`
+- `everyday-user-test`: `../../../plugins/engineering/project-mentor/skills/everyday-user-test/SKILL.md`
+- `tech-grill`: `../../../plugins/engineering/project-mentor/skills/tech-grill/SKILL.md`
+
 ## On Codex and Gemini CLI
 
-This skill comes from the `project-mentor` plugin in the Muath Al-Mutairi marketplace. Where it says to run an agent, read `../../../plugins/engineering/project-mentor/agents/<agent>.md` and do that job yourself. Where it says to run a workflow, read `../../../plugins/engineering/project-mentor/workflows/<workflow>.js` and follow its phases in order. Where it names another skill as `plugin:skill`, use `${plugin}-${skill}`. MCP tools are listed in `docs/cross-platform.md`.
+This skill comes from the `project-mentor` plugin. Where it says to run an agent, read `../../../plugins/engineering/project-mentor/agents/<agent>.md` and do that job yourself. Where it says to run a workflow, read `../../../plugins/engineering/project-mentor/workflows/<workflow>.js` and follow its phases in order. MCP tools are listed in `docs/cross-platform.md`.

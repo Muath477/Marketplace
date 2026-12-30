@@ -1,4 +1,0 @@
-interface:
-  display_name: "Iq Check"
-  short_description: "Measures a finished study page in a real browser before he re..."
-  default_prompt: "Use $iq-check for this task."

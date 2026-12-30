@@ -1,4 +1,0 @@
-interface:
-  display_name: "Iq Page"
-  short_description: "Builds the study page from the written sections and publishes..."
-  default_prompt: "Use $iq-page for this task."

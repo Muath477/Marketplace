@@ -3,6 +3,8 @@ name: research-flow
 description: "Start here for research across websites, GitHub and public posts, with sources. Use for: ابحث لي, ابحث في المواقع والقيت, بحث شامل, research, deep research."
 ---
 
+> Paths that start with `../../../plugins/learning/research-flow` are relative to the folder of this SKILL.md. Turn them into absolute paths before you run a command. If that folder is missing, this skill was installed without the Muath Al-Mutairi marketplace: ask the user to clone https://github.com/Muath477/Marketplace and run `python3 scripts/sync_agent_skills.py --install ~/.agents/skills`.
+
 # Research flow
 
 One question, many places to look, one report where every claim can be checked. Reply in Muath's language; skill files and notes stay in English, the report follows the question's language.
@@ -12,11 +14,11 @@ One question, many places to look, one report where every claim can be checked. 
 | He asks for | Run |
 |---|---|
 | A thorough answer, comparison or report | the full workflow below |
-| Only GitHub repos or code for something | `$research-flow-github-sweep` (brief first if the question is vague) |
-| Only what people say on social platforms | `$research-flow-social-sweep` |
-| To check a claim or a finished text | `$research-flow-evidence-check` |
-| To settle the angles of a wide question with a team | `$research-flow-angle-room` |
-| To settle sources that disagree | `$research-flow-conflict-room` |
+| Only GitHub repos or code for something | `../../../plugins/learning/research-flow/skills/github-sweep/SKILL.md` (brief first if the question is vague) |
+| Only what people say on social platforms | `../../../plugins/learning/research-flow/skills/social-sweep/SKILL.md` |
+| To check a claim or a finished text | `../../../plugins/learning/research-flow/skills/evidence-check/SKILL.md` |
+| To settle the angles of a wide question with a team | `../../../plugins/learning/research-flow/skills/angle-room/SKILL.md` |
+| To settle sources that disagree | `../../../plugins/learning/research-flow/skills/conflict-room/SKILL.md` |
 | An older report brought up to date ("حدّث البحث") | the `../../../plugins/learning/research-flow/workflows/research-refresh.js` workflow, or its steps by hand |
 | A quick fact | answer directly with one search; no workflow |
 
@@ -63,6 +65,20 @@ With the Workflow tool in the session (Claude Code), run these by name after the
 
 **When the tools are not in the chat** (the phone app and the web do not load them), run any of them from the shell: `node ../../../plugins/learning/research-flow/mcp/call_tool.mjs <tool> '<json>'`. Without a tool name it lists them all.
 
+## Other skills in this plugin
+
+Read the file of the one that fits the request, then follow it.
+
+- `angle-room`: `../../../plugins/learning/research-flow/skills/angle-room/SKILL.md`
+- `conflict-room`: `../../../plugins/learning/research-flow/skills/conflict-room/SKILL.md`
+- `evidence-check`: `../../../plugins/learning/research-flow/skills/evidence-check/SKILL.md`
+- `github-sweep`: `../../../plugins/learning/research-flow/skills/github-sweep/SKILL.md`
+- `research-brief`: `../../../plugins/learning/research-flow/skills/research-brief/SKILL.md`
+- `research-report`: `../../../plugins/learning/research-flow/skills/research-report/SKILL.md`
+- `social-sweep`: `../../../plugins/learning/research-flow/skills/social-sweep/SKILL.md`
+- `source-plan`: `../../../plugins/learning/research-flow/skills/source-plan/SKILL.md`
+- `web-sweep`: `../../../plugins/learning/research-flow/skills/web-sweep/SKILL.md`
+
 ## On Codex and Gemini CLI
 
-This skill comes from the `research-flow` plugin in the Muath Al-Mutairi marketplace. Where it says to run an agent, read `../../../plugins/learning/research-flow/agents/<agent>.md` and do that job yourself. Where it says to run a workflow, read `../../../plugins/learning/research-flow/workflows/<workflow>.js` and follow its phases in order. Where it names another skill as `plugin:skill`, use `${plugin}-${skill}`. MCP tools are listed in `docs/cross-platform.md`.
+This skill comes from the `research-flow` plugin. Where it says to run an agent, read `../../../plugins/learning/research-flow/agents/<agent>.md` and do that job yourself. Where it says to run a workflow, read `../../../plugins/learning/research-flow/workflows/<workflow>.js` and follow its phases in order. MCP tools are listed in `docs/cross-platform.md`.

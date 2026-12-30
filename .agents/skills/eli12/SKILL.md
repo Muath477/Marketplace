@@ -3,6 +3,8 @@ name: eli12
 description: "Explains any idea, error or topic so a 12-year-old gets it, with everyday examples. Use for: اشرح لي ببساطة, كأني عمري 12, بسّطها, explain simply."
 ---
 
+> Paths that start with `../../../plugins/learning/eli12` are relative to the folder of this SKILL.md. Turn them into absolute paths before you run a command. If that folder is missing, this skill was installed without the Muath Al-Mutairi marketplace: ask the user to clone https://github.com/Muath477/Marketplace and run `python3 scripts/sync_agent_skills.py --install ~/.agents/skills`.
+
 # ELI12 — الشرح بلغة عمر 12 سنة وبنبرة Human-GPT
 
 اشرح الفكرة لصديق ذكي عمره 12 سنة يعرف الحياة اليومية (ألعاب، مطاعم، ليغو، مدرسة، كرة قدم، جوال)، لكنه **ما يعرف ولا كلمة من مصطلحات التخصص**.
@@ -36,6 +38,14 @@ description: "Explains any idea, error or topic so a 12-year-old gets it, with e
 - `../../../plugins/learning/eli12/workflows/explain-and-check.js`: يشرح إيجنت، ويفحصه إيجنت ثاني، ويعيد الكتابة حتى ينجح أو تخلص ثلاث جولات. المدخل `topic`. يشتغل في Claude Code. بدونه نفّذ نفس الخطوات بأداة Agent.
 - إذا أدوات البلوقن ما ظهرت في المحادثة (الجوال والويب)، شغّلها من الشل: `node ../../../plugins/learning/eli12/mcp/call_tool.mjs <tool> '<json>'`.
 
+## Other skills in this plugin
+
+Read the file of the one that fits the request, then follow it.
+
+- `eli12-code-walkthrough`: `../../../plugins/learning/eli12/skills/eli12-code-walkthrough/SKILL.md`
+- `eli12-mini-quiz`: `../../../plugins/learning/eli12/skills/eli12-mini-quiz/SKILL.md`
+- `eli12-story-analogy`: `../../../plugins/learning/eli12/skills/eli12-story-analogy/SKILL.md`
+
 ## On Codex and Gemini CLI
 
-This skill comes from the `eli12` plugin in the Muath Al-Mutairi marketplace. Where it says to run an agent, read `../../../plugins/learning/eli12/agents/<agent>.md` and do that job yourself. Where it says to run a workflow, read `../../../plugins/learning/eli12/workflows/<workflow>.js` and follow its phases in order. Where it names another skill as `plugin:skill`, use `${plugin}-${skill}`. MCP tools are listed in `docs/cross-platform.md`.
+This skill comes from the `eli12` plugin. Where it says to run an agent, read `../../../plugins/learning/eli12/agents/<agent>.md` and do that job yourself. Where it says to run a workflow, read `../../../plugins/learning/eli12/workflows/<workflow>.js` and follow its phases in order. MCP tools are listed in `docs/cross-platform.md`.

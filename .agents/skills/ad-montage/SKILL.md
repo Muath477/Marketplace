@@ -3,41 +3,43 @@ name: ad-montage
 description: "Start here for any video or ad: product, service, place or event. Use for: سو لي إعلان, مونتاج, فيديو ترويجي, make an ad, promo video."
 ---
 
+> Paths that start with `../../../plugins/content/ad-montage` are relative to the folder of this SKILL.md. Turn them into absolute paths before you run a command. If that folder is missing, this skill was installed without the Muath Al-Mutairi marketplace: ask the user to clone https://github.com/Muath477/Marketplace and run `python3 scripts/sync_agent_skills.py --install ~/.agents/skills`.
+
 # Ad Montage
 
 Single entry point of the plugin. Decide which stage the person is at, then load the matching skill with the Skill tool and follow it.
 
-**Talk before tokens.** Any request that ends in a video starts with `$ad-montage-montage-mood`. No research, agent, workflow or render runs before his yes on the mood and the scenario. Only checking, resizing or fixing a finished video skips it.
+**Talk before tokens.** Any request that ends in a video starts with `../../../plugins/content/ad-montage/skills/montage-mood/SKILL.md`. No research, agent, workflow or render runs before his yes on the mood and the scenario. Only checking, resizing or fixing a finished video skips it.
 
 ## Routing
 
 | The person has or wants | Load |
 |---|---|
-| A finished video of anything, from idea to files ("سو لي مقطع", "فيديو ترويجي", "مونتاج كامل"). **The default** | `$ad-montage-montage-studio` |
-| The feeling or the scenario of a video, before any work ("هادي ولا حماسي", "وش السيناريو") | `$ad-montage-montage-mood` |
-| One missing shot or picture, or "استخدم كانفا" | `$ad-montage-montage-generate` |
-| A creative idea only ("أبغى فكرة تشد") | `$ad-montage-montage-creative-methods` |
-| Short samples to choose a style from | `$ad-montage-montage-samples` |
-| A reaction to a video ("قديم", "مو تفاعلي", "شيل هذا المشهد") | `$ad-montage-montage-feedback` |
-| A campaign of several clips, a launch plan | `$ad-montage-montage-campaign` |
-| Voice timing, beats or a mix | `$ad-montage-montage-voice` |
-| Screens captured, or a phone filming list | `$ad-montage-montage-shots` |
-| A timeline built or rendered | `$ad-montage-montage-build` |
-| All sizes and the WhatsApp copy | `$ad-montage-montage-versions` |
-| Numbers of published videos | `$ad-montage-montage-results` |
-| A raw or untested ad idea ("فكرة إعلان", "اختبر فكرة الإعلان", `/ad-montage:idea`) | `$ad-montage-ad-deep-think` -> `$ad-montage-ad-idea-lab` -> `$ad-montage-ad-market-intel` -> `$ad-montage-ad-stress-test` |
-| Design video ad visuals, motion tempo, grade & captions on brand/idea theme ("على ثيم المنصة", "تصميم على الفكرة", `/ad-montage:theme`) | `$ad-montage-ad-theme-direction` (`montage_theme_extract` + `montage_theme_lock` + `montage_theme_audit`) |
-| An ad or teaser for his own project or platform, and no `project_profile.md` yet | `$ad-montage-ad-project-scan`, then `$ad-montage-ad-theme-direction`, then `$ad-montage-ad-brief` |
-| "Make me an ad" with no brief yet | `$ad-montage-ad-brief` |
-| An approved brief, and a large crew with task cards and a budget, or generated footage | `$ad-montage-montage-manager` |
-| An approved brief and he wants it done step by step with him in every stage | `$ad-montage-ad-production` |
-| A website, web app or learning platform to promote from its real screens | `$ad-montage-ad-project-scan`, then `$ad-montage-platform-promo`, then `montage-manager` for production |
-| A finished master to resize, shorten, test hooks on, or translate | `$ad-montage-ad-cutdowns` |
-| A render or cutdown to check before publishing | `$ad-montage-ad-audit` (independent) or `$ad-montage-ad-qa` (the checklist itself) |
-| A writers team to debate the hook and script direction | `$ad-montage-montage-writers-room` |
-| To test several hooks and pick the winner per platform | `$ad-montage-montage-hook-lab` |
-| A team to review the rough cut before captions and mix | `$ad-montage-montage-cut-review-room` |
-| An audience panel before publishing | `$ad-montage-montage-premiere-panel` |
+| A finished video of anything, from idea to files ("سو لي مقطع", "فيديو ترويجي", "مونتاج كامل"). **The default** | `../../../plugins/content/ad-montage/skills/montage-studio/SKILL.md` |
+| The feeling or the scenario of a video, before any work ("هادي ولا حماسي", "وش السيناريو") | `../../../plugins/content/ad-montage/skills/montage-mood/SKILL.md` |
+| One missing shot or picture, or "استخدم كانفا" | `../../../plugins/content/ad-montage/skills/montage-generate/SKILL.md` |
+| A creative idea only ("أبغى فكرة تشد") | `../../../plugins/content/ad-montage/skills/montage-creative-methods/SKILL.md` |
+| Short samples to choose a style from | `../../../plugins/content/ad-montage/skills/montage-samples/SKILL.md` |
+| A reaction to a video ("قديم", "مو تفاعلي", "شيل هذا المشهد") | `../../../plugins/content/ad-montage/skills/montage-feedback/SKILL.md` |
+| A campaign of several clips, a launch plan | `../../../plugins/content/ad-montage/skills/montage-campaign/SKILL.md` |
+| Voice timing, beats or a mix | `../../../plugins/content/ad-montage/skills/montage-voice/SKILL.md` |
+| Screens captured, or a phone filming list | `../../../plugins/content/ad-montage/skills/montage-shots/SKILL.md` |
+| A timeline built or rendered | `../../../plugins/content/ad-montage/skills/montage-build/SKILL.md` |
+| All sizes and the WhatsApp copy | `../../../plugins/content/ad-montage/skills/montage-versions/SKILL.md` |
+| Numbers of published videos | `../../../plugins/content/ad-montage/skills/montage-results/SKILL.md` |
+| A raw or untested ad idea ("فكرة إعلان", "اختبر فكرة الإعلان", `/ad-montage:idea`) | `../../../plugins/content/ad-montage/skills/ad-deep-think/SKILL.md` -> `../../../plugins/content/ad-montage/skills/ad-idea-lab/SKILL.md` -> `../../../plugins/content/ad-montage/skills/ad-market-intel/SKILL.md` -> `../../../plugins/content/ad-montage/skills/ad-stress-test/SKILL.md` |
+| Design video ad visuals, motion tempo, grade & captions on brand/idea theme ("على ثيم المنصة", "تصميم على الفكرة", `/ad-montage:theme`) | `../../../plugins/content/ad-montage/skills/ad-theme-direction/SKILL.md` (`montage_theme_extract` + `montage_theme_lock` + `montage_theme_audit`) |
+| An ad or teaser for his own project or platform, and no `project_profile.md` yet | `../../../plugins/content/ad-montage/skills/ad-project-scan/SKILL.md`, then `../../../plugins/content/ad-montage/skills/ad-theme-direction/SKILL.md`, then `../../../plugins/content/ad-montage/skills/ad-brief/SKILL.md` |
+| "Make me an ad" with no brief yet | `../../../plugins/content/ad-montage/skills/ad-brief/SKILL.md` |
+| An approved brief, and a large crew with task cards and a budget, or generated footage | `../../../plugins/content/ad-montage/skills/montage-manager/SKILL.md` |
+| An approved brief and he wants it done step by step with him in every stage | `../../../plugins/content/ad-montage/skills/ad-production/SKILL.md` |
+| A website, web app or learning platform to promote from its real screens | `../../../plugins/content/ad-montage/skills/ad-project-scan/SKILL.md`, then `../../../plugins/content/ad-montage/skills/platform-promo/SKILL.md`, then `montage-manager` for production |
+| A finished master to resize, shorten, test hooks on, or translate | `../../../plugins/content/ad-montage/skills/ad-cutdowns/SKILL.md` |
+| A render or cutdown to check before publishing | `../../../plugins/content/ad-montage/skills/ad-audit/SKILL.md` (independent) or `../../../plugins/content/ad-montage/skills/ad-qa/SKILL.md` (the checklist itself) |
+| A writers team to debate the hook and script direction | `../../../plugins/content/ad-montage/skills/montage-writers-room/SKILL.md` |
+| To test several hooks and pick the winner per platform | `../../../plugins/content/ad-montage/skills/montage-hook-lab/SKILL.md` |
+| A team to review the rough cut before captions and mix | `../../../plugins/content/ad-montage/skills/montage-cut-review-room/SKILL.md` |
+| An audience panel before publishing | `../../../plugins/content/ad-montage/skills/montage-premiere-panel/SKILL.md` |
 | One crew job only: a script, a scene plan, footage, voice, a cut, captions | the matching role skill below |
 
 ## Two ways to produce
@@ -54,14 +56,14 @@ The plugin serves any product, service, place or event. Never carry one project'
 
 | Role skill | Stage | Deliverable |
 |---|---|---|
-| `$ad-montage-montage-script` | research, script | hook options, proof, script |
-| `$ad-montage-montage-storyboard` | scene_plan | second-by-second scene plan |
-| `$ad-montage-montage-motion` | scene_plan | mute test, one motion signature, motion sheet per shot |
-| `$ad-montage-montage-assets` | assets | asset manifest with rights |
-| `$ad-montage-montage-sound` | assets, compose | voice, music, final mix |
-| `$ad-montage-montage-edit` | edit | the paced cut |
-| `$ad-montage-montage-captions` | compose | captions, end card, final render |
-| `$ad-montage-ad-audit` | audit | independent verdict |
+| `../../../plugins/content/ad-montage/skills/montage-script/SKILL.md` | research, script | hook options, proof, script |
+| `../../../plugins/content/ad-montage/skills/montage-storyboard/SKILL.md` | scene_plan | second-by-second scene plan |
+| `../../../plugins/content/ad-montage/skills/montage-motion/SKILL.md` | scene_plan | mute test, one motion signature, motion sheet per shot |
+| `../../../plugins/content/ad-montage/skills/montage-assets/SKILL.md` | assets | asset manifest with rights |
+| `../../../plugins/content/ad-montage/skills/montage-sound/SKILL.md` | assets, compose | voice, music, final mix |
+| `../../../plugins/content/ad-montage/skills/montage-edit/SKILL.md` | edit | the paced cut |
+| `../../../plugins/content/ad-montage/skills/montage-captions/SKILL.md` | compose | captions, end card, final render |
+| `../../../plugins/content/ad-montage/skills/ad-audit/SKILL.md` | audit | independent verdict |
 
 ## Team workflows
 
@@ -116,6 +118,47 @@ With the Workflow tool in the session (Claude Code), run these by name. Without 
 
 **When the tools are not in the chat** (the phone app and the web do not load them), any tool above runs from the shell: `node ../../../plugins/content/ad-montage/mcp/call_tool.mjs <tool> '<json>'`. Without a tool name it lists them all.
 
+## Other skills in this plugin
+
+Read the file of the one that fits the request, then follow it.
+
+- `ad-audit`: `../../../plugins/content/ad-montage/skills/ad-audit/SKILL.md`
+- `ad-brief`: `../../../plugins/content/ad-montage/skills/ad-brief/SKILL.md`
+- `ad-cutdowns`: `../../../plugins/content/ad-montage/skills/ad-cutdowns/SKILL.md`
+- `ad-deep-think`: `../../../plugins/content/ad-montage/skills/ad-deep-think/SKILL.md`
+- `ad-idea-lab`: `../../../plugins/content/ad-montage/skills/ad-idea-lab/SKILL.md`
+- `ad-market-intel`: `../../../plugins/content/ad-montage/skills/ad-market-intel/SKILL.md`
+- `ad-production`: `../../../plugins/content/ad-montage/skills/ad-production/SKILL.md`
+- `ad-project-scan`: `../../../plugins/content/ad-montage/skills/ad-project-scan/SKILL.md`
+- `ad-qa`: `../../../plugins/content/ad-montage/skills/ad-qa/SKILL.md`
+- `ad-stress-test`: `../../../plugins/content/ad-montage/skills/ad-stress-test/SKILL.md`
+- `ad-theme-direction`: `../../../plugins/content/ad-montage/skills/ad-theme-direction/SKILL.md`
+- `montage-assets`: `../../../plugins/content/ad-montage/skills/montage-assets/SKILL.md`
+- `montage-build`: `../../../plugins/content/ad-montage/skills/montage-build/SKILL.md`
+- `montage-campaign`: `../../../plugins/content/ad-montage/skills/montage-campaign/SKILL.md`
+- `montage-captions`: `../../../plugins/content/ad-montage/skills/montage-captions/SKILL.md`
+- `montage-creative-methods`: `../../../plugins/content/ad-montage/skills/montage-creative-methods/SKILL.md`
+- `montage-cut-review-room`: `../../../plugins/content/ad-montage/skills/montage-cut-review-room/SKILL.md`
+- `montage-edit`: `../../../plugins/content/ad-montage/skills/montage-edit/SKILL.md`
+- `montage-feedback`: `../../../plugins/content/ad-montage/skills/montage-feedback/SKILL.md`
+- `montage-generate`: `../../../plugins/content/ad-montage/skills/montage-generate/SKILL.md`
+- `montage-hook-lab`: `../../../plugins/content/ad-montage/skills/montage-hook-lab/SKILL.md`
+- `montage-manager`: `../../../plugins/content/ad-montage/skills/montage-manager/SKILL.md`
+- `montage-mood`: `../../../plugins/content/ad-montage/skills/montage-mood/SKILL.md`
+- `montage-motion`: `../../../plugins/content/ad-montage/skills/montage-motion/SKILL.md`
+- `montage-premiere-panel`: `../../../plugins/content/ad-montage/skills/montage-premiere-panel/SKILL.md`
+- `montage-results`: `../../../plugins/content/ad-montage/skills/montage-results/SKILL.md`
+- `montage-samples`: `../../../plugins/content/ad-montage/skills/montage-samples/SKILL.md`
+- `montage-script`: `../../../plugins/content/ad-montage/skills/montage-script/SKILL.md`
+- `montage-shots`: `../../../plugins/content/ad-montage/skills/montage-shots/SKILL.md`
+- `montage-sound`: `../../../plugins/content/ad-montage/skills/montage-sound/SKILL.md`
+- `montage-storyboard`: `../../../plugins/content/ad-montage/skills/montage-storyboard/SKILL.md`
+- `montage-studio`: `../../../plugins/content/ad-montage/skills/montage-studio/SKILL.md`
+- `montage-versions`: `../../../plugins/content/ad-montage/skills/montage-versions/SKILL.md`
+- `montage-voice`: `../../../plugins/content/ad-montage/skills/montage-voice/SKILL.md`
+- `montage-writers-room`: `../../../plugins/content/ad-montage/skills/montage-writers-room/SKILL.md`
+- `platform-promo`: `../../../plugins/content/ad-montage/skills/platform-promo/SKILL.md`
+
 ## On Codex and Gemini CLI
 
-This skill comes from the `ad-montage` plugin in the Muath Al-Mutairi marketplace. Where it says to run an agent, read `../../../plugins/content/ad-montage/agents/<agent>.md` and do that job yourself. Where it says to run a workflow, read `../../../plugins/content/ad-montage/workflows/<workflow>.js` and follow its phases in order. Where it names another skill as `plugin:skill`, use `${plugin}-${skill}`. MCP tools are listed in `docs/cross-platform.md`.
+This skill comes from the `ad-montage` plugin. Where it says to run an agent, read `../../../plugins/content/ad-montage/agents/<agent>.md` and do that job yourself. Where it says to run a workflow, read `../../../plugins/content/ad-montage/workflows/<workflow>.js` and follow its phases in order. MCP tools are listed in `docs/cross-platform.md`.

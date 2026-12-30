@@ -5,8 +5,11 @@ Claude Code reads `.claude-plugin/marketplace.json` and `plugins/`. Codex and Ge
 ## How it works
 
 - Every plugin keeps its source of truth in `plugins/<field>/<plugin>/skills/<skill>/SKILL.md`.
-- `scripts/sync_agent_skills.py` writes one folder per skill into `.agents/skills/`, named `<plugin>-<skill>` (the entry skill keeps the plugin's name), with the standard `name` and `description` frontmatter.
-- Paths to the plugin's scripts, references, agents and workflows become relative paths back into `plugins/`, so nothing heavy is copied.
+- `scripts/sync_agent_skills.py` writes the 26 entry skills into `.agents/skills/`, one per plugin, with the standard `name` and `description` frontmatter. Codex shortens its skill list at startup once the names and descriptions pass about 2% of the context (around 8,000 characters); the 26 entries take about 5,000.
+- Each entry skill ends with the list of the plugin's other skills and their paths in `plugins/`, so Codex and Gemini read a sub-skill when the request needs it.
+- `--all` writes every skill instead (`<plugin>-<skill>`, about 350 folders), for tools with no such limit.
+- Paths to the plugin's scripts, references, agents and workflows become relative paths back into `plugins/`, so nothing heavy is copied. A note at the top of each skill says they are relative to the skill's folder, to turn them into absolute paths before running a command, and what to do if the folder is missing.
+- A skill copied alone (for example `gemini skills install <repo> --path .agents/skills/poster`) has no `plugins/` folder beside it, so its scripts are missing. Clone the repo and use `--install` instead: it writes absolute paths to your clone.
 - Each generated skill ends with a short note for Codex and Gemini: an agent becomes a file to read and follow, a workflow becomes phases to follow in order.
 - Every generated skill also gets `agents/openai.yaml` for Codex: a display name, a short description, a starter prompt and the MCP servers it needs.
 - Claude-only parts stay in the plugins: subagents, workflows run by Claude, `plugin.json` and each plugin's `hooks/hooks.json`.
@@ -37,7 +40,7 @@ To use the skills in any folder:
 ```bash
 python3 scripts/sync_agent_skills.py --install ~/.agents/skills
 ```
-Add `--entry-only` to install only one entry skill per plugin; Codex warns when the skill list is very long.
+Add `--all` to install every skill, not only the 26 entries.
 
 ### Gemini CLI
 Gemini CLI reads `.agents/skills/` in the workspace (it takes precedence over `.gemini/skills/`) and `~/.agents/skills/`. Use the same `--install` command, or link the folder:
@@ -62,4 +65,4 @@ The `agent-skills` GitHub Action runs `--check` on every pull request and fails 
 
 ## بالعربي
 
-نفس الإضافات الحين تشتغل في Claude Code وCodex وGemini CLI. Claude يقرأ الإضافات زي ما هي، وCodex وGemini يقرون مجلد `.agents/skills/` اللي يولّده السكربت من نفس الملفات. والهوكس تشتغل في الثلاثة: Claude من ملف الإضافة، وCodex من `.codex/hooks.json`، وGemini من `.gemini/settings.json`. هوكس Codex وGemini تشتغل لما تفتحهم داخل مجلد الماركت بليس نفسه، والأمر `--install` ينسخ المهارات بس بدون الهوكس. كل ما عدّلت مهارة أو هوك، شغّل `python3 scripts/sync_agent_skills.py`، والفحص التلقائي في GitHub ينبهك إذا نسيت.
+نفس الإضافات الحين تشتغل في Claude Code وCodex وGemini CLI. في `.agents/skills/` المداخل الـ 26 بس عشان Codex ما يقص القائمة، وكل مدخل يدل على مهاراته الفرعية داخل `plugins/`. والمهارة تحتاج الريبو كامل: لا تثبتها لحالها، استخدم `--install`. Claude يقرأ الإضافات زي ما هي، وCodex وGemini يقرون مجلد `.agents/skills/` اللي يولّده السكربت من نفس الملفات. والهوكس تشتغل في الثلاثة: Claude من ملف الإضافة، وCodex من `.codex/hooks.json`، وGemini من `.gemini/settings.json`. هوكس Codex وGemini تشتغل لما تفتحهم داخل مجلد الماركت بليس نفسه، والأمر `--install` ينسخ المهارات بس بدون الهوكس. كل ما عدّلت مهارة أو هوك، شغّل `python3 scripts/sync_agent_skills.py`، والفحص التلقائي في GitHub ينبهك إذا نسيت.
