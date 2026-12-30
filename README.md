@@ -36,6 +36,13 @@ On Claude Code 2.1.275 or later, one line adds the marketplace and the plugin to
 
 Install only the field you need. `uiux-studio` brings `ui-ux` with it, and `fahm` brings `iq` and `eli12`.
 
+
+## Codex and Gemini CLI
+
+The same skills work in Codex and Gemini CLI through the open Agent Skills standard. They live in `.agents/skills/`, generated from the plugins by `scripts/sync_agent_skills.py`. See [docs/cross-platform.md](docs/cross-platform.md).
+
+نفس المهارات تشتغل في Codex وGemini CLI من مجلد `.agents/skills/`. التفاصيل في [docs/cross-platform.md](docs/cross-platform.md).
+
 ## Start here
 
 | Field | Start with | Write something like |

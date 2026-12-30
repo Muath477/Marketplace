@@ -1,0 +1,86 @@
+import argparse
+import filecmp
+import json
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+from agent_skills import build_skills, local_plugins
+
+REPO = Path(__file__).resolve().parent.parent
+TARGET = REPO / ".agents" / "skills"
+
+
+def same_tree(first, second):
+    compare = filecmp.dircmp(first, second)
+    if compare.left_only or compare.right_only or compare.diff_files or compare.funny_files:
+        return False
+    return all(same_tree(first / name, second / name) for name in compare.common_dirs)
+
+
+def sync(entry_only):
+    shutil.rmtree(TARGET, ignore_errors=True)
+    made = build_skills(REPO, TARGET, entry_only)
+    print(f"{len(made)} skills written to .agents/skills")
+
+
+def check(entry_only):
+    with tempfile.TemporaryDirectory(dir=REPO) as folder:
+        fresh = Path(folder) / "skills"
+        build_skills(REPO, fresh, entry_only)
+        if not TARGET.exists() or not same_tree(fresh, TARGET):
+            sys.exit(".agents/skills is out of date. Run: python3 scripts/sync_agent_skills.py")
+    print(".agents/skills is up to date")
+
+
+def install(destination, entry_only):
+    destination = Path(destination).expanduser()
+    with tempfile.TemporaryDirectory() as folder:
+        staging = Path(folder) / "skills"
+        made = build_skills(REPO, staging, entry_only)
+        for name in made:
+            text = (staging / name / "SKILL.md").read_text(encoding="utf-8")
+            (staging / name / "SKILL.md").write_text(text.replace("../../../plugins/", f"{REPO.as_posix()}/plugins/"), encoding="utf-8")
+            shutil.copytree(staging / name, destination / name, dirs_exist_ok=True)
+    print(f"{len(made)} skills installed into {destination}")
+
+
+def mcp_servers():
+    servers = {}
+    for plugin, root in local_plugins(REPO):
+        config = root / ".mcp.json"
+        if config.exists():
+            text = config.read_text(encoding="utf-8").replace("${CLAUDE_PLUGIN_ROOT}", root.resolve().as_posix())
+            servers.update(json.loads(text).get("mcpServers", {}))
+    return servers
+
+
+def print_mcp(platform):
+    servers = {name: spec for name, spec in mcp_servers().items() if "command" in spec}
+    if platform == "gemini":
+        print(json.dumps({"mcpServers": servers}, indent=2))
+        return
+    for name, spec in servers.items():
+        print(f"[mcp_servers.{name}]\ncommand = {json.dumps(spec['command'])}\nargs = {json.dumps(spec.get('args', []))}\n")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Share the marketplace skills with Codex and Gemini CLI through .agents/skills")
+    parser.add_argument("--check", action="store_true", help="fail if .agents/skills is out of date")
+    parser.add_argument("--install", metavar="DIR", help="copy the skills into DIR, for example ~/.agents/skills")
+    parser.add_argument("--mcp", choices=["codex", "gemini"], help="print the MCP server settings for this clone")
+    parser.add_argument("--entry-only", action="store_true", help="only the entry skill of each plugin")
+    args = parser.parse_args()
+    if args.mcp:
+        print_mcp(args.mcp)
+    elif args.install:
+        install(args.install, args.entry_only)
+    elif args.check:
+        check(args.entry_only)
+    else:
+        sync(args.entry_only)
+
+
+if __name__ == "__main__":
+    main()
