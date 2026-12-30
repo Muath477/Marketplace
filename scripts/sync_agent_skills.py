@@ -56,7 +56,7 @@ def point_to_repo(skill_folder):
 
 def install(destination, all_skills):
     destination = Path(destination).expanduser()
-    with tempfile.TemporaryDirectory() as folder:
+    with tempfile.TemporaryDirectory(dir=REPO) as folder:
         staging = Path(folder) / "skills"
         made = build_skills(REPO, staging, all_skills)
         for name in made:
