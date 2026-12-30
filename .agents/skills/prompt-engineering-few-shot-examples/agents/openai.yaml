@@ -1,0 +1,10 @@
+interface:
+  display_name: "Prompt Engineering Few Shot Examples"
+  short_description: "Designs the examples inside a prompt."
+  default_prompt: "Use $prompt-engineering-few-shot-examples for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "prompt-engineering-tools"
+      description: "prompt-engineering-tools tools from the plugin"
+      transport: "stdio"

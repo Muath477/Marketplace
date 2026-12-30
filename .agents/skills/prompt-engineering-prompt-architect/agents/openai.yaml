@@ -1,0 +1,10 @@
+interface:
+  display_name: "Prompt Engineering Prompt Architect"
+  short_description: "Builds a complete prompt from a raw idea."
+  default_prompt: "Use $prompt-engineering-prompt-architect for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "prompt-engineering-tools"
+      description: "prompt-engineering-tools tools from the plugin"
+      transport: "stdio"

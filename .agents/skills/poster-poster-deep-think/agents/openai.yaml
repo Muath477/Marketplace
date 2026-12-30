@@ -1,0 +1,18 @@
+interface:
+  display_name: "Poster Poster Deep Think"
+  short_description: "Digs for the one picture and tension behind a poster."
+  default_prompt: "Use $poster-poster-deep-think for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "poster-tools"
+      description: "poster-tools tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "google-search"
+      description: "google-search tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "poster-studio"
+      description: "poster-studio tools from the plugin"
+      transport: "stdio"

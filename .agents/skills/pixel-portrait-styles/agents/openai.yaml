@@ -1,0 +1,10 @@
+interface:
+  display_name: "Pixel Portrait Styles"
+  short_description: "Shows the style presets and palettes, or renders one photo in..."
+  default_prompt: "Use $pixel-portrait-styles for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "pixel-studio"
+      description: "pixel-studio tools from the plugin"
+      transport: "stdio"

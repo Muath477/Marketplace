@@ -1,0 +1,10 @@
+interface:
+  display_name: "Qudurat Study Plan"
+  short_description: "A weekly plan from today to the exam date with more time for..."
+  default_prompt: "Use $qudurat-study-plan for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "qudurat-tools"
+      description: "qudurat-tools tools from the plugin"
+      transport: "stdio"

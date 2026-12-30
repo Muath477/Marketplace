@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fahm Pick Tools"
+  short_description: "Shows which plugins of this marketplace are installed and whi..."
+  default_prompt: "Use $fahm-pick-tools for this task."

@@ -1,0 +1,10 @@
+interface:
+  display_name: "Presentation Presentation Check"
+  short_description: "Step 5:"
+  default_prompt: "Use $presentation-presentation-check for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "deck-tools"
+      description: "deck-tools tools from the plugin"
+      transport: "stdio"

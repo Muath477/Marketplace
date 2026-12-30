@@ -1,0 +1,10 @@
+interface:
+  display_name: "Pixel Portrait Create"
+  short_description: "Full studio run for a pixel avatar:"
+  default_prompt: "Use $pixel-portrait-create for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "pixel-studio"
+      description: "pixel-studio tools from the plugin"
+      transport: "stdio"

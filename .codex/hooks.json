@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/plugins/learning/human-voice/scripts/voice_hook.mjs\"",
+            "statusMessage": "Loading human-voice"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/plugins/engineering/prompt-engineering/scripts/beginner_voice_hook.mjs\"",
+            "statusMessage": "Loading prompt-engineering"
+          }
+        ]
+      }
+    ]
+  }
+}

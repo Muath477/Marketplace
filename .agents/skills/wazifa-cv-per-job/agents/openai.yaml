@@ -1,0 +1,14 @@
+interface:
+  display_name: "Wazifa Cv Per Job"
+  short_description: "Makes a separate CV for each open job from your full CV."
+  default_prompt: "Use $wazifa-cv-per-job for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "id-tools"
+      description: "id-tools tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "human-voice-tools"
+      description: "human-voice-tools tools from the plugin"
+      transport: "stdio"

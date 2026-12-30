@@ -1,0 +1,14 @@
+interface:
+  display_name: "Wazifa Idea Council"
+  short_description: "Seven thinkers discuss your idea in rounds, and you answer be..."
+  default_prompt: "Use $wazifa-idea-council for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "id-tools"
+      description: "id-tools tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "human-voice-tools"
+      description: "human-voice-tools tools from the plugin"
+      transport: "stdio"

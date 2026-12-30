@@ -1,0 +1,10 @@
+interface:
+  display_name: "Riyada Idea Check"
+  short_description: "Turns a rough idea into a one-page idea card:"
+  default_prompt: "Use $riyada-idea-check for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "riyada-tools"
+      description: "riyada-tools tools from the plugin"
+      transport: "stdio"

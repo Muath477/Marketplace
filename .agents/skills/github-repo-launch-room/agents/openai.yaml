@@ -1,0 +1,10 @@
+interface:
+  display_name: "Github Repo Launch Room"
+  short_description: "A team checks a repository before its first public push."
+  default_prompt: "Use $github-repo-launch-room for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "github-tools"
+      description: "github-tools tools from the plugin"
+      transport: "stdio"

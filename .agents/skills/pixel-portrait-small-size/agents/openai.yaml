@@ -1,0 +1,10 @@
+interface:
+  display_name: "Pixel Portrait Small Size"
+  short_description: "Tests an avatar where it really lives:"
+  default_prompt: "Use $pixel-portrait-small-size for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "pixel-studio"
+      description: "pixel-studio tools from the plugin"
+      transport: "stdio"

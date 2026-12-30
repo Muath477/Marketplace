@@ -1,0 +1,10 @@
+interface:
+  display_name: "Github"
+  short_description: "Start here for GitHub and git:"
+  default_prompt: "Use $github for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "github-tools"
+      description: "github-tools tools from the plugin"
+      transport: "stdio"

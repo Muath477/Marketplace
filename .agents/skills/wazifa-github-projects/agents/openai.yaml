@@ -1,0 +1,14 @@
+interface:
+  display_name: "Wazifa Github Projects"
+  short_description: "Makes the projects on your CV clear when a recruiter opens them."
+  default_prompt: "Use $wazifa-github-projects for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "id-tools"
+      description: "id-tools tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "human-voice-tools"
+      description: "human-voice-tools tools from the plugin"
+      transport: "stdio"
