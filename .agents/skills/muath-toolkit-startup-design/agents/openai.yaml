@@ -1,0 +1,4 @@
+interface:
+  display_name: "Muath Toolkit Startup Design"
+  short_description: "Plans a startup idea in full:"
+  default_prompt: "Use $muath-toolkit-startup-design for this task."

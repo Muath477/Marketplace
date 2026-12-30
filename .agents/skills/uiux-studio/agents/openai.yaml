@@ -1,0 +1,4 @@
+interface:
+  display_name: "Uiux Studio"
+  short_description: "Start here for any UI/UX job in this marketplace:"
+  default_prompt: "Use $uiux-studio for this task."

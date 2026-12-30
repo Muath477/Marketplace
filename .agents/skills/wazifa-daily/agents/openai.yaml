@@ -1,0 +1,14 @@
+interface:
+  display_name: "Wazifa Daily"
+  short_description: "One page each day:"
+  default_prompt: "Use $wazifa-daily for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "id-tools"
+      description: "id-tools tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "human-voice-tools"
+      description: "human-voice-tools tools from the plugin"
+      transport: "stdio"

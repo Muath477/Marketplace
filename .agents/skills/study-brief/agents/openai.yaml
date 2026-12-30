@@ -1,0 +1,10 @@
+interface:
+  display_name: "Study Brief"
+  short_description: "Explains a scientific or academic topic from trusted sources,..."
+  default_prompt: "Use $study-brief for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "study-brief-tools"
+      description: "study-brief-tools tools from the plugin"
+      transport: "stdio"

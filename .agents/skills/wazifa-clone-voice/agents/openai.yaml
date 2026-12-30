@@ -1,0 +1,14 @@
+interface:
+  display_name: "Wazifa Clone Voice"
+  short_description: "Learns your writing style from three or more of your own texts."
+  default_prompt: "Use $wazifa-clone-voice for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "id-tools"
+      description: "id-tools tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "human-voice-tools"
+      description: "human-voice-tools tools from the plugin"
+      transport: "stdio"

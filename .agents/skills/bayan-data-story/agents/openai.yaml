@@ -1,0 +1,10 @@
+interface:
+  display_name: "Bayan Data Story"
+  short_description: "Writes the findings in simple Arabic:"
+  default_prompt: "Use $bayan-data-story for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "bayan-tools"
+      description: "bayan-tools tools from the plugin"
+      transport: "stdio"

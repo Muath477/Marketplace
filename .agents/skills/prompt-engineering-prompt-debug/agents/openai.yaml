@@ -1,0 +1,10 @@
+interface:
+  display_name: "Prompt Engineering Prompt Debug"
+  short_description: "Fixes a prompt that gives wrong or inconsistent answers."
+  default_prompt: "Use $prompt-engineering-prompt-debug for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "prompt-engineering-tools"
+      description: "prompt-engineering-tools tools from the plugin"
+      transport: "stdio"

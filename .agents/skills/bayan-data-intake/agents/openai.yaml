@@ -1,0 +1,10 @@
+interface:
+  display_name: "Bayan Data Intake"
+  short_description: "Profiles a CSV:"
+  default_prompt: "Use $bayan-data-intake for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "bayan-tools"
+      description: "bayan-tools tools from the plugin"
+      transport: "stdio"

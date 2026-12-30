@@ -1,0 +1,18 @@
+interface:
+  display_name: "Poster Poster Stress Test"
+  short_description: "Scores a poster idea out of 50 before design or printing."
+  default_prompt: "Use $poster-poster-stress-test for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "poster-tools"
+      description: "poster-tools tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "google-search"
+      description: "google-search tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "poster-studio"
+      description: "poster-studio tools from the plugin"
+      transport: "stdio"

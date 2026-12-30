@@ -1,0 +1,10 @@
+interface:
+  display_name: "Taswiq Campaign Plan"
+  short_description: "Plans a one-month campaign:"
+  default_prompt: "Use $taswiq-campaign-plan for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "taswiq-tools"
+      description: "taswiq-tools tools from the plugin"
+      transport: "stdio"

@@ -8,7 +8,20 @@ Claude Code reads `.claude-plugin/marketplace.json` and `plugins/`. Codex and Ge
 - `scripts/sync_agent_skills.py` writes one folder per skill into `.agents/skills/`, named `<plugin>-<skill>` (the entry skill keeps the plugin's name), with the standard `name` and `description` frontmatter.
 - Paths to the plugin's scripts, references, agents and workflows become relative paths back into `plugins/`, so nothing heavy is copied.
 - Each generated skill ends with a short note for Codex and Gemini: an agent becomes a file to read and follow, a workflow becomes phases to follow in order.
-- Claude-only parts stay in the plugins: subagents, workflows run by Claude, hooks and `plugin.json`.
+- Every generated skill also gets `agents/openai.yaml` for Codex: a display name, a short description, a starter prompt and the MCP servers it needs.
+- Claude-only parts stay in the plugins: subagents, workflows run by Claude, `plugin.json` and each plugin's `hooks/hooks.json`.
+
+## Hooks on each tool
+
+Two plugins ship hooks: human-voice loads your writing style when a session starts, and prompt-engineering adds beginner guidance when a message mentions prompts. Each tool gets its own light file, generated from the plugin's `hooks/hooks.json`:
+
+| Tool | File | Events |
+|---|---|---|
+| Claude Code | `plugins/*/*/hooks/hooks.json` | SessionStart, UserPromptSubmit |
+| Codex | `.codex/hooks.json` | SessionStart, UserPromptSubmit |
+| Gemini CLI | `.gemini/settings.json` | SessionStart, BeforeAgent |
+
+Gemini CLI reads hook output only as JSON, so `scripts/gemini_hook.mjs` runs the same hook script and wraps its text as `additionalContext`. Codex asks you to trust new hooks the first time; run `/hooks` to review them.
 
 ## Use it
 
@@ -45,8 +58,8 @@ After changing any plugin skill:
 ```bash
 python3 scripts/sync_agent_skills.py
 ```
-The `agent-skills` GitHub Action runs `--check` on every pull request and fails when `.agents/skills/` is out of date.
+The `agent-skills` GitHub Action runs `--check` on every pull request and fails when `.agents/skills/`, `.codex/hooks.json` or `.gemini/settings.json` is out of date.
 
 ## بالعربي
 
-نفس الإضافات الحين تشتغل في Claude Code وCodex وGemini CLI. Claude يقرأ الإضافات زي ما هي، وCodex وGemini يقرون مجلد `.agents/skills/` اللي يولّده السكربت من نفس الملفات. كل ما عدّلت مهارة، شغّل `python3 scripts/sync_agent_skills.py`، والفحص التلقائي في GitHub ينبهك إذا نسيت.
+نفس الإضافات الحين تشتغل في Claude Code وCodex وGemini CLI. Claude يقرأ الإضافات زي ما هي، وCodex وGemini يقرون مجلد `.agents/skills/` اللي يولّده السكربت من نفس الملفات. والهوكس تشتغل في الثلاثة: Claude من ملف الإضافة، وCodex من `.codex/hooks.json`، وGemini من `.gemini/settings.json`. كل ما عدّلت مهارة أو هوك، شغّل `python3 scripts/sync_agent_skills.py`، والفحص التلقائي في GitHub ينبهك إذا نسيت.

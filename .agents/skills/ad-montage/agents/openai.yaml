@@ -1,0 +1,18 @@
+interface:
+  display_name: "Ad Montage"
+  short_description: "Start here for any video or ad:"
+  default_prompt: "Use $ad-montage for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "ad-montage-tools"
+      description: "ad-montage-tools tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "google-search"
+      description: "google-search tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "montage-studio"
+      description: "montage-studio tools from the plugin"
+      transport: "stdio"

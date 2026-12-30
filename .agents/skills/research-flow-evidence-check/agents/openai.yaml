@@ -1,0 +1,10 @@
+interface:
+  display_name: "Research Flow Evidence Check"
+  short_description: "Tests every claim in a text against its source."
+  default_prompt: "Use $research-flow-evidence-check for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "research-tools"
+      description: "research-tools tools from the plugin"
+      transport: "stdio"

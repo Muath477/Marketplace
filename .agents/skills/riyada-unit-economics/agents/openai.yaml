@@ -1,0 +1,10 @@
+interface:
+  display_name: "Riyada Unit Economics"
+  short_description: "Checks whether each customer makes money and how long the cas..."
+  default_prompt: "Use $riyada-unit-economics for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "riyada-tools"
+      description: "riyada-tools tools from the plugin"
+      transport: "stdio"

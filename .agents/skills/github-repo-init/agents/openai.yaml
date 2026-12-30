@@ -1,0 +1,10 @@
+interface:
+  display_name: "Github Repo Init"
+  short_description: "Starts a new repository your way:"
+  default_prompt: "Use $github-repo-init for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "github-tools"
+      description: "github-tools tools from the plugin"
+      transport: "stdio"

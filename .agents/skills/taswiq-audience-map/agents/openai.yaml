@@ -1,0 +1,10 @@
+interface:
+  display_name: "Taswiq Audience Map"
+  short_description: "Describes the buyer from real words:"
+  default_prompt: "Use $taswiq-audience-map for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "taswiq-tools"
+      description: "taswiq-tools tools from the plugin"
+      transport: "stdio"

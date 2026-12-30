@@ -1,0 +1,4 @@
+interface:
+  display_name: "Uiux Studio Second Opinion"
+  short_description: "Sends a built page to the partner design plugins that are ins..."
+  default_prompt: "Use $uiux-studio-second-opinion for this task."

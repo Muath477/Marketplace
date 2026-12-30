@@ -1,0 +1,4 @@
+interface:
+  display_name: "Muath Toolkit"
+  short_description: "Lists the seven helpers in this plugin and opens the right one."
+  default_prompt: "Use $muath-toolkit for this task."

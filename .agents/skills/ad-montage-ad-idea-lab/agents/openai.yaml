@@ -1,0 +1,18 @@
+interface:
+  display_name: "Ad Montage Ad Idea Lab"
+  short_description: "Sharpens a vague video ad idea with one question at a time."
+  default_prompt: "Use $ad-montage-ad-idea-lab for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "ad-montage-tools"
+      description: "ad-montage-tools tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "google-search"
+      description: "google-search tools from the plugin"
+      transport: "stdio"
+    - type: "mcp"
+      value: "montage-studio"
+      description: "montage-studio tools from the plugin"
+      transport: "stdio"

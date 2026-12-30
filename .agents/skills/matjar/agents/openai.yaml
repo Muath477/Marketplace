@@ -1,0 +1,10 @@
+interface:
+  display_name: "Matjar"
+  short_description: "Start here for an online store on Salla, Zid or Shopify:"
+  default_prompt: "Use $matjar for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "matjar-tools"
+      description: "matjar-tools tools from the plugin"
+      transport: "stdio"

@@ -4,6 +4,9 @@ import re
 import shutil
 from pathlib import Path
 
+from platform_files import openai_yaml, plugin_servers
+from plugin_list import local_plugins
+
 NAME_LIMIT = 64
 DESCRIPTION_LIMIT = 1024
 ADAPTER = """
@@ -12,12 +15,6 @@ ADAPTER = """
 
 This skill comes from the `{plugin}` plugin in the Muath Al-Mutairi marketplace. Where it says to run an agent, read `{root}/agents/<agent>.md` and do that job yourself. Where it says to run a workflow, read `{root}/workflows/<workflow>.js` and follow its phases in order. Where it names another skill as `plugin:skill`, use `${{plugin}}-${{skill}}`. MCP tools are listed in `docs/cross-platform.md`.
 """
-
-
-def local_plugins(repo):
-    manifest = json.loads((repo / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
-    return [(entry["name"], repo / entry["source"]) for entry in manifest["plugins"]
-            if isinstance(entry["source"], str) and entry["source"].startswith("./plugins")]
 
 
 def skill_name(plugin, skill):
@@ -74,6 +71,8 @@ def convert_skill(skill_file, plugin, plugin_root, target_root, plugins):
             fill_root(target / folder.name, plugin_root)
     head = f"---\nname: {target.name}\ndescription: {json.dumps(description, ensure_ascii=False)}\n---\n"
     (target / "SKILL.md").write_text(head + body.rstrip() + ADAPTER.format(plugin=plugin, root=relative_root), encoding="utf-8")
+    (target / "agents").mkdir(exist_ok=True)
+    (target / "agents" / "openai.yaml").write_text(openai_yaml(target.name, description, plugin_servers(plugin_root)), encoding="utf-8")
     return target.name
 
 
@@ -86,3 +85,4 @@ def build_skills(repo, target_root, entry_only=False):
                 continue
             made.append(convert_skill(skill_file, plugin, root, target_root, plugins))
     return made
+

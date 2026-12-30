@@ -1,0 +1,10 @@
+interface:
+  display_name: "Riyada Market Size"
+  short_description: "Sizes a market from the bottom up with sources:"
+  default_prompt: "Use $riyada-market-size for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "riyada-tools"
+      description: "riyada-tools tools from the plugin"
+      transport: "stdio"

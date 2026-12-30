@@ -1,0 +1,4 @@
+interface:
+  display_name: "Muath Toolkit Graphify"
+  short_description: "Maps a codebase into a graph and answers questions about how..."
+  default_prompt: "Use $muath-toolkit-graphify for this task."

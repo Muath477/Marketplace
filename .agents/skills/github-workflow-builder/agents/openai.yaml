@@ -1,0 +1,10 @@
+interface:
+  display_name: "Github Workflow Builder"
+  short_description: "Writes small, safe GitHub Actions workflows."
+  default_prompt: "Use $github-workflow-builder for this task."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "github-tools"
+      description: "github-tools tools from the plugin"
+      transport: "stdio"
