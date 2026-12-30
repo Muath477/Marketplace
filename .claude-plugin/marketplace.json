@@ -196,6 +196,42 @@
       ]
     },
     {
+      "name": "portfolio-studio",
+      "source": "./plugins/design/portfolio-studio",
+      "description": "Core. Arabic-first developer portfolio that thinks with you: discovery questions, checkable proof from your repos, an idea lab with five lenses and a cliché hunter, comfortable multi-color palettes, interactive layouts and a six-reviewer blind panel.",
+      "category": "design",
+      "tags": [
+        "core",
+        "agents",
+        "arabic",
+        "portfolio",
+        "ideation",
+        "expert-review"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "pixel-portrait",
+      "source": "./plugins/design/pixel-portrait",
+      "description": "Core. Avatars that are yours: questions first, photo or description to a crisp animated pixel avatar, new backdrops for any avatar from your own world, a 16 px circle test on GitHub and a blind review panel.",
+      "category": "design",
+      "tags": [
+        "core",
+        "agents",
+        "arabic",
+        "avatar",
+        "pixel-art",
+        "github"
+      ],
+      "author": {
+        "name": "Muath Al-Mutairi"
+      },
+      "license": "MIT"
+    },
+    {
       "name": "frontend-design",
       "source": {
         "source": "git-subdir",

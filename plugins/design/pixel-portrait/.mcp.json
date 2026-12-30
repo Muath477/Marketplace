@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "pixel-studio": {
+      "command": "python3",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/pixel_server.py"],
+      "env": { "PYTHONUNBUFFERED": "1" }
+    }
+  }
+}
